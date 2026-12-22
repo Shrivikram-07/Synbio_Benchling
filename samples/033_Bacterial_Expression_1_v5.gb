@@ -1,0 +1,65 @@
+LOCUS       Bacterial_Expres        1773 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  T7-based high-level expression vector with Kanamycin selection
+            (Library Variant 5, Bacterial Expression).
+ACCESSION   Bacterial_Expres
+VERSION     Bacterial_Expres
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     promoter        1..80
+                     /label="T7 promoter"
+                     /note="Bacteriophage T7 RNA polymerase promoter"
+                     /ApEinfo_fcolor="#22c55e"
+     misc_feature    81..137
+                     /label="Multiple Cloning Site (MCS)"
+                     /note="EcoRI, SacI, KpnI, SmaI, BamHI, XbaI, SalI, PstI,
+                     SphI, HindIII"
+                     /ApEinfo_fcolor="#ec4899"
+     terminator      138..184
+                     /label="T7 terminator"
+                     /note="T7 transcription terminator"
+                     /ApEinfo_fcolor="#ef4444"
+     CDS             185..1000
+                     /label="KanR / NeoR"
+                     /note="Neomycin/Kanamycin phosphotransferase selection
+                     marker"
+                     /ApEinfo_fcolor="#eab308"
+     rep_origin      1001..1773
+                     /label="ori (pUC)"
+                     /note="High-copy ColE1-derived replication origin in E.
+                     coli"
+                     /ApEinfo_fcolor="#a855f7"
+ORIGIN
+        1 taatacgact cactataggg agaccacaac ggtttccctc tagaaataat tttgtttaac
+       61 tttaagaagg agatatacca gaattcgagc tcggtacccg gggatcctct agagtcgacc
+      121 tgcaggcatg caagctttag cataacccct tggggcctct aaacgggtct tgaggggttt
+      181 tttgatgagc catattcaac gggaaacgtc ttgctcgagg ccgcgattaa attccaacat
+      241 ggatgctgat ttatatgggt ataaatgggc tcgcgataat gtcgggcaat caggtgcgac
+      301 aatctatcga ttgtatggga agcccgatgc gccagagttg tttctgaaac atggcaaagg
+      361 tagcgttgcc aatgatgtta cagatgagat ggtcagacta aactggctga cggaatttat
+      421 gcctcttccg accatcaagc attttatccg tactcctgat gatgcatggt tactcaccac
+      481 tgcgatcccc gggaaaacag cattccaggt attagaagaa tatcctgatt caggtgaaaa
+      541 tattgttgat gcgctggcag tgttcctgcg ccggttgcat tcgattcctg tttgtaattg
+      601 tccttttaac agcgatcgcg tatttcgtct cgctcaggcg caatcacgaa tgaataacgg
+      661 tttggttgat gcgagtgatt ttgatgacga gcgtaatggc tggcctgttg aacaagtctg
+      721 gaaagaaatg cataagcttt tgccattctc accggattca gtcgtcactc atggtgattt
+      781 ctcacttgat aaccttattt ttgacgaggg gaaattaata ggttgtattg atgttggacg
+      841 agtcggaatc gcagaccgat accaggatct tgccatccta tggaactgcc tcggtgagtt
+      901 ttctccttca ttacagaaac ggctttttca aaaatatggt attgataatc ctgatatgaa
+      961 taaattgcag tttcatttga tgctcgatga gtttttctaa ttgagatcct ttttttctgc
+     1021 gcgtaatctg ctgcttgcaa acaaaaaaac caccgctacc agcggtggtt tgtttgccgg
+     1081 atcaagagct accaactctt tttccgaagg taactggctt cagcagagcg cagataccaa
+     1141 atactgtcct tctagtgtag ccgtagttag gccaccactt caagaactct gtagcaccgc
+     1201 ctacatacct cgctctgcta atcctgttac cagtggctgc tgccagtggc gataagtcgt
+     1261 gtcttaccgg gttggactca agacgatagt taccggataa ggcgcagcgg tcgggctgaa
+     1321 cggggggttc gtgcacacag cccagcttgg agcgaacgac ctacaccgaa ctgagatacc
+     1381 tacagcgtga gctatgagaa agcgccacgc ttcccgaagg gagaaaggcg gacaggtatc
+     1441 cggtaagcgg cagggtcgga acaggagagc gcacgaggga gcttccaggg ggaaacgcct
+     1501 ggtatcttta tagtcctgtc gggtttcgcc acctctgact tgagcgtcga tttttgtgat
+     1561 gctcgtcagg ggggcggagc ctatggaaaa acgccagcaa cgcggccttt ttacggttcc
+     1621 tggccttttg ctggcctttt gctcacatgt tctttcctgc gttatcccct gattctgtgg
+     1681 ataaccgtat taccgccttt gagtgagctg ataccgctcg ccgcagccga acgaccgagc
+     1741 gcagcgagtc agtgagcgag gaagcggaag agc
+//

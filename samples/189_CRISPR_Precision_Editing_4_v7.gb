@@ -1,0 +1,70 @@
+LOCUS       CRISPR_Precision        2157 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  Dedicated sgRNA cloning vector for multiplexed CRISPR arrays
+            (Library Variant 7, CRISPR Precision Editing).
+ACCESSION   CRISPR_Precision
+VERSION     CRISPR_Precision
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     promoter        1..250
+                     /label="U6 promoter"
+                     /note="Human U6 snRNA polymerase III promoter for sgRNA
+                     transcription"
+                     /ApEinfo_fcolor="#0d9488"
+     misc_feature    251..276
+                     /label="BsaI Cassette"
+                     /note="Type IIS BsaI Golden Gate cloning assembly cassette"
+                     /ApEinfo_fcolor="#d946ef"
+     terminator      277..323
+                     /label="T7 terminator"
+                     /note="T7 transcription terminator"
+                     /ApEinfo_fcolor="#ef4444"
+     CDS             324..1384
+                     /label="AmpR (bla)"
+                     /note="Beta-lactamase conferring ampicillin resistance"
+                     /ApEinfo_fcolor="#f59e0b"
+     rep_origin      1385..2157
+                     /label="ori (pUC)"
+                     /note="High-copy ColE1-derived replication origin in E.
+                     coli"
+                     /ApEinfo_fcolor="#a855f7"
+ORIGIN
+        1 gagggcctat ttcccatgat tccttcatat ttgcatatac gatacaaggc tgttagagag
+       61 ataattagaa ttaatttgac tgtaaacaca aagatattag tacaaaatac gtgacgtaga
+      121 aagtaataat ttcttgggta gtttgcagtt ttaaaattat gttttaaaat ggactatcat
+      181 atgcttaccg taacttgaaa gtatttcgat ttcttggctt tatatatctt gtggaaagga
+      241 cgaaacaccg ggtctcacta gtaggtctca gagacctagc ataacccctt ggggcctcta
+      301 aacgggtctt gaggggtttt ttgttaccaa tgcttaatca gtgaggcacc tatctcagcg
+      361 atctgtctat ttcgttcatc catagttgcc tgactccccg tcgtgtagat aactacgata
+      421 cgggagggct taccatctgg ccccagtgct gcaatgatac cgcgagaccc acgctcaccg
+      481 gctccagatt tatcagcaat aaaccagcca gccggaaggg ccgagcgcag aagtggtcct
+      541 gcaactttat ccgcctccat ccagtctatt aattgttgcc gggaagctag agtaagtagt
+      601 tcgccagtta atagtttgcg caacgttgtt gccattgcta caggcatcgt ggtgtcacgc
+      661 tcgtcgtttg gtatggcttc attcagctcc ggttcccaac gatcaaggcg agttacatga
+      721 tcccccatgt tgtgcaaaaa agcggttagc tccttcggtc ctccgatcgt tgtcagaagt
+      781 aagttggccg cagtgttatc actcatggtt atggcagcac tgcataattc tcttactgtc
+      841 atgccatccg taagatgctt ttctgtgact ggtgagtact caaccaagtc attctgagaa
+      901 tagtgtatgc ggcgaccgag ttgctcttgc ccggcgtcaa tacgggataa taccgcgcca
+      961 catagcagaa ctttaaaagt gctcatcatt ggaaaacgtt cttcggggcg aaaactctca
+     1021 aggatcttac cgctgttgag atccagttcg atgtaaccca ctcgtgcacc caactgatct
+     1081 tcagcatctt ttactttcac cagcgtttct gggtgagcaa aaacaggaag gcaaaatgcc
+     1141 gcaaaaaagg gaataagggc gacacggaaa tgttgaatac tcatactctt cctttttcaa
+     1201 tattattgaa gcatttatca gggttattgt ctcatgagcg gatacatatt tgaatgtatt
+     1261 tagaaaaata aacaaatagg ggttccgcgc acatttcccc gaaaagtgcc acctgacgtc
+     1321 taagaaacca ttattatcat gacattaacc tataaaaata ggcgtatcac gaggcccttt
+     1381 cgtcttgaga tccttttttt ctgcgcgtaa tctgctgctt gcaaacaaaa aaaccaccgc
+     1441 taccagcggt ggtttgtttg ccggatcaag agctaccaac tctttttccg aaggtaactg
+     1501 gcttcagcag agcgcagata ccaaatactg tccttctagt gtagccgtag ttaggccacc
+     1561 acttcaagaa ctctgtagca ccgcctacat acctcgctct gctaatcctg ttaccagtgg
+     1621 ctgctgccag tggcgataag tcgtgtctta ccgggttgga ctcaagacga tagttaccgg
+     1681 ataaggcgca gcggtcgggc tgaacggggg gttcgtgcac acagcccagc ttggagcgaa
+     1741 cgacctacac cgaactgaga tacctacagc gtgagctatg agaaagcgcc acgcttcccg
+     1801 aagggagaaa ggcggacagg tatccggtaa gcggcagggt cggaacagga gagcgcacga
+     1861 gggagcttcc agggggaaac gcctggtatc tttatagtcc tgtcgggttt cgccacctct
+     1921 gacttgagcg tcgatttttg tgatgctcgt caggggggcg gagcctatgg aaaaacgcca
+     1981 gcaacgcggc ctttttacgg ttcctggcct tttgctggcc ttttgctcac atgttctttc
+     2041 ctgcgttatc ccctgattct gtggataacc gtattaccgc ctttgagtga gctgataccg
+     2101 ctcgccgcag ccgaacgacc gagcgcagcg agtcagtgag cgaggaagcg gaagagc
+//

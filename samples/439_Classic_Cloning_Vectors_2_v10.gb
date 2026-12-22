@@ -1,0 +1,69 @@
+LOCUS       Classic_Cloning_        2337 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  Dual-resistance standard cloning plasmid (pBR322 derivative)
+            (Library Variant 10, Classic Cloning Vectors).
+ACCESSION   Classic_Cloning_
+VERSION     Classic_Cloning_
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     misc_feature    1..57
+                     /label="Multiple Cloning Site (MCS)"
+                     /note="EcoRI, SacI, KpnI, SmaI, BamHI, XbaI, SalI, PstI,
+                     SphI, HindIII"
+                     /ApEinfo_fcolor="#ec4899"
+     CDS             58..1118
+                     /label="AmpR (bla)"
+                     /note="Beta-lactamase conferring ampicillin resistance"
+                     /ApEinfo_fcolor="#f59e0b"
+     CDS             1119..1778
+                     /label="CmR (cat)"
+                     /note="Chloramphenicol acetyltransferase selection marker"
+                     /ApEinfo_fcolor="#b45309"
+     rep_origin      1779..2337
+                     /label="p15A ori"
+                     /note="Medium-copy plasmid origin (~10-12 copies,
+                     compatible with ColE1)"
+                     /ApEinfo_fcolor="#9333ea"
+ORIGIN
+        1 gaattcgagc tcggtacccg gggatcctct agagtcgacc tgcaggcatg caagctttta
+       61 ccaatgctta atcagtgagg cacctatctc agcgatctgt ctatttcgtt catccatagt
+      121 tgcctgactc cccgtcgtgt agataactac gatacgggag ggcttaccat ctggccccag
+      181 tgctgcaatg ataccgcgag acccacgctc accggctcca gatttatcag caataaacca
+      241 gccagccgga agggccgagc gcagaagtgg tcctgcaact ttatccgcct ccatccagtc
+      301 tattaattgt tgccgggaag ctagagtaag tagttcgcca gttaatagtt tgcgcaacgt
+      361 tgttgccatt gctacaggca tcgtggtgtc acgctcgtcg tttggtatgg cttcattcag
+      421 ctccggttcc caacgatcaa ggcgagttac atgatccccc atgttgtgca aaaaagcggt
+      481 tagctccttc ggtcctccga tcgttgtcag aagtaagttg gccgcagtgt tatcactcat
+      541 ggttatggca gcactgcata attctcttac tgtcatgcca tccgtaagat gcttttctgt
+      601 gactggtgag tactcaacca agtcattctg agaatagtgt atgcggcgac cgagttgctc
+      661 ttgcccggcg tcaatacggg ataataccgc gccacatagc agaactttaa aagtgctcat
+      721 cattggaaaa cgttcttcgg ggcgaaaact ctcaaggatc ttaccgctgt tgagatccag
+      781 ttcgatgtaa cccactcgtg cacccaactg atcttcagca tcttttactt tcaccagcgt
+      841 ttctgggtga gcaaaaacag gaaggcaaaa tgccgcaaaa aagggaataa gggcgacacg
+      901 gaaatgttga atactcatac tcttcctttt tcaatattat tgaagcattt atcagggtta
+      961 ttgtctcatg agcggataca tatttgaatg tatttagaaa aataaacaaa taggggttcc
+     1021 gcgcacattt ccccgaaaag tgccacctga cgtctaagaa accattatta tcatgacatt
+     1081 aacctataaa aataggcgta tcacgaggcc ctttcgtcat ggagaaaaaa atcactggat
+     1141 ataccaccgt tgatatatcc caatggcatc gtaaagaaca ttttgaggca tttcagtcag
+     1201 ttgctcaatg tacctataac cagaccgttc agctggatat tacggccttt ttaaagaccg
+     1261 taaagaaaaa taagcacaag ttttatccgg cctttattca cattcttgcc cgcctgatga
+     1321 atgctcatcc ggaattccgt atggcaatga aagacggtga gctggtgata tgggatagtg
+     1381 ttcacccttg ttacaccgtt ttccatgagc aaactgaaac gttttcatcg ctctggagtg
+     1441 aataccacga cgatttccgg cagtttctac acatatattc gcaagatgtg gcgtgttacg
+     1501 gtgaaaacct ggcctatttc cctaaagggt ttattgagaa tatgtttttc gtctcagcca
+     1561 atccctgggt gagtttcacc agttttgatt taaacgtggc caatatggac aacttcttcg
+     1621 cccccgtttt caccatgggc aaatattata cgcaaggcga caaggtgctg atgccgctgg
+     1681 cgattcaggt tcatcatgcc gtttgtgatg gcttccatgt cggcagaatg cttaatgaat
+     1741 tacaacagta ctgcgatgag tggcagggcg gggcgtaaag ttctcttact gtcatgccat
+     1801 ccgtaagatg cttttctgtg actggtgagt actcaaccaa gtcattctga gaatagtgta
+     1861 tgcggcgacc gagttgctct tgcccggcgt caatacggga taataccgcg ccacatagca
+     1921 gaactttaaa agtgctcatc attggaaaac gttcttcggg gcgaaaactc tcaaggatct
+     1981 taccgctgtt gagatccagt tcgatgtaac ccactcgtgc acccaactga tcttcagcat
+     2041 cttttacttt caccagcgtt tctgggtgag caaaaacagg aaggcaaaat gccgcaaaaa
+     2101 agggaataag ggcgacacgg aaatgttgaa tactcatact cttccttttt caatattatt
+     2161 gaagcattta tcagggttat tgtctcatga gcggatacat atttgaatgt atttagaaaa
+     2221 ataaacaaat aggggttccg cgcacatttc cccgaaaagt gccacctgac gtctaagaaa
+     2281 ccattattat catgacatta acctataaaa ataggcgtat cacgaggccc tttcgtc
+//

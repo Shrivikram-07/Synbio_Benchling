@@ -1,0 +1,85 @@
+LOCUS       pRS316_CEN_URA3         2989 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  Low-copy yeast shuttle vector carrying CEN6/ARSH4 centromeric origin
+            and URA3 marker..
+ACCESSION   pRS316_CEN_URA3
+VERSION     pRS316_CEN_URA3
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             1..804
+                     /label="URA3 Marker"
+                     /note="Orotidine-5'-phosphate decarboxylase for yeast
+                     selection"
+                     /ApEinfo_fcolor="#ea580c"
+     misc_feature    805..861
+                     /label="Multiple Cloning Site (MCS)"
+                     /note="EcoRI, SacI, KpnI, SmaI, BamHI, XbaI, SalI, PstI,
+                     SphI, HindIII"
+                     /ApEinfo_fcolor="#ec4899"
+     terminator      862..1155
+                     /label="CYC1 terminator"
+                     /note="Yeast cytochrome c-1 transcription terminator"
+                     /ApEinfo_fcolor="#991b1b"
+     CDS             1156..2216
+                     /label="AmpR (bla)"
+                     /note="Beta-lactamase conferring ampicillin resistance"
+                     /ApEinfo_fcolor="#f59e0b"
+     rep_origin      2217..2989
+                     /label="ori (pUC)"
+                     /note="High-copy ColE1-derived replication origin in E.
+                     coli"
+                     /ApEinfo_fcolor="#a855f7"
+ORIGIN
+        1 atgtcgaaag ctacatataa ggaacgtgct gctactcatc ctagtcctgt tgctgccaag
+       61 ctatttaata tcatgcacga aaagcaaaca aacttgtgtg cttcattgga tgttcgtacc
+      121 accaaggaat tactggagtt agttgaagca ttaggtccca aaatttgttt actaaaaaca
+      181 catgtggata tcttgactga tttttccatg gagggcacag ttaagccgct aaaggcatta
+      241 tccgccaagt acaatttttt actcttcgaa gacagaaaat ttgctgacat tggtaataca
+      301 gtcaaattgc agtactctgc gggtgtatac agaatagcag aatgggcaga cattacgaat
+      361 gcacacggtg tggtgggccc aggtattgtt agcggtttga agcaggcggc agaagaagta
+      421 acaaaggaac ctagaggcct tttgatgtta gcagaattgt catgcaaggg ctccctatct
+      481 actggagaat atactaaggg tactgttgac attgcgaaga gcgacaaaga ttttgttatc
+      541 ggctttattg ctcaaagaga catgggtgga agagatgaag gttacgattg gttgattatg
+      601 acacccggtg tgggtttaga tgacaaggga gacgcattgg gtcaacagta tagaaccgtg
+      661 gatgatgtgg tctctacagg atctgacatt attattgttg gaagaggact atttgcaaag
+      721 ggaagggatg ctaaggtaga gggtgaacgt tacagaaaag caggctggga agcatatttg
+      781 agaagatgcg gccagcaaaa ctaagaattc gagctcggta cccggggatc ctctagagtc
+      841 gacctgcagg catgcaagct tgcacccaaa cacacataca cacacacaca cacacacaca
+      901 cacacacata cacacacaca catacacaca cacacataca cacacacaca catacacaca
+      961 cacacataca cacacacaca tacacacaca cacacataca cacacacaca tacacacaca
+     1021 cacatacaca cacacacaca tacacacaca cacatacaca cacacacata cacacacaca
+     1081 cacatacaca cacacacata cacacacaca catacacaca cacacacata cacacacaca
+     1141 catacacaca cacacttacc aatgcttaat cagtgaggca cctatctcag cgatctgtct
+     1201 atttcgttca tccatagttg cctgactccc cgtcgtgtag ataactacga tacgggaggg
+     1261 cttaccatct ggccccagtg ctgcaatgat accgcgagac ccacgctcac cggctccaga
+     1321 tttatcagca ataaaccagc cagccggaag ggccgagcgc agaagtggtc ctgcaacttt
+     1381 atccgcctcc atccagtcta ttaattgttg ccgggaagct agagtaagta gttcgccagt
+     1441 taatagtttg cgcaacgttg ttgccattgc tacaggcatc gtggtgtcac gctcgtcgtt
+     1501 tggtatggct tcattcagct ccggttccca acgatcaagg cgagttacat gatcccccat
+     1561 gttgtgcaaa aaagcggtta gctccttcgg tcctccgatc gttgtcagaa gtaagttggc
+     1621 cgcagtgtta tcactcatgg ttatggcagc actgcataat tctcttactg tcatgccatc
+     1681 cgtaagatgc ttttctgtga ctggtgagta ctcaaccaag tcattctgag aatagtgtat
+     1741 gcggcgaccg agttgctctt gcccggcgtc aatacgggat aataccgcgc cacatagcag
+     1801 aactttaaaa gtgctcatca ttggaaaacg ttcttcgggg cgaaaactct caaggatctt
+     1861 accgctgttg agatccagtt cgatgtaacc cactcgtgca cccaactgat cttcagcatc
+     1921 ttttactttc accagcgttt ctgggtgagc aaaaacagga aggcaaaatg ccgcaaaaaa
+     1981 gggaataagg gcgacacgga aatgttgaat actcatactc ttcctttttc aatattattg
+     2041 aagcatttat cagggttatt gtctcatgag cggatacata tttgaatgta tttagaaaaa
+     2101 taaacaaata ggggttccgc gcacatttcc ccgaaaagtg ccacctgacg tctaagaaac
+     2161 cattattatc atgacattaa cctataaaaa taggcgtatc acgaggccct ttcgtcttga
+     2221 gatccttttt ttctgcgcgt aatctgctgc ttgcaaacaa aaaaaccacc gctaccagcg
+     2281 gtggtttgtt tgccggatca agagctacca actctttttc cgaaggtaac tggcttcagc
+     2341 agagcgcaga taccaaatac tgtccttcta gtgtagccgt agttaggcca ccacttcaag
+     2401 aactctgtag caccgcctac atacctcgct ctgctaatcc tgttaccagt ggctgctgcc
+     2461 agtggcgata agtcgtgtct taccgggttg gactcaagac gatagttacc ggataaggcg
+     2521 cagcggtcgg gctgaacggg gggttcgtgc acacagccca gcttggagcg aacgacctac
+     2581 accgaactga gatacctaca gcgtgagcta tgagaaagcg ccacgcttcc cgaagggaga
+     2641 aaggcggaca ggtatccggt aagcggcagg gtcggaacag gagagcgcac gagggagctt
+     2701 ccagggggaa acgcctggta tctttatagt cctgtcgggt ttcgccacct ctgacttgag
+     2761 cgtcgatttt tgtgatgctc gtcagggggg cggagcctat ggaaaaacgc cagcaacgcg
+     2821 gcctttttac ggttcctggc cttttgctgg ccttttgctc acatgttctt tcctgcgtta
+     2881 tcccctgatt ctgtggataa ccgtattacc gcctttgagt gagctgatac cgctcgccgc
+     2941 agccgaacga ccgagcgcag cgagtcagtg agcgaggaag cggaagagc
+//

@@ -1,0 +1,46 @@
+LOCUS       Golden_Gate_MoCl        1246 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  Golden Gate Level 2 multigene cassette assembly destination vector
+            (Library Variant 3, Golden Gate MoClo).
+ACCESSION   Golden_Gate_MoCl
+VERSION     Golden_Gate_MoCl
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     misc_feature    1..27
+                     /label="SapI Cassette"
+                     /note="Type IIS SapI Golden Gate cloning assembly cassette"
+                     /ApEinfo_fcolor="#a21caf"
+     CDS             28..687
+                     /label="CmR (cat)"
+                     /note="Chloramphenicol acetyltransferase selection marker"
+                     /ApEinfo_fcolor="#b45309"
+     rep_origin      688..1246
+                     /label="p15A ori"
+                     /note="Medium-copy plasmid origin (~10-12 copies,
+                     compatible with ColE1)"
+                     /ApEinfo_fcolor="#9333ea"
+ORIGIN
+        1 gctcttcact agtgctcttc agagacgatg gagaaaaaaa tcactggata taccaccgtt
+       61 gatatatccc aatggcatcg taaagaacat tttgaggcat ttcagtcagt tgctcaatgt
+      121 acctataacc agaccgttca gctggatatt acggcctttt taaagaccgt aaagaaaaat
+      181 aagcacaagt tttatccggc ctttattcac attcttgccc gcctgatgaa tgctcatccg
+      241 gaattccgta tggcaatgaa agacggtgag ctggtgatat gggatagtgt tcacccttgt
+      301 tacaccgttt tccatgagca aactgaaacg ttttcatcgc tctggagtga ataccacgac
+      361 gatttccggc agtttctaca catatattcg caagatgtgg cgtgttacgg tgaaaacctg
+      421 gcctatttcc ctaaagggtt tattgagaat atgtttttcg tctcagccaa tccctgggtg
+      481 agtttcacca gttttgattt aaacgtggcc aatatggaca acttcttcgc ccccgttttc
+      541 accatgggca aatattatac gcaaggcgac aaggtgctga tgccgctggc gattcaggtt
+      601 catcatgccg tttgtgatgg cttccatgtc ggcagaatgc ttaatgaatt acaacagtac
+      661 tgcgatgagt ggcagggcgg ggcgtaaagt tctcttactg tcatgccatc cgtaagatgc
+      721 ttttctgtga ctggtgagta ctcaaccaag tcattctgag aatagtgtat gcggcgaccg
+      781 agttgctctt gcccggcgtc aatacgggat aataccgcgc cacatagcag aactttaaaa
+      841 gtgctcatca ttggaaaacg ttcttcgggg cgaaaactct caaggatctt accgctgttg
+      901 agatccagtt cgatgtaacc cactcgtgca cccaactgat cttcagcatc ttttactttc
+      961 accagcgttt ctgggtgagc aaaaacagga aggcaaaatg ccgcaaaaaa gggaataagg
+     1021 gcgacacgga aatgttgaat actcatactc ttcctttttc aatattattg aagcatttat
+     1081 cagggttatt gtctcatgag cggatacata tttgaatgta tttagaaaaa taaacaaata
+     1141 ggggttccgc gcacatttcc ccgaaaagtg ccacctgacg tctaagaaac cattattatc
+     1201 atgacattaa cctataaaaa taggcgtatc acgaggccct ttcgtc
+//

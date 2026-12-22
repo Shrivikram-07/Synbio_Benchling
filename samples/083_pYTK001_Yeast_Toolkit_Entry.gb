@@ -1,0 +1,50 @@
+LOCUS       pYTK001_Yeast_To        1459 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  Dueber lab Yeast Toolkit (YTK) Part 1 entry vector for BsaI Golden
+            Gate parts..
+ACCESSION   pYTK001_Yeast_To
+VERSION     pYTK001_Yeast_To
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     misc_feature    1..26
+                     /label="BsaI Cassette"
+                     /note="Type IIS BsaI Golden Gate cloning assembly cassette"
+                     /ApEinfo_fcolor="#d946ef"
+     CDS             27..686
+                     /label="CmR (cat)"
+                     /note="Chloramphenicol acetyltransferase selection marker"
+                     /ApEinfo_fcolor="#b45309"
+     rep_origin      687..1459
+                     /label="ori (pUC)"
+                     /note="High-copy ColE1-derived replication origin in E.
+                     coli"
+                     /ApEinfo_fcolor="#a855f7"
+ORIGIN
+        1 ggtctcacta gtaggtctca gagaccatgg agaaaaaaat cactggatat accaccgttg
+       61 atatatccca atggcatcgt aaagaacatt ttgaggcatt tcagtcagtt gctcaatgta
+      121 cctataacca gaccgttcag ctggatatta cggccttttt aaagaccgta aagaaaaata
+      181 agcacaagtt ttatccggcc tttattcaca ttcttgcccg cctgatgaat gctcatccgg
+      241 aattccgtat ggcaatgaaa gacggtgagc tggtgatatg ggatagtgtt cacccttgtt
+      301 acaccgtttt ccatgagcaa actgaaacgt tttcatcgct ctggagtgaa taccacgacg
+      361 atttccggca gtttctacac atatattcgc aagatgtggc gtgttacggt gaaaacctgg
+      421 cctatttccc taaagggttt attgagaata tgtttttcgt ctcagccaat ccctgggtga
+      481 gtttcaccag ttttgattta aacgtggcca atatggacaa cttcttcgcc cccgttttca
+      541 ccatgggcaa atattatacg caaggcgaca aggtgctgat gccgctggcg attcaggttc
+      601 atcatgccgt ttgtgatggc ttccatgtcg gcagaatgct taatgaatta caacagtact
+      661 gcgatgagtg gcagggcggg gcgtaattga gatccttttt ttctgcgcgt aatctgctgc
+      721 ttgcaaacaa aaaaaccacc gctaccagcg gtggtttgtt tgccggatca agagctacca
+      781 actctttttc cgaaggtaac tggcttcagc agagcgcaga taccaaatac tgtccttcta
+      841 gtgtagccgt agttaggcca ccacttcaag aactctgtag caccgcctac atacctcgct
+      901 ctgctaatcc tgttaccagt ggctgctgcc agtggcgata agtcgtgtct taccgggttg
+      961 gactcaagac gatagttacc ggataaggcg cagcggtcgg gctgaacggg gggttcgtgc
+     1021 acacagccca gcttggagcg aacgacctac accgaactga gatacctaca gcgtgagcta
+     1081 tgagaaagcg ccacgcttcc cgaagggaga aaggcggaca ggtatccggt aagcggcagg
+     1141 gtcggaacag gagagcgcac gagggagctt ccagggggaa acgcctggta tctttatagt
+     1201 cctgtcgggt ttcgccacct ctgacttgag cgtcgatttt tgtgatgctc gtcagggggg
+     1261 cggagcctat ggaaaaacgc cagcaacgcg gcctttttac ggttcctggc cttttgctgg
+     1321 ccttttgctc acatgttctt tcctgcgtta tcccctgatt ctgtggataa ccgtattacc
+     1381 gcctttgagt gagctgatac cgctcgccgc agccgaacga ccgagcgcag cgagtcagtg
+     1441 agcgaggaag cggaagagc
+//

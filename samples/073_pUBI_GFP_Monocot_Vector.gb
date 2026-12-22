@@ -1,0 +1,96 @@
+LOCUS       pUBI_GFP_Monocot        3712 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  Maize ubiquitin-1 promoter vector optimized for high-level
+            expression in cereal crops..
+ACCESSION   pUBI_GFP_Monocot
+VERSION     pUBI_GFP_Monocot
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     promoter        1..1178
+                     /label="EF1a promoter"
+                     /note="Human elongation factor 1 alpha promoter"
+                     /ApEinfo_fcolor="#15803d"
+     CDS             1179..1898
+                     /label="eGFP"
+                     /note="Enhanced Green Fluorescent Protein"
+                     /ApEinfo_fcolor="#10b981"
+     terminator      1899..2123
+                     /label="bGH polyA"
+                     /note="Bovine growth hormone polyadenylation signal"
+                     /ApEinfo_fcolor="#dc2626"
+     CDS             2124..2939
+                     /label="KanR / NeoR"
+                     /note="Neomycin/Kanamycin phosphotransferase selection
+                     marker"
+                     /ApEinfo_fcolor="#eab308"
+     rep_origin      2940..3712
+                     /label="ori (pUC)"
+                     /note="High-copy ColE1-derived replication origin in E.
+                     coli"
+                     /ApEinfo_fcolor="#a855f7"
+ORIGIN
+        1 ggctccggtg cccgtcagtg ggcagagcgc acatcgccca cagtccccga gaagttgggg
+       61 ggaggggtcg gcaattgaac cggtgcctag agaaggtggc gcggggtaaa ctgggaaagt
+      121 gatgtcgtgt actggctccg cctttttccc gagggtgggg gagaaccgta tataagtgca
+      181 gtagtcgccg tgaacgttct ttttcgcaac gggtttgccg ccagaacaca ggtaagtgcc
+      241 gtgtgtggtt cccgcgggcc tggcctcttt acgggttatg gcccttgcgt gccttgaatt
+      301 acttccacct ggctgcagta cgtgattctt gatcccgagc ttcgggttgg aagtgggtgg
+      361 gagagttcga ggccttgcgc ttaaggagcc ccttcgcctc gtgcttgagt tgaggcctgg
+      421 cctgggcgct ggggccgccg cgtgcgaatc tggtggcacc ttcgcgcctg tctcgctgct
+      481 ttcgataagt ctctagccat ttaaaatttt tgatgacctg ctgcgacgct ttttttctgg
+      541 caagatagtc ttgtaaatgc ggccaagatc tgcacactgg tatttcggtt tttggggccg
+      601 cgggcggcga cggggcccgt gcgtcccagc gcacatgttc ggcgaggcgg ggcctgcgag
+      661 cgcggccacc gagaatcgga cgggggtagt ctcaagctgg ccggcctgct ctggtgcctg
+      721 gcctcgcgcc gccgtgtatc gccccgccct gggcggcaag gctggcccgg tcggcaccag
+      781 ttgcgtgagc ggaaagatgg ccgcttcccg gccctgctgc agggagctca aaatggagga
+      841 cgcggcgctc gggagagcgg gcgggtgagt cacccacaca aaggaaaagg gcctttccgt
+      901 cctcagccgt cgcttcatgt gactccacgg agtaccgggc gccgtccagg cacctcgatt
+      961 agttctcgag cttttggagt acgtcgtctt taggttgggg ggaggggttt tatgcgatgg
+     1021 agtttcccca cactgagtgg gtggagactg aagttaggcc agcttggcac ttgatgtaat
+     1081 tctccttgga atttgccctt tttgagtttg gatcttggtt cattctcaag cctcagacag
+     1141 tggttcaaag tttttttctt ccatttcagg tgtcgtgaat ggtgagcaag ggcgaggagc
+     1201 tgttcaccgg ggtggtgccc atcctggtcg agctggacgg cgacgtaaac ggccacaagt
+     1261 tcagcgtgtc cggcgagggc gagggcgatg ccacctacgg caagctgacc ctgaagttca
+     1321 tctgcaccac cggcaagctg cccgtgccct ggcccaccct cgtgaccacc ctgacctacg
+     1381 gcgtgcagtg cttcagccgc taccccgacc acatgaagca gcacgacttc ttcaagtccg
+     1441 ccatgcccga aggctacgtc caggagcgca ccatcttctt caaggacgac ggcaactaca
+     1501 agacccgcgc cgaggtgaag ttcgagggcg acaccctggt gaaccgcatc gagctgaagg
+     1561 gcatcgactt caaggaggac ggcaacatcc tggggcacaa gctggagtac aactacaaca
+     1621 gccacaacgt ctatatcatg gccgacaagc agaagaacgg catcaaggtg aacttcaaga
+     1681 tccgccacaa catcgaggac ggcagcgtgc agctcgccga ccactaccag cagaacaccc
+     1741 ccatcggcga cggccccgtg ctgctgcccg acaaccacta cctgagcacc cagtccgccc
+     1801 tgagcaaaga ccccaacgag aagcgcgatc acatggtcct gctggagttc gtgaccgccg
+     1861 ccgggatcac tctcggcatg gacgagctgt acaagtaact gtgccttcta gttgccagcc
+     1921 atctgttgtt tgcccctccc ccgtgccttc cttgaccctg gaaggtgcca ctcccactgt
+     1981 cctttcctaa taaaatgagg aaattgcatc gcattgtctg agtaggtgtc attctattct
+     2041 ggggggtggg gtggggcagg acagcaaggg ggaggattgg gaagacaata gcaggcatgc
+     2101 tggggatgcg gtgggctcta tggatgagcc atattcaacg ggaaacgtct tgctcgaggc
+     2161 cgcgattaaa ttccaacatg gatgctgatt tatatgggta taaatgggct cgcgataatg
+     2221 tcgggcaatc aggtgcgaca atctatcgat tgtatgggaa gcccgatgcg ccagagttgt
+     2281 ttctgaaaca tggcaaaggt agcgttgcca atgatgttac agatgagatg gtcagactaa
+     2341 actggctgac ggaatttatg cctcttccga ccatcaagca ttttatccgt actcctgatg
+     2401 atgcatggtt actcaccact gcgatccccg ggaaaacagc attccaggta ttagaagaat
+     2461 atcctgattc aggtgaaaat attgttgatg cgctggcagt gttcctgcgc cggttgcatt
+     2521 cgattcctgt ttgtaattgt ccttttaaca gcgatcgcgt atttcgtctc gctcaggcgc
+     2581 aatcacgaat gaataacggt ttggttgatg cgagtgattt tgatgacgag cgtaatggct
+     2641 ggcctgttga acaagtctgg aaagaaatgc ataagctttt gccattctca ccggattcag
+     2701 tcgtcactca tggtgatttc tcacttgata accttatttt tgacgagggg aaattaatag
+     2761 gttgtattga tgttggacga gtcggaatcg cagaccgata ccaggatctt gccatcctat
+     2821 ggaactgcct cggtgagttt tctccttcat tacagaaacg gctttttcaa aaatatggta
+     2881 ttgataatcc tgatatgaat aaattgcagt ttcatttgat gctcgatgag tttttctaat
+     2941 tgagatcctt tttttctgcg cgtaatctgc tgcttgcaaa caaaaaaacc accgctacca
+     3001 gcggtggttt gtttgccgga tcaagagcta ccaactcttt ttccgaaggt aactggcttc
+     3061 agcagagcgc agataccaaa tactgtcctt ctagtgtagc cgtagttagg ccaccacttc
+     3121 aagaactctg tagcaccgcc tacatacctc gctctgctaa tcctgttacc agtggctgct
+     3181 gccagtggcg ataagtcgtg tcttaccggg ttggactcaa gacgatagtt accggataag
+     3241 gcgcagcggt cgggctgaac ggggggttcg tgcacacagc ccagcttgga gcgaacgacc
+     3301 tacaccgaac tgagatacct acagcgtgag ctatgagaaa gcgccacgct tcccgaaggg
+     3361 agaaaggcgg acaggtatcc ggtaagcggc agggtcggaa caggagagcg cacgagggag
+     3421 cttccagggg gaaacgcctg gtatctttat agtcctgtcg ggtttcgcca cctctgactt
+     3481 gagcgtcgat ttttgtgatg ctcgtcaggg gggcggagcc tatggaaaaa cgccagcaac
+     3541 gcggcctttt tacggttcct ggccttttgc tggccttttg ctcacatgtt ctttcctgcg
+     3601 ttatcccctg attctgtgga taaccgtatt accgcctttg agtgagctga taccgctcgc
+     3661 cgcagccgaa cgaccgagcg cagcgagtca gtgagcgagg aagcggaaga gc
+//

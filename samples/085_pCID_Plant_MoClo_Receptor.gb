@@ -1,0 +1,59 @@
+LOCUS       pCID_Plant_MoClo        1642 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  Phytobrick standard plant modular cloning receptor with BsaI/BsmBI
+            compatibility..
+ACCESSION   pCID_Plant_MoClo
+VERSION     pCID_Plant_MoClo
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     misc_feature    1..26
+                     /label="BsaI Cassette"
+                     /note="Type IIS BsaI Golden Gate cloning assembly cassette"
+                     /ApEinfo_fcolor="#d946ef"
+     misc_feature    27..53
+                     /label="BsmBI Cassette"
+                     /note="Type IIS BsmBI Golden Gate cloning assembly
+                     cassette"
+                     /ApEinfo_fcolor="#c026d3"
+     CDS             54..869
+                     /label="KanR / NeoR"
+                     /note="Neomycin/Kanamycin phosphotransferase selection
+                     marker"
+                     /ApEinfo_fcolor="#eab308"
+     rep_origin      870..1642
+                     /label="ori (pUC)"
+                     /note="High-copy ColE1-derived replication origin in E.
+                     coli"
+                     /ApEinfo_fcolor="#a855f7"
+ORIGIN
+        1 ggtctcacta gtaggtctca gagacccgtc tcactagtag cgtctcagag acgatgagcc
+       61 atattcaacg ggaaacgtct tgctcgaggc cgcgattaaa ttccaacatg gatgctgatt
+      121 tatatgggta taaatgggct cgcgataatg tcgggcaatc aggtgcgaca atctatcgat
+      181 tgtatgggaa gcccgatgcg ccagagttgt ttctgaaaca tggcaaaggt agcgttgcca
+      241 atgatgttac agatgagatg gtcagactaa actggctgac ggaatttatg cctcttccga
+      301 ccatcaagca ttttatccgt actcctgatg atgcatggtt actcaccact gcgatccccg
+      361 ggaaaacagc attccaggta ttagaagaat atcctgattc aggtgaaaat attgttgatg
+      421 cgctggcagt gttcctgcgc cggttgcatt cgattcctgt ttgtaattgt ccttttaaca
+      481 gcgatcgcgt atttcgtctc gctcaggcgc aatcacgaat gaataacggt ttggttgatg
+      541 cgagtgattt tgatgacgag cgtaatggct ggcctgttga acaagtctgg aaagaaatgc
+      601 ataagctttt gccattctca ccggattcag tcgtcactca tggtgatttc tcacttgata
+      661 accttatttt tgacgagggg aaattaatag gttgtattga tgttggacga gtcggaatcg
+      721 cagaccgata ccaggatctt gccatcctat ggaactgcct cggtgagttt tctccttcat
+      781 tacagaaacg gctttttcaa aaatatggta ttgataatcc tgatatgaat aaattgcagt
+      841 ttcatttgat gctcgatgag tttttctaat tgagatcctt tttttctgcg cgtaatctgc
+      901 tgcttgcaaa caaaaaaacc accgctacca gcggtggttt gtttgccgga tcaagagcta
+      961 ccaactcttt ttccgaaggt aactggcttc agcagagcgc agataccaaa tactgtcctt
+     1021 ctagtgtagc cgtagttagg ccaccacttc aagaactctg tagcaccgcc tacatacctc
+     1081 gctctgctaa tcctgttacc agtggctgct gccagtggcg ataagtcgtg tcttaccggg
+     1141 ttggactcaa gacgatagtt accggataag gcgcagcggt cgggctgaac ggggggttcg
+     1201 tgcacacagc ccagcttgga gcgaacgacc tacaccgaac tgagatacct acagcgtgag
+     1261 ctatgagaaa gcgccacgct tcccgaaggg agaaaggcgg acaggtatcc ggtaagcggc
+     1321 agggtcggaa caggagagcg cacgagggag cttccagggg gaaacgcctg gtatctttat
+     1381 agtcctgtcg ggtttcgcca cctctgactt gagcgtcgat ttttgtgatg ctcgtcaggg
+     1441 gggcggagcc tatggaaaaa cgccagcaac gcggcctttt tacggttcct ggccttttgc
+     1501 tggccttttg ctcacatgtt ctttcctgcg ttatcccctg attctgtgga taaccgtatt
+     1561 accgcctttg agtgagctga taccgctcgc cgcagccgaa cgaccgagcg cagcgagtca
+     1621 gtgagcgagg aagcggaaga gc
+//

@@ -1,0 +1,62 @@
+LOCUS       Synthetic_Biolog        1762 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  Ultra-low-copy stringent regulatory synthetic gene circuit (Library
+            Variant 13, Synthetic Biology Circuits).
+ACCESSION   Synthetic_Biolog
+VERSION     Synthetic_Biolog
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     promoter        1..80
+                     /label="T7 promoter"
+                     /note="Bacteriophage T7 RNA polymerase promoter"
+                     /ApEinfo_fcolor="#22c55e"
+     CDS             81..788
+                     /label="mTagBFP2"
+                     /note="Bright Blue Fluorescent Protein"
+                     /ApEinfo_fcolor="#3b82f6"
+     terminator      789..835
+                     /label="T7 terminator"
+                     /note="T7 transcription terminator"
+                     /ApEinfo_fcolor="#ef4444"
+     CDS             836..1495
+                     /label="CmR (cat)"
+                     /note="Chloramphenicol acetyltransferase selection marker"
+                     /ApEinfo_fcolor="#b45309"
+     rep_origin      1496..1762
+                     /label="pSC101 ori"
+                     /note="Stringent low-copy plasmid origin (~5 copies/cell)"
+                     /ApEinfo_fcolor="#8b5cf6"
+ORIGIN
+        1 taatacgact cactataggg agaccacaac ggtttccctc tagaaataat tttgtttaac
+       61 tttaagaagg agatatacca atggtgtcta agggcgaaga gctgattaag gagaacatgc
+      121 acatgaagct gtacatggag ggcaccgtga acaaccacca cttcaagtgc acatccgagg
+      181 gcgaaggcaa gccctacgag ggcacccaga ccatgagaat caaggcggtc gagggcggcc
+      241 ctctcccctt cgccttcgac atcctggcta ctagcttcct ctacggcagc aagaccttca
+      301 tcaaccacac ccagggcatc cccgacttct ttaagcagtc cttccctgag ggcttcacat
+      361 gggagagagt caccacatac gaagacgggg gcgtgctgac cgctacccag gacaccagcc
+      421 tccaggacgg ctgcctcatc tacaacgtca agatcagagg ggtgaacttc acatccaacg
+      481 gccctgtgat gcagaagaaa acactcggct gggaggcctt caccgagacg ctgtaccccg
+      541 ctgacggcgg cctggaaggc agaaacgaca tggccctgaa gctcgtgggc gggagccatc
+      601 tgatcgcaaa catcaagacc acatatagat ccaagaaacc cgctaagaac ctcaagatgc
+      661 ctggcgtcta ctatgtggac tacagactgg aaagaatcaa ggaggccaac aacgagacct
+      721 acgtcgagca gcacgaggtg gcagtggcca gatactgcga cctccctagc aaactggggc
+      781 acagataata gcataacccc ttggggcctc taaacgggtc ttgaggggtt ttttgatgga
+      841 gaaaaaaatc actggatata ccaccgttga tatatcccaa tggcatcgta aagaacattt
+      901 tgaggcattt cagtcagttg ctcaatgtac ctataaccag accgttcagc tggatattac
+      961 ggccttttta aagaccgtaa agaaaaataa gcacaagttt tatccggcct ttattcacat
+     1021 tcttgcccgc ctgatgaatg ctcatccgga attccgtatg gcaatgaaag acggtgagct
+     1081 ggtgatatgg gatagtgttc acccttgtta caccgttttc catgagcaaa ctgaaacgtt
+     1141 ttcatcgctc tggagtgaat accacgacga tttccggcag tttctacaca tatattcgca
+     1201 agatgtggcg tgttacggtg aaaacctggc ctatttccct aaagggttta ttgagaatat
+     1261 gtttttcgtc tcagccaatc cctgggtgag tttcaccagt tttgatttaa acgtggccaa
+     1321 tatggacaac ttcttcgccc ccgttttcac catgggcaaa tattatacgc aaggcgacaa
+     1381 ggtgctgatg ccgctggcga ttcaggttca tcatgccgtt tgtgatggct tccatgtcgg
+     1441 cagaatgctt aatgaattac aacagtactg cgatgagtgg cagggcgggg cgtaatgccc
+     1501 gtattattca tgtcctttgt ccgtattatt catgtccttt gtccgtatta ttcatgtcct
+     1561 ttgtccgtat tattcatgtc ctttgtccgt attattcatg tcctttgtcc gtattattca
+     1621 tgtcctttgt ccgtattatt catgtccttt gtccgtatta ttcatgtcct ttgtcctatt
+     1681 attcatgtcc tttgtcctat tattcatgtc ctttgtccgt attattcatg tcctttgtcc
+     1741 gtattattca tgtcctttgt cc
+//

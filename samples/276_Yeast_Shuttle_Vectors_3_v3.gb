@@ -1,0 +1,98 @@
+LOCUS       Yeast_Shuttle_Ve        3452 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  Yeast 2-micron episomal cloning vector (YEp series) (Library Variant
+            3, Yeast Shuttle Vectors).
+ACCESSION   Yeast_Shuttle_Ve
+VERSION     Yeast_Shuttle_Ve
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     misc_feature    1..57
+                     /label="Multiple Cloning Site (MCS)"
+                     /note="EcoRI, SacI, KpnI, SmaI, BamHI, XbaI, SalI, PstI,
+                     SphI, HindIII"
+                     /ApEinfo_fcolor="#ec4899"
+     terminator      58..351
+                     /label="CYC1 terminator"
+                     /note="Yeast cytochrome c-1 transcription terminator"
+                     /ApEinfo_fcolor="#991b1b"
+     CDS             352..1155
+                     /label="URA3 Marker"
+                     /note="Orotidine-5'-phosphate decarboxylase for yeast
+                     selection"
+                     /ApEinfo_fcolor="#ea580c"
+     rep_origin      1156..1618
+                     /label="2-micron ori"
+                     /note="High-copy endogenous 2-micron plasmid origin in
+                     yeast"
+                     /ApEinfo_fcolor="#581c87"
+     CDS             1619..2679
+                     /label="AmpR (bla)"
+                     /note="Beta-lactamase conferring ampicillin resistance"
+                     /ApEinfo_fcolor="#f59e0b"
+     rep_origin      2680..3452
+                     /label="ori (pUC)"
+                     /note="High-copy ColE1-derived replication origin in E.
+                     coli"
+                     /ApEinfo_fcolor="#a855f7"
+ORIGIN
+        1 gaattcgagc tcggtacccg gggatcctct agagtcgacc tgcaggcatg caagcttgca
+       61 cccaaacaca catacacaca cacacacaca cacacacaca cacatacaca cacacacata
+      121 cacacacaca catacacaca cacacacata cacacacaca catacacaca cacacataca
+      181 cacacacaca catacacaca cacacataca cacacacaca tacacacaca cacacataca
+      241 cacacacaca tacacacaca cacatacaca cacacacaca tacacacaca cacatacaca
+      301 cacacacata cacacacaca cacatacaca cacacacata cacacacaca catgtcgaaa
+      361 gctacatata aggaacgtgc tgctactcat cctagtcctg ttgctgccaa gctatttaat
+      421 atcatgcacg aaaagcaaac aaacttgtgt gcttcattgg atgttcgtac caccaaggaa
+      481 ttactggagt tagttgaagc attaggtccc aaaatttgtt tactaaaaac acatgtggat
+      541 atcttgactg atttttccat ggagggcaca gttaagccgc taaaggcatt atccgccaag
+      601 tacaattttt tactcttcga agacagaaaa tttgctgaca ttggtaatac agtcaaattg
+      661 cagtactctg cgggtgtata cagaatagca gaatgggcag acattacgaa tgcacacggt
+      721 gtggtgggcc caggtattgt tagcggtttg aagcaggcgg cagaagaagt aacaaaggaa
+      781 cctagaggcc ttttgatgtt agcagaattg tcatgcaagg gctccctatc tactggagaa
+      841 tatactaagg gtactgttga cattgcgaag agcgacaaag attttgttat cggctttatt
+      901 gctcaaagag acatgggtgg aagagatgaa ggttacgatt ggttgattat gacacccggt
+      961 gtgggtttag atgacaaggg agacgcattg ggtcaacagt atagaaccgt ggatgatgtg
+     1021 gtctctacag gatctgacat tattattgtt ggaagaggac tatttgcaaa gggaagggat
+     1081 gctaaggtag agggtgaacg ttacagaaaa gcaggctggg aagcatattt gagaagatgc
+     1141 ggccagcaaa actaatctgc agatcgtctt cgagaacttt tcgtccttga ggttcatcaa
+     1201 ttttgtcgtc ttgaggttca tcaattttgt cgtcttgagg ttcatcaatt ttgtcgtctt
+     1261 gaggttcatc aattttgtcg tcttgaggtt catcaatttt gtcgtcttga ggttcatcaa
+     1321 ttttgtcgtc ttgaggttca tcaattttgt cgtcttgagg ttcatcaatt ttgtcgtctt
+     1381 gaggttcatc aattttgtcg tcttgaggtt catcaatttt gtcgtcttga ggttcatcaa
+     1441 ttttgtcgtc ttgaggttca tcaattttgt cgtcttgagg ttcatcaatt ttgtcgtctt
+     1501 gaggttcatc aattttgtcg tcttgaggtt catcaatttt gtcgtcttga ggttcatcaa
+     1561 ttttgtcgtc ttgaggttca tcaattttgt cgtcttgagg ttcatcaatt ttgtcgtctt
+     1621 accaatgctt aatcagtgag gcacctatct cagcgatctg tctatttcgt tcatccatag
+     1681 ttgcctgact ccccgtcgtg tagataacta cgatacggga gggcttacca tctggcccca
+     1741 gtgctgcaat gataccgcga gacccacgct caccggctcc agatttatca gcaataaacc
+     1801 agccagccgg aagggccgag cgcagaagtg gtcctgcaac tttatccgcc tccatccagt
+     1861 ctattaattg ttgccgggaa gctagagtaa gtagttcgcc agttaatagt ttgcgcaacg
+     1921 ttgttgccat tgctacaggc atcgtggtgt cacgctcgtc gtttggtatg gcttcattca
+     1981 gctccggttc ccaacgatca aggcgagtta catgatcccc catgttgtgc aaaaaagcgg
+     2041 ttagctcctt cggtcctccg atcgttgtca gaagtaagtt ggccgcagtg ttatcactca
+     2101 tggttatggc agcactgcat aattctctta ctgtcatgcc atccgtaaga tgcttttctg
+     2161 tgactggtga gtactcaacc aagtcattct gagaatagtg tatgcggcga ccgagttgct
+     2221 cttgcccggc gtcaatacgg gataataccg cgccacatag cagaacttta aaagtgctca
+     2281 tcattggaaa acgttcttcg gggcgaaaac tctcaaggat cttaccgctg ttgagatcca
+     2341 gttcgatgta acccactcgt gcacccaact gatcttcagc atcttttact ttcaccagcg
+     2401 tttctgggtg agcaaaaaca ggaaggcaaa atgccgcaaa aaagggaata agggcgacac
+     2461 ggaaatgttg aatactcata ctcttccttt ttcaatatta ttgaagcatt tatcagggtt
+     2521 attgtctcat gagcggatac atatttgaat gtatttagaa aaataaacaa ataggggttc
+     2581 cgcgcacatt tccccgaaaa gtgccacctg acgtctaaga aaccattatt atcatgacat
+     2641 taacctataa aaataggcgt atcacgaggc cctttcgtct tgagatcctt tttttctgcg
+     2701 cgtaatctgc tgcttgcaaa caaaaaaacc accgctacca gcggtggttt gtttgccgga
+     2761 tcaagagcta ccaactcttt ttccgaaggt aactggcttc agcagagcgc agataccaaa
+     2821 tactgtcctt ctagtgtagc cgtagttagg ccaccacttc aagaactctg tagcaccgcc
+     2881 tacatacctc gctctgctaa tcctgttacc agtggctgct gccagtggcg ataagtcgtg
+     2941 tcttaccggg ttggactcaa gacgatagtt accggataag gcgcagcggt cgggctgaac
+     3001 ggggggttcg tgcacacagc ccagcttgga gcgaacgacc tacaccgaac tgagatacct
+     3061 acagcgtgag ctatgagaaa gcgccacgct tcccgaaggg agaaaggcgg acaggtatcc
+     3121 ggtaagcggc agggtcggaa caggagagcg cacgagggag cttccagggg gaaacgcctg
+     3181 gtatctttat agtcctgtcg ggtttcgcca cctctgactt gagcgtcgat ttttgtgatg
+     3241 ctcgtcaggg gggcggagcc tatggaaaaa cgccagcaac gcggcctttt tacggttcct
+     3301 ggccttttgc tggccttttg ctcacatgtt ctttcctgcg ttatcccctg attctgtgga
+     3361 taaccgtatt accgcctttg agtgagctga taccgctcgc cgcagccgaa cgaccgagcg
+     3421 cagcgagtca gtgagcgagg aagcggaaga gc
+//

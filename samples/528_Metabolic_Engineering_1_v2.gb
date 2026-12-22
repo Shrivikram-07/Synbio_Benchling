@@ -1,0 +1,100 @@
+LOCUS       Metabolic_Engine        3272 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  Multigene metabolic biosynthesis operon cassette (Module A) (Library
+            Variant 2, Metabolic Engineering).
+ACCESSION   Metabolic_Engine
+VERSION     Metabolic_Engine
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     promoter        1..80
+                     /label="T7 promoter"
+                     /note="Bacteriophage T7 RNA polymerase promoter"
+                     /ApEinfo_fcolor="#22c55e"
+     CDS             81..755
+                     /label="GST Tag"
+                     /note="Glutathione S-transferase affinity tag"
+                     /ApEinfo_fcolor="#0891b2"
+     terminator      756..802
+                     /label="T7 terminator"
+                     /note="T7 transcription terminator"
+                     /ApEinfo_fcolor="#ef4444"
+     promoter        803..890
+                     /label="T7-lac promoter"
+                     /note="IPTG-regulated T7 promoter with lac operator"
+                     /ApEinfo_fcolor="#16a34a"
+     CDS             891..2006
+                     /label="MBP Tag"
+                     /note="Maltose binding protein solubilization tag"
+                     /ApEinfo_fcolor="#059669"
+     terminator      2007..2053
+                     /label="T7 terminator"
+                     /note="T7 transcription terminator"
+                     /ApEinfo_fcolor="#ef4444"
+     CDS             2054..2713
+                     /label="CmR (cat)"
+                     /note="Chloramphenicol acetyltransferase selection marker"
+                     /ApEinfo_fcolor="#b45309"
+     rep_origin      2714..3272
+                     /label="p15A ori"
+                     /note="Medium-copy plasmid origin (~10-12 copies,
+                     compatible with ColE1)"
+                     /ApEinfo_fcolor="#9333ea"
+ORIGIN
+        1 taatacgact cactataggg agaccacaac ggtttccctc tagaaataat tttgtttaac
+       61 tttaagaagg agatatacca atgtccccta tactaggtta ttggaaaatt aagggccttg
+      121 tgcaacccac tcgacttctt ttggaatatc ttgaagaaaa atatgaagag catttgtatg
+      181 agcgcgatga aggtgataaa tggcgaaaca aaaagtttga attgggtttg gagtttccca
+      241 atcttcctta ttatattgat ggtgatgtta aattaacaca gtctatggcc atcatacgtt
+      301 atatagctga caagcacaac atgttgggtg gttgtccaaa agagcgtgca gagatttcaa
+      361 tgcttgaagg agcggttttg gatattagat acggtgtttc gagaattgca tatagtaaag
+      421 actttgaaac tctcaaagtt gattttctta gcaagctacc tgaaatgctg aaaatgttcg
+      481 aagatcgttt atgtcataaa acatatttaa atggtgatca tgtaacccat cctgacttca
+      541 tgttgtatga cgctcttgat gttgttttat acatggaccc aatgtgcctg gatgcgttcc
+      601 caaaattagt ttgttttaaa aaacgtattg aagctatccc acaaattgat aagtacttga
+      661 aatccagcaa gtatatagca tggcctttgc agggctggca agccacgttt ggtggtggcg
+      721 accatcctcc aaaatcggat ctggttccgc gttagtagca taaccccttg gggcctctaa
+      781 acgggtcttg aggggttttt tgtaatacga ctcactatag gggaattgtg agcggataac
+      841 aattcccctc tagaaataat tttgtttaac tttaagaagg agatatacca atgaaaatcg
+      901 aagaaggtaa actggtaatc tggattaacg gcgataaagg ctataacggt ctcgctgaag
+      961 tcggtaagaa attcgagaaa gataccggaa ttaaagtcac cgttgagcat ccggataaac
+     1021 tggaagagaa attcccacag gttgcggcaa ctggcgatgg ccctgacatt atcttctggg
+     1081 cacacgaccg ctttggtggc tacgctcaat ctggcctgtt ggctgaaatc accccggaca
+     1141 aagcgttcca ggacaagctg tatccgttta cctgggatgc cgtacgttac aacggcaagc
+     1201 tgattgctta cccgatcgct gttgaagcgt tatcgctgat ttataacaaa gatctgctgc
+     1261 cgaacccgcc aaaaacctgg gaagagatcc cggcgctgga taaagaactg aaagcgaaag
+     1321 gtaagagcgc gctgatgttc aacctgcaag aaccgtactt cacctggccg ctgattgctg
+     1381 ctgacggggg ttatgcgttc aagtatgaaa acggcaagta cgacattaaa gacgtgggcg
+     1441 tggataacgc tggcgcgaaa gcgggtctga ccttcctggt tgacctgatt aaaaacaaac
+     1501 acatgaatgc agacaccgat tactccatcg cagaagctgc ctttaataaa ggcgaaacag
+     1561 cgatgaccat caacggcccg tgggcatggt ccaacatcga caccagcaaa gtgaattatg
+     1621 gtgtaacggt actgccgacc ttcaagggtc aaccatccaa accgttcgtt ggcgtgctga
+     1681 gcgcaggtat taacgccgcc agtccgaaca aagagctggc aaaagagttc ctcgaaaact
+     1741 atctgctgac tgatgaaggt ctggaagcgg ttaataaaga caaaccgctg ggtgccgtag
+     1801 cgctgaagtc ttacgaggaa gagttggcga aagatccacg tattgccgcc accatggaaa
+     1861 acgcccagaa aggtgaaatc atgccgaaca tcccgcagat gtccgctttc tggtatgccg
+     1921 tgcgtactgc ggtgatcaac gccgccagcg gtcgtcagac tgtcgatgaa gccctgaaag
+     1981 acgcgcagac taattcgagc tcggtatagc ataacccctt ggggcctcta aacgggtctt
+     2041 gaggggtttt ttgatggaga aaaaaatcac tggatatacc accgttgata tatcccaatg
+     2101 gcatcgtaaa gaacattttg aggcatttca gtcagttgct caatgtacct ataaccagac
+     2161 cgttcagctg gatattacgg cctttttaaa gaccgtaaag aaaaataagc acaagtttta
+     2221 tccggccttt attcacattc ttgcccgcct gatgaatgct catccggaat tccgtatggc
+     2281 aatgaaagac ggtgagctgg tgatatggga tagtgttcac ccttgttaca ccgttttcca
+     2341 tgagcaaact gaaacgtttt catcgctctg gagtgaatac cacgacgatt tccggcagtt
+     2401 tctacacata tattcgcaag atgtggcgtg ttacggtgaa aacctggcct atttccctaa
+     2461 agggtttatt gagaatatgt ttttcgtctc agccaatccc tgggtgagtt tcaccagttt
+     2521 tgatttaaac gtggccaata tggacaactt cttcgccccc gttttcacca tgggcaaata
+     2581 ttatacgcaa ggcgacaagg tgctgatgcc gctggcgatt caggttcatc atgccgtttg
+     2641 tgatggcttc catgtcggca gaatgcttaa tgaattacaa cagtactgcg atgagtggca
+     2701 gggcggggcg taaagttctc ttactgtcat gccatccgta agatgctttt ctgtgactgg
+     2761 tgagtactca accaagtcat tctgagaata gtgtatgcgg cgaccgagtt gctcttgccc
+     2821 ggcgtcaata cgggataata ccgcgccaca tagcagaact ttaaaagtgc tcatcattgg
+     2881 aaaacgttct tcggggcgaa aactctcaag gatcttaccg ctgttgagat ccagttcgat
+     2941 gtaacccact cgtgcaccca actgatcttc agcatctttt actttcacca gcgtttctgg
+     3001 gtgagcaaaa acaggaaggc aaaatgccgc aaaaaaggga ataagggcga cacggaaatg
+     3061 ttgaatactc atactcttcc tttttcaata ttattgaagc atttatcagg gttattgtct
+     3121 catgagcgga tacatatttg aatgtattta gaaaaataaa caaatagggg ttccgcgcac
+     3181 atttccccga aaagtgccac ctgacgtcta agaaaccatt attatcatga cattaaccta
+     3241 taaaaatagg cgtatcacga ggccctttcg tc
+//

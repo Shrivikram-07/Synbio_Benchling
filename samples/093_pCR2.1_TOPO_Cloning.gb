@@ -1,0 +1,85 @@
+LOCUS       pCR2.1_TOPO_Clon        2943 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  Topoisomerase I-activated vector for 5-minute room temperature PCR
+            cloning..
+ACCESSION   pCR2.1_TOPO_Clon
+VERSION     pCR2.1_TOPO_Clon
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     promoter        1..236
+                     /label="Plac promoter"
+                     /note="Bacterial lac operon promoter"
+                     /ApEinfo_fcolor="#22c55e"
+     misc_feature    237..293
+                     /label="Multiple Cloning Site (MCS)"
+                     /note="EcoRI, SacI, KpnI, SmaI, BamHI, XbaI, SalI, PstI,
+                     SphI, HindIII"
+                     /ApEinfo_fcolor="#ec4899"
+     CDS             294..1109
+                     /label="KanR / NeoR"
+                     /note="Neomycin/Kanamycin phosphotransferase selection
+                     marker"
+                     /ApEinfo_fcolor="#eab308"
+     CDS             1110..2170
+                     /label="AmpR (bla)"
+                     /note="Beta-lactamase conferring ampicillin resistance"
+                     /ApEinfo_fcolor="#f59e0b"
+     rep_origin      2171..2943
+                     /label="ori (pUC)"
+                     /note="High-copy ColE1-derived replication origin in E.
+                     coli"
+                     /ApEinfo_fcolor="#a855f7"
+ORIGIN
+        1 tcgcgcgttt cggtgatgac ggtgaaaacc tctgacacat gcagctcccg gagacggtca
+       61 cagcttgtct gtaagcggat gccgggagca gacaagcccg tcagggcgcg tcagcgggtg
+      121 ttggcgggtg tcggggctgg cttaactatg cggcatcaga gcagattgta ctgagagtgc
+      181 accatatgcg gtgtgaaata ccgcacagat gcgtaaggag aaaataccgc atcagggaat
+      241 tcgagctcgg tacccgggga tcctctagag tcgacctgca ggcatgcaag cttatgagcc
+      301 atattcaacg ggaaacgtct tgctcgaggc cgcgattaaa ttccaacatg gatgctgatt
+      361 tatatgggta taaatgggct cgcgataatg tcgggcaatc aggtgcgaca atctatcgat
+      421 tgtatgggaa gcccgatgcg ccagagttgt ttctgaaaca tggcaaaggt agcgttgcca
+      481 atgatgttac agatgagatg gtcagactaa actggctgac ggaatttatg cctcttccga
+      541 ccatcaagca ttttatccgt actcctgatg atgcatggtt actcaccact gcgatccccg
+      601 ggaaaacagc attccaggta ttagaagaat atcctgattc aggtgaaaat attgttgatg
+      661 cgctggcagt gttcctgcgc cggttgcatt cgattcctgt ttgtaattgt ccttttaaca
+      721 gcgatcgcgt atttcgtctc gctcaggcgc aatcacgaat gaataacggt ttggttgatg
+      781 cgagtgattt tgatgacgag cgtaatggct ggcctgttga acaagtctgg aaagaaatgc
+      841 ataagctttt gccattctca ccggattcag tcgtcactca tggtgatttc tcacttgata
+      901 accttatttt tgacgagggg aaattaatag gttgtattga tgttggacga gtcggaatcg
+      961 cagaccgata ccaggatctt gccatcctat ggaactgcct cggtgagttt tctccttcat
+     1021 tacagaaacg gctttttcaa aaatatggta ttgataatcc tgatatgaat aaattgcagt
+     1081 ttcatttgat gctcgatgag tttttctaat taccaatgct taatcagtga ggcacctatc
+     1141 tcagcgatct gtctatttcg ttcatccata gttgcctgac tccccgtcgt gtagataact
+     1201 acgatacggg agggcttacc atctggcccc agtgctgcaa tgataccgcg agacccacgc
+     1261 tcaccggctc cagatttatc agcaataaac cagccagccg gaagggccga gcgcagaagt
+     1321 ggtcctgcaa ctttatccgc ctccatccag tctattaatt gttgccggga agctagagta
+     1381 agtagttcgc cagttaatag tttgcgcaac gttgttgcca ttgctacagg catcgtggtg
+     1441 tcacgctcgt cgtttggtat ggcttcattc agctccggtt cccaacgatc aaggcgagtt
+     1501 acatgatccc ccatgttgtg caaaaaagcg gttagctcct tcggtcctcc gatcgttgtc
+     1561 agaagtaagt tggccgcagt gttatcactc atggttatgg cagcactgca taattctctt
+     1621 actgtcatgc catccgtaag atgcttttct gtgactggtg agtactcaac caagtcattc
+     1681 tgagaatagt gtatgcggcg accgagttgc tcttgcccgg cgtcaatacg ggataatacc
+     1741 gcgccacata gcagaacttt aaaagtgctc atcattggaa aacgttcttc ggggcgaaaa
+     1801 ctctcaagga tcttaccgct gttgagatcc agttcgatgt aacccactcg tgcacccaac
+     1861 tgatcttcag catcttttac tttcaccagc gtttctgggt gagcaaaaac aggaaggcaa
+     1921 aatgccgcaa aaaagggaat aagggcgaca cggaaatgtt gaatactcat actcttcctt
+     1981 tttcaatatt attgaagcat ttatcagggt tattgtctca tgagcggata catatttgaa
+     2041 tgtatttaga aaaataaaca aataggggtt ccgcgcacat ttccccgaaa agtgccacct
+     2101 gacgtctaag aaaccattat tatcatgaca ttaacctata aaaataggcg tatcacgagg
+     2161 ccctttcgtc ttgagatcct ttttttctgc gcgtaatctg ctgcttgcaa acaaaaaaac
+     2221 caccgctacc agcggtggtt tgtttgccgg atcaagagct accaactctt tttccgaagg
+     2281 taactggctt cagcagagcg cagataccaa atactgtcct tctagtgtag ccgtagttag
+     2341 gccaccactt caagaactct gtagcaccgc ctacatacct cgctctgcta atcctgttac
+     2401 cagtggctgc tgccagtggc gataagtcgt gtcttaccgg gttggactca agacgatagt
+     2461 taccggataa ggcgcagcgg tcgggctgaa cggggggttc gtgcacacag cccagcttgg
+     2521 agcgaacgac ctacaccgaa ctgagatacc tacagcgtga gctatgagaa agcgccacgc
+     2581 ttcccgaagg gagaaaggcg gacaggtatc cggtaagcgg cagggtcgga acaggagagc
+     2641 gcacgaggga gcttccaggg ggaaacgcct ggtatcttta tagtcctgtc gggtttcgcc
+     2701 acctctgact tgagcgtcga tttttgtgat gctcgtcagg ggggcggagc ctatggaaaa
+     2761 acgccagcaa cgcggccttt ttacggttcc tggccttttg ctggcctttt gctcacatgt
+     2821 tctttcctgc gttatcccct gattctgtgg ataaccgtat taccgccttt gagtgagctg
+     2881 ataccgctcg ccgcagccga acgaccgagc gcagcgagtc agtgagcgag gaagcggaag
+     2941 agc
+//

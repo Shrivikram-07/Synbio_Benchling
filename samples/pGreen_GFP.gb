@@ -1,0 +1,63 @@
+LOCUS       pGreen_GFP              1532 bp    DNA     circular SYN 20-NOV-2026
+DEFINITION  Synthetic E. coli expression vector encoding enhanced Green Fluorescent Protein (eGFP).
+ACCESSION   pGreen_GFP
+VERSION     pGreen_GFP.1
+KEYWORDS    reporter vector; GFP; fluorescence; cloning.
+SOURCE      synthetic DNA construct
+  ORGANISM  synthetic DNA construct
+FEATURES             Location/Qualifiers
+     promoter        35..110
+                     /label="Plac promoter"
+                     /note="IPTG-inducible promoter"
+                     /ApEinfo_fcolor="#22c55e"
+     RBS             125..139
+                     /label="RBS"
+                     /note="Ribosome binding site (Shine-Dalgarno)"
+                     /ApEinfo_fcolor="#eab308"
+     CDS             150..869
+                     /label="eGFP Reporter"
+                     /gene="egfp"
+                     /product="Enhanced Green Fluorescent Protein"
+                     /note="Fluorescent reporter gene (509 nm emission)"
+                     /ApEinfo_fcolor="#10b981"
+     terminator      890..965
+                     /label="T7 terminator"
+                     /note="Transcription terminator"
+                     /ApEinfo_fcolor="#ef4444"
+     rep_origin      1020..1380
+                     /label="ori (pUC origin)"
+                     /note="High-copy ColE1-derived replication origin"
+                     /ApEinfo_fcolor="#a855f7"
+     CDS             complement(1400..1520)
+                     /label="AmpR (truncated)"
+                     /gene="bla"
+                     /note="Beta-lactamase selection marker"
+                     /ApEinfo_fcolor="#f59e0b"
+ORIGIN
+        1 tctagagtcg acctgcaggc atgcaagctt ggcactggcc gtcgttttac aacgtcgtga
+       61 ctgggaaaac cctggcgtta cccaacttaa tcgccttgca gcacatcccc ctttcgccag
+      121 ctggcgtaat aggaggaatt aaccatgagt aaaggagaag aacttttcac tggagttgtc
+      181 ccaattcttg ttgaattaga tggtgatgtt aatgggcaca aattttctgt cagtggagag
+      241 ggtgaaggtg atgcaacata cggaaaactt acccttaaat ttatttgcac tactggaaaa
+      301 ctacctgttc catggccaac acttgtcact actttctctt atggtgttca atgcttttca
+      361 agatacccag atcatatgaa acagcatgac tttttcaaga gtgccatgcc cgaaggttat
+      421 gtacaggaaa gaactatatt tttcaaagat gacgggaact acaagacacg tgctgaagtc
+      481 aagtttgaag gtgataccct tgttaataga atcgagttaa aaggtattga ttttaaagaa
+      541 gatggaaaca ttcttggaca caaattggaa tacaactata actcacacaa tgtatacatc
+      601 atggcagaca aacaaaagaa tggaatcaaa gttaacttca aaattagaca caacattgaa
+      661 gatggaagcg ttcaactagc agaccattat caacaaaata ctccaattgg cgatggccct
+      721 gtccttttac cagacaacca ttacctgtcc acacaatctg ccctttcgaa agatcccaac
+      781 gaaaagagag accacatggt ccttcttgag tttgtaacag ctgctgggat tacacatggc
+      841 atggatgaac tatacaaata agaattctag cataacccct tggggcctct aaacgggtct
+      901 tgaggggttt tttgctgaaa ggaggaacta tatccggatt ggcgaatggg acgcgccctg
+      961 tagcggcgca ttaagcgcgg cgggtgtggt ggttacgcgc agcgtgaccg ctacacttgc
+     1021 cagcgcccta gcgcccgctc ctttcgcttt cttcccttcc tttctcgcca cgttcgccgg
+     1081 ctttccccgt caagctctaa atcgggggct ccctttaggg ttccgattta gtgctttacg
+     1141 gcacctcgac cccaaaaaac ttgattaggg tgatggttca cgtagtgggc catcgccctg
+     1201 atagacggtt tttcgccctt tgacgttgga gtccacgttc tttaatagtg gactcttgtt
+     1261 ccaaactgga acaacactca accctatctc ggtctattct tttgatttat aagggatttt
+     1321 gccgatttcg gcctattggt taaaaaatga gctgatttaa caaaaattta acgcgaattt
+     1381 taacaaaata ttaacgttta caatttcagg tggcactttt cggggaaatg tgcgcggaac
+     1441 ccctatttgt ttatttttct aaatacattc aaatatgtat ccgctcatga gacaataacc
+     1501 ctgataaatg cttcaataat attgaaaaag ga
+//

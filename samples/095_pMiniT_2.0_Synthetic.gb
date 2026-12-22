@@ -1,0 +1,67 @@
+LOCUS       pMiniT_2.0_Synth        1960 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  Compact 2.0 kb vector with bidirectional transcription terminators
+            for toxic genes..
+ACCESSION   pMiniT_2.0_Synth
+VERSION     pMiniT_2.0_Synth
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     promoter        1..236
+                     /label="Plac promoter"
+                     /note="Bacterial lac operon promoter"
+                     /ApEinfo_fcolor="#22c55e"
+     misc_feature    237..293
+                     /label="Multiple Cloning Site (MCS)"
+                     /note="EcoRI, SacI, KpnI, SmaI, BamHI, XbaI, SalI, PstI,
+                     SphI, HindIII"
+                     /ApEinfo_fcolor="#ec4899"
+     terminator      294..340
+                     /label="T7 terminator"
+                     /note="T7 transcription terminator"
+                     /ApEinfo_fcolor="#ef4444"
+     CDS             341..1401
+                     /label="AmpR (bla)"
+                     /note="Beta-lactamase conferring ampicillin resistance"
+                     /ApEinfo_fcolor="#f59e0b"
+     rep_origin      1402..1960
+                     /label="p15A ori"
+                     /note="Medium-copy plasmid origin (~10-12 copies,
+                     compatible with ColE1)"
+                     /ApEinfo_fcolor="#9333ea"
+ORIGIN
+        1 tcgcgcgttt cggtgatgac ggtgaaaacc tctgacacat gcagctcccg gagacggtca
+       61 cagcttgtct gtaagcggat gccgggagca gacaagcccg tcagggcgcg tcagcgggtg
+      121 ttggcgggtg tcggggctgg cttaactatg cggcatcaga gcagattgta ctgagagtgc
+      181 accatatgcg gtgtgaaata ccgcacagat gcgtaaggag aaaataccgc atcagggaat
+      241 tcgagctcgg tacccgggga tcctctagag tcgacctgca ggcatgcaag ctttagcata
+      301 accccttggg gcctctaaac gggtcttgag gggttttttg ttaccaatgc ttaatcagtg
+      361 aggcacctat ctcagcgatc tgtctatttc gttcatccat agttgcctga ctccccgtcg
+      421 tgtagataac tacgatacgg gagggcttac catctggccc cagtgctgca atgataccgc
+      481 gagacccacg ctcaccggct ccagatttat cagcaataaa ccagccagcc ggaagggccg
+      541 agcgcagaag tggtcctgca actttatccg cctccatcca gtctattaat tgttgccggg
+      601 aagctagagt aagtagttcg ccagttaata gtttgcgcaa cgttgttgcc attgctacag
+      661 gcatcgtggt gtcacgctcg tcgtttggta tggcttcatt cagctccggt tcccaacgat
+      721 caaggcgagt tacatgatcc cccatgttgt gcaaaaaagc ggttagctcc ttcggtcctc
+      781 cgatcgttgt cagaagtaag ttggccgcag tgttatcact catggttatg gcagcactgc
+      841 ataattctct tactgtcatg ccatccgtaa gatgcttttc tgtgactggt gagtactcaa
+      901 ccaagtcatt ctgagaatag tgtatgcggc gaccgagttg ctcttgcccg gcgtcaatac
+      961 gggataatac cgcgccacat agcagaactt taaaagtgct catcattgga aaacgttctt
+     1021 cggggcgaaa actctcaagg atcttaccgc tgttgagatc cagttcgatg taacccactc
+     1081 gtgcacccaa ctgatcttca gcatctttta ctttcaccag cgtttctggg tgagcaaaaa
+     1141 caggaaggca aaatgccgca aaaaagggaa taagggcgac acggaaatgt tgaatactca
+     1201 tactcttcct ttttcaatat tattgaagca tttatcaggg ttattgtctc atgagcggat
+     1261 acatatttga atgtatttag aaaaataaac aaataggggt tccgcgcaca tttccccgaa
+     1321 aagtgccacc tgacgtctaa gaaaccatta ttatcatgac attaacctat aaaaataggc
+     1381 gtatcacgag gccctttcgt cagttctctt actgtcatgc catccgtaag atgcttttct
+     1441 gtgactggtg agtactcaac caagtcattc tgagaatagt gtatgcggcg accgagttgc
+     1501 tcttgcccgg cgtcaatacg ggataatacc gcgccacata gcagaacttt aaaagtgctc
+     1561 atcattggaa aacgttcttc ggggcgaaaa ctctcaagga tcttaccgct gttgagatcc
+     1621 agttcgatgt aacccactcg tgcacccaac tgatcttcag catcttttac tttcaccagc
+     1681 gtttctgggt gagcaaaaac aggaaggcaa aatgccgcaa aaaagggaat aagggcgaca
+     1741 cggaaatgtt gaatactcat actcttcctt tttcaatatt attgaagcat ttatcagggt
+     1801 tattgtctca tgagcggata catatttgaa tgtatttaga aaaataaaca aataggggtt
+     1861 ccgcgcacat ttccccgaaa agtgccacct gacgtctaag aaaccattat tatcatgaca
+     1921 ttaacctata aaaataggcg tatcacgagg ccctttcgtc
+//

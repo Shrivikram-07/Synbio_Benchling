@@ -1,0 +1,68 @@
+LOCUS       Bacterial_Expres        2018 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  T3 polymerase-driven high expression cloning vector (Library Variant
+            5, Bacterial Expression).
+ACCESSION   Bacterial_Expres
+VERSION     Bacterial_Expres
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     promoter        1..80
+                     /label="T3 promoter"
+                     /note="Bacteriophage T3 RNA polymerase promoter"
+                     /ApEinfo_fcolor="#15803d"
+     misc_feature    81..137
+                     /label="Multiple Cloning Site (MCS)"
+                     /note="EcoRI, SacI, KpnI, SmaI, BamHI, XbaI, SalI, PstI,
+                     SphI, HindIII"
+                     /ApEinfo_fcolor="#ec4899"
+     terminator      138..184
+                     /label="T7 terminator"
+                     /note="T7 transcription terminator"
+                     /ApEinfo_fcolor="#ef4444"
+     CDS             185..1245
+                     /label="AmpR (bla)"
+                     /note="Beta-lactamase conferring ampicillin resistance"
+                     /ApEinfo_fcolor="#f59e0b"
+     rep_origin      1246..2018
+                     /label="ori (pUC)"
+                     /note="High-copy ColE1-derived replication origin in E.
+                     coli"
+                     /ApEinfo_fcolor="#a855f7"
+ORIGIN
+        1 aattaaccct cactaaaggg agaccacaac ggtttccctc tagaaataat tttgtttaac
+       61 tttaagaagg agatatacca gaattcgagc tcggtacccg gggatcctct agagtcgacc
+      121 tgcaggcatg caagctttag cataacccct tggggcctct aaacgggtct tgaggggttt
+      181 tttgttacca atgcttaatc agtgaggcac ctatctcagc gatctgtcta tttcgttcat
+      241 ccatagttgc ctgactcccc gtcgtgtaga taactacgat acgggagggc ttaccatctg
+      301 gccccagtgc tgcaatgata ccgcgagacc cacgctcacc ggctccagat ttatcagcaa
+      361 taaaccagcc agccggaagg gccgagcgca gaagtggtcc tgcaacttta tccgcctcca
+      421 tccagtctat taattgttgc cgggaagcta gagtaagtag ttcgccagtt aatagtttgc
+      481 gcaacgttgt tgccattgct acaggcatcg tggtgtcacg ctcgtcgttt ggtatggctt
+      541 cattcagctc cggttcccaa cgatcaaggc gagttacatg atcccccatg ttgtgcaaaa
+      601 aagcggttag ctccttcggt cctccgatcg ttgtcagaag taagttggcc gcagtgttat
+      661 cactcatggt tatggcagca ctgcataatt ctcttactgt catgccatcc gtaagatgct
+      721 tttctgtgac tggtgagtac tcaaccaagt cattctgaga atagtgtatg cggcgaccga
+      781 gttgctcttg cccggcgtca atacgggata ataccgcgcc acatagcaga actttaaaag
+      841 tgctcatcat tggaaaacgt tcttcggggc gaaaactctc aaggatctta ccgctgttga
+      901 gatccagttc gatgtaaccc actcgtgcac ccaactgatc ttcagcatct tttactttca
+      961 ccagcgtttc tgggtgagca aaaacaggaa ggcaaaatgc cgcaaaaaag ggaataaggg
+     1021 cgacacggaa atgttgaata ctcatactct tcctttttca atattattga agcatttatc
+     1081 agggttattg tctcatgagc ggatacatat ttgaatgtat ttagaaaaat aaacaaatag
+     1141 gggttccgcg cacatttccc cgaaaagtgc cacctgacgt ctaagaaacc attattatca
+     1201 tgacattaac ctataaaaat aggcgtatca cgaggccctt tcgtcttgag atcctttttt
+     1261 tctgcgcgta atctgctgct tgcaaacaaa aaaaccaccg ctaccagcgg tggtttgttt
+     1321 gccggatcaa gagctaccaa ctctttttcc gaaggtaact ggcttcagca gagcgcagat
+     1381 accaaatact gtccttctag tgtagccgta gttaggccac cacttcaaga actctgtagc
+     1441 accgcctaca tacctcgctc tgctaatcct gttaccagtg gctgctgcca gtggcgataa
+     1501 gtcgtgtctt accgggttgg actcaagacg atagttaccg gataaggcgc agcggtcggg
+     1561 ctgaacgggg ggttcgtgca cacagcccag cttggagcga acgacctaca ccgaactgag
+     1621 atacctacag cgtgagctat gagaaagcgc cacgcttccc gaagggagaa aggcggacag
+     1681 gtatccggta agcggcaggg tcggaacagg agagcgcacg agggagcttc cagggggaaa
+     1741 cgcctggtat ctttatagtc ctgtcgggtt tcgccacctc tgacttgagc gtcgattttt
+     1801 gtgatgctcg tcaggggggc ggagcctatg gaaaaacgcc agcaacgcgg cctttttacg
+     1861 gttcctggcc ttttgctggc cttttgctca catgttcttt cctgcgttat cccctgattc
+     1921 tgtggataac cgtattaccg cctttgagtg agctgatacc gctcgccgca gccgaacgac
+     1981 cgagcgcagc gagtcagtga gcgaggaagc ggaagagc
+//

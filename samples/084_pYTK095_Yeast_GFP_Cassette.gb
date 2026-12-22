@@ -1,0 +1,72 @@
+LOCUS       pYTK095_Yeast_GF        2580 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  Yeast Toolkit Level 1 assembly vector containing pre-assembled GFP
+            reporter unit..
+ACCESSION   pYTK095_Yeast_GF
+VERSION     pYTK095_Yeast_GF
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     misc_feature    1..26
+                     /label="BsaI Cassette"
+                     /note="Type IIS BsaI Golden Gate cloning assembly cassette"
+                     /ApEinfo_fcolor="#d946ef"
+     CDS             27..746
+                     /label="eGFP"
+                     /note="Enhanced Green Fluorescent Protein"
+                     /ApEinfo_fcolor="#10b981"
+     CDS             747..1807
+                     /label="AmpR (bla)"
+                     /note="Beta-lactamase conferring ampicillin resistance"
+                     /ApEinfo_fcolor="#f59e0b"
+     rep_origin      1808..2580
+                     /label="ori (pUC)"
+                     /note="High-copy ColE1-derived replication origin in E.
+                     coli"
+                     /ApEinfo_fcolor="#a855f7"
+ORIGIN
+        1 ggtctcacta gtaggtctca gagaccatgg tgagcaaggg cgaggagctg ttcaccgggg
+       61 tggtgcccat cctggtcgag ctggacggcg acgtaaacgg ccacaagttc agcgtgtccg
+      121 gcgagggcga gggcgatgcc acctacggca agctgaccct gaagttcatc tgcaccaccg
+      181 gcaagctgcc cgtgccctgg cccaccctcg tgaccaccct gacctacggc gtgcagtgct
+      241 tcagccgcta ccccgaccac atgaagcagc acgacttctt caagtccgcc atgcccgaag
+      301 gctacgtcca ggagcgcacc atcttcttca aggacgacgg caactacaag acccgcgccg
+      361 aggtgaagtt cgagggcgac accctggtga accgcatcga gctgaagggc atcgacttca
+      421 aggaggacgg caacatcctg gggcacaagc tggagtacaa ctacaacagc cacaacgtct
+      481 atatcatggc cgacaagcag aagaacggca tcaaggtgaa cttcaagatc cgccacaaca
+      541 tcgaggacgg cagcgtgcag ctcgccgacc actaccagca gaacaccccc atcggcgacg
+      601 gccccgtgct gctgcccgac aaccactacc tgagcaccca gtccgccctg agcaaagacc
+      661 ccaacgagaa gcgcgatcac atggtcctgc tggagttcgt gaccgccgcc gggatcactc
+      721 tcggcatgga cgagctgtac aagtaattac caatgcttaa tcagtgaggc acctatctca
+      781 gcgatctgtc tatttcgttc atccatagtt gcctgactcc ccgtcgtgta gataactacg
+      841 atacgggagg gcttaccatc tggccccagt gctgcaatga taccgcgaga cccacgctca
+      901 ccggctccag atttatcagc aataaaccag ccagccggaa gggccgagcg cagaagtggt
+      961 cctgcaactt tatccgcctc catccagtct attaattgtt gccgggaagc tagagtaagt
+     1021 agttcgccag ttaatagttt gcgcaacgtt gttgccattg ctacaggcat cgtggtgtca
+     1081 cgctcgtcgt ttggtatggc ttcattcagc tccggttccc aacgatcaag gcgagttaca
+     1141 tgatccccca tgttgtgcaa aaaagcggtt agctccttcg gtcctccgat cgttgtcaga
+     1201 agtaagttgg ccgcagtgtt atcactcatg gttatggcag cactgcataa ttctcttact
+     1261 gtcatgccat ccgtaagatg cttttctgtg actggtgagt actcaaccaa gtcattctga
+     1321 gaatagtgta tgcggcgacc gagttgctct tgcccggcgt caatacggga taataccgcg
+     1381 ccacatagca gaactttaaa agtgctcatc attggaaaac gttcttcggg gcgaaaactc
+     1441 tcaaggatct taccgctgtt gagatccagt tcgatgtaac ccactcgtgc acccaactga
+     1501 tcttcagcat cttttacttt caccagcgtt tctgggtgag caaaaacagg aaggcaaaat
+     1561 gccgcaaaaa agggaataag ggcgacacgg aaatgttgaa tactcatact cttccttttt
+     1621 caatattatt gaagcattta tcagggttat tgtctcatga gcggatacat atttgaatgt
+     1681 atttagaaaa ataaacaaat aggggttccg cgcacatttc cccgaaaagt gccacctgac
+     1741 gtctaagaaa ccattattat catgacatta acctataaaa ataggcgtat cacgaggccc
+     1801 tttcgtcttg agatcctttt tttctgcgcg taatctgctg cttgcaaaca aaaaaaccac
+     1861 cgctaccagc ggtggtttgt ttgccggatc aagagctacc aactcttttt ccgaaggtaa
+     1921 ctggcttcag cagagcgcag ataccaaata ctgtccttct agtgtagccg tagttaggcc
+     1981 accacttcaa gaactctgta gcaccgccta catacctcgc tctgctaatc ctgttaccag
+     2041 tggctgctgc cagtggcgat aagtcgtgtc ttaccgggtt ggactcaaga cgatagttac
+     2101 cggataaggc gcagcggtcg ggctgaacgg ggggttcgtg cacacagccc agcttggagc
+     2161 gaacgaccta caccgaactg agatacctac agcgtgagct atgagaaagc gccacgcttc
+     2221 ccgaagggag aaaggcggac aggtatccgg taagcggcag ggtcggaaca ggagagcgca
+     2281 cgagggagct tccaggggga aacgcctggt atctttatag tcctgtcggg tttcgccacc
+     2341 tctgacttga gcgtcgattt ttgtgatgct cgtcaggggg gcggagccta tggaaaaacg
+     2401 ccagcaacgc ggccttttta cggttcctgg ccttttgctg gccttttgct cacatgttct
+     2461 ttcctgcgtt atcccctgat tctgtggata accgtattac cgcctttgag tgagctgata
+     2521 ccgctcgccg cagccgaacg accgagcgca gcgagtcagt gagcgaggaa gcggaagagc
+//

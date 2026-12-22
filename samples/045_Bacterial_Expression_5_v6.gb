@@ -1,0 +1,72 @@
+LOCUS       Bacterial_Expres        2223 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  L-arabinose tightly titratable expression vector (Library Variant 6,
+            Bacterial Expression).
+ACCESSION   Bacterial_Expres
+VERSION     Bacterial_Expres
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     promoter        1..285
+                     /label="PBAD promoter"
+                     /note="L-arabinose-inducible araBAD promoter"
+                     /ApEinfo_fcolor="#059669"
+     misc_feature    286..342
+                     /label="Multiple Cloning Site (MCS)"
+                     /note="EcoRI, SacI, KpnI, SmaI, BamHI, XbaI, SalI, PstI,
+                     SphI, HindIII"
+                     /ApEinfo_fcolor="#ec4899"
+     terminator      343..389
+                     /label="T7 terminator"
+                     /note="T7 transcription terminator"
+                     /ApEinfo_fcolor="#ef4444"
+     CDS             390..1450
+                     /label="AmpR (bla)"
+                     /note="Beta-lactamase conferring ampicillin resistance"
+                     /ApEinfo_fcolor="#f59e0b"
+     rep_origin      1451..2223
+                     /label="ori (pUC)"
+                     /note="High-copy ColE1-derived replication origin in E.
+                     coli"
+                     /ApEinfo_fcolor="#a855f7"
+ORIGIN
+        1 aagaaaccaa ttgtccatat tgcatcagac attgccgtca ctgcgtcttt tactggctct
+       61 tctcgctaac caaaccggta accccgctta ttaaaagcat tctgtaacaa agcgggacca
+      121 aagccatgac aaaaacgcgt aacaaaagtg tctataatca cggcagaaaa gtccacattg
+      181 attatttgca cggcgtcaca ctttgctatg ccatagcatt tttatccata agattagcgg
+      241 atcctacctg acgcttttta tcgcaactct ctactgtttc tccatgaatt cgagctcggt
+      301 acccggggat cctctagagt cgacctgcag gcatgcaagc tttagcataa ccccttgggg
+      361 cctctaaacg ggtcttgagg ggttttttgt taccaatgct taatcagtga ggcacctatc
+      421 tcagcgatct gtctatttcg ttcatccata gttgcctgac tccccgtcgt gtagataact
+      481 acgatacggg agggcttacc atctggcccc agtgctgcaa tgataccgcg agacccacgc
+      541 tcaccggctc cagatttatc agcaataaac cagccagccg gaagggccga gcgcagaagt
+      601 ggtcctgcaa ctttatccgc ctccatccag tctattaatt gttgccggga agctagagta
+      661 agtagttcgc cagttaatag tttgcgcaac gttgttgcca ttgctacagg catcgtggtg
+      721 tcacgctcgt cgtttggtat ggcttcattc agctccggtt cccaacgatc aaggcgagtt
+      781 acatgatccc ccatgttgtg caaaaaagcg gttagctcct tcggtcctcc gatcgttgtc
+      841 agaagtaagt tggccgcagt gttatcactc atggttatgg cagcactgca taattctctt
+      901 actgtcatgc catccgtaag atgcttttct gtgactggtg agtactcaac caagtcattc
+      961 tgagaatagt gtatgcggcg accgagttgc tcttgcccgg cgtcaatacg ggataatacc
+     1021 gcgccacata gcagaacttt aaaagtgctc atcattggaa aacgttcttc ggggcgaaaa
+     1081 ctctcaagga tcttaccgct gttgagatcc agttcgatgt aacccactcg tgcacccaac
+     1141 tgatcttcag catcttttac tttcaccagc gtttctgggt gagcaaaaac aggaaggcaa
+     1201 aatgccgcaa aaaagggaat aagggcgaca cggaaatgtt gaatactcat actcttcctt
+     1261 tttcaatatt attgaagcat ttatcagggt tattgtctca tgagcggata catatttgaa
+     1321 tgtatttaga aaaataaaca aataggggtt ccgcgcacat ttccccgaaa agtgccacct
+     1381 gacgtctaag aaaccattat tatcatgaca ttaacctata aaaataggcg tatcacgagg
+     1441 ccctttcgtc ttgagatcct ttttttctgc gcgtaatctg ctgcttgcaa acaaaaaaac
+     1501 caccgctacc agcggtggtt tgtttgccgg atcaagagct accaactctt tttccgaagg
+     1561 taactggctt cagcagagcg cagataccaa atactgtcct tctagtgtag ccgtagttag
+     1621 gccaccactt caagaactct gtagcaccgc ctacatacct cgctctgcta atcctgttac
+     1681 cagtggctgc tgccagtggc gataagtcgt gtcttaccgg gttggactca agacgatagt
+     1741 taccggataa ggcgcagcgg tcgggctgaa cggggggttc gtgcacacag cccagcttgg
+     1801 agcgaacgac ctacaccgaa ctgagatacc tacagcgtga gctatgagaa agcgccacgc
+     1861 ttcccgaagg gagaaaggcg gacaggtatc cggtaagcgg cagggtcgga acaggagagc
+     1921 gcacgaggga gcttccaggg ggaaacgcct ggtatcttta tagtcctgtc gggtttcgcc
+     1981 acctctgact tgagcgtcga tttttgtgat gctcgtcagg ggggcggagc ctatggaaaa
+     2041 acgccagcaa cgcggccttt ttacggttcc tggccttttg ctggcctttt gctcacatgt
+     2101 tctttcctgc gttatcccct gattctgtgg ataaccgtat taccgccttt gagtgagctg
+     2161 ataccgctcg ccgcagccga acgaccgagc gcagcgagtc agtgagcgag gaagcggaag
+     2221 agc
+//

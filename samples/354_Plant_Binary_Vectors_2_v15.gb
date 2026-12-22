@@ -1,0 +1,96 @@
+LOCUS       Plant_Binary_Vec        3377 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  Plant GFP reporter binary vector for agroinfiltration in N.
+            benthamiana (Library Variant 15, Plant Binary Vectors).
+ACCESSION   Plant_Binary_Vec
+VERSION     Plant_Binary_Vec
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     promoter        1..253
+                     /label="CaMV 35S promoter"
+                     /note="Cauliflower mosaic virus 35S plant promoter"
+                     /ApEinfo_fcolor="#16a34a"
+     CDS             254..973
+                     /label="eGFP"
+                     /note="Enhanced Green Fluorescent Protein"
+                     /ApEinfo_fcolor="#10b981"
+     terminator      974..1229
+                     /label="Nos terminator"
+                     /note="Nopaline synthase plant transcription terminator"
+                     /ApEinfo_fcolor="#7f1d1d"
+     CDS             1230..2045
+                     /label="KanR / NeoR"
+                     /note="Neomycin/Kanamycin phosphotransferase selection
+                     marker"
+                     /ApEinfo_fcolor="#eab308"
+     rep_origin      2046..2604
+                     /label="p15A ori"
+                     /note="Medium-copy plasmid origin (~10-12 copies,
+                     compatible with ColE1)"
+                     /ApEinfo_fcolor="#9333ea"
+     rep_origin      2605..3377
+                     /label="ori (pUC)"
+                     /note="High-copy ColE1-derived replication origin in E.
+                     coli"
+                     /ApEinfo_fcolor="#a855f7"
+ORIGIN
+        1 tccactgacg taagggatga cgcacaatcc cactatcctt cgcaagaccc ttcctctata
+       61 taaggaagtt catttcattt ggagaggaca gggtacccgg ggatcagatt gtcgtttccc
+      121 gccttcagtt taaactatca gtgtttgaca ggatatattg gcgggtaaac ctaagagaaa
+      181 agagcgttta ttagaataat cggatattta aaagggcgtg aaaaggttta tccgttcgtc
+      241 catttgtatg tgcatggtga gcaagggcga ggagctgttc accggggtgg tgcccatcct
+      301 ggtcgagctg gacggcgacg taaacggcca caagttcagc gtgtccggcg agggcgaggg
+      361 cgatgccacc tacggcaagc tgaccctgaa gttcatctgc accaccggca agctgcccgt
+      421 gccctggccc accctcgtga ccaccctgac ctacggcgtg cagtgcttca gccgctaccc
+      481 cgaccacatg aagcagcacg acttcttcaa gtccgccatg cccgaaggct acgtccagga
+      541 gcgcaccatc ttcttcaagg acgacggcaa ctacaagacc cgcgccgagg tgaagttcga
+      601 gggcgacacc ctggtgaacc gcatcgagct gaagggcatc gacttcaagg aggacggcaa
+      661 catcctgggg cacaagctgg agtacaacta caacagccac aacgtctata tcatggccga
+      721 caagcagaag aacggcatca aggtgaactt caagatccgc cacaacatcg aggacggcag
+      781 cgtgcagctc gccgaccact accagcagaa cacccccatc ggcgacggcc ccgtgctgct
+      841 gcccgacaac cactacctga gcacccagtc cgccctgagc aaagacccca acgagaagcg
+      901 cgatcacatg gtcctgctgg agttcgtgac cgccgccggg atcactctcg gcatggacga
+      961 gctgtacaag taagatcgtt caaacatttg gcaataaagt ttcttaagat tgaatcctgt
+     1021 tgccggtctt gcgatgatta tcatataatt tctgttgaat tacgttaagc atgtaataat
+     1081 taacatgtaa tgcatgacgt tatttatgag atgggttttt atgattagag tcccgcaatt
+     1141 atacatttaa tacgcgatag aaaacaaaat atagcgcgca aactaggata aattatcgcg
+     1201 cgcggtgtca tctatgttac tagatcggga tgagccatat tcaacgggaa acgtcttgct
+     1261 cgaggccgcg attaaattcc aacatggatg ctgatttata tgggtataaa tgggctcgcg
+     1321 ataatgtcgg gcaatcaggt gcgacaatct atcgattgta tgggaagccc gatgcgccag
+     1381 agttgtttct gaaacatggc aaaggtagcg ttgccaatga tgttacagat gagatggtca
+     1441 gactaaactg gctgacggaa tttatgcctc ttccgaccat caagcatttt atccgtactc
+     1501 ctgatgatgc atggttactc accactgcga tccccgggaa aacagcattc caggtattag
+     1561 aagaatatcc tgattcaggt gaaaatattg ttgatgcgct ggcagtgttc ctgcgccggt
+     1621 tgcattcgat tcctgtttgt aattgtcctt ttaacagcga tcgcgtattt cgtctcgctc
+     1681 aggcgcaatc acgaatgaat aacggtttgg ttgatgcgag tgattttgat gacgagcgta
+     1741 atggctggcc tgttgaacaa gtctggaaag aaatgcataa gcttttgcca ttctcaccgg
+     1801 attcagtcgt cactcatggt gatttctcac ttgataacct tatttttgac gaggggaaat
+     1861 taataggttg tattgatgtt ggacgagtcg gaatcgcaga ccgataccag gatcttgcca
+     1921 tcctatggaa ctgcctcggt gagttttctc cttcattaca gaaacggctt tttcaaaaat
+     1981 atggtattga taatcctgat atgaataaat tgcagtttca tttgatgctc gatgagtttt
+     2041 tctaaagttc tcttactgtc atgccatccg taagatgctt ttctgtgact ggtgagtact
+     2101 caaccaagtc attctgagaa tagtgtatgc ggcgaccgag ttgctcttgc ccggcgtcaa
+     2161 tacgggataa taccgcgcca catagcagaa ctttaaaagt gctcatcatt ggaaaacgtt
+     2221 cttcggggcg aaaactctca aggatcttac cgctgttgag atccagttcg atgtaaccca
+     2281 ctcgtgcacc caactgatct tcagcatctt ttactttcac cagcgtttct gggtgagcaa
+     2341 aaacaggaag gcaaaatgcc gcaaaaaagg gaataagggc gacacggaaa tgttgaatac
+     2401 tcatactctt cctttttcaa tattattgaa gcatttatca gggttattgt ctcatgagcg
+     2461 gatacatatt tgaatgtatt tagaaaaata aacaaatagg ggttccgcgc acatttcccc
+     2521 gaaaagtgcc acctgacgtc taagaaacca ttattatcat gacattaacc tataaaaata
+     2581 ggcgtatcac gaggcccttt cgtcttgaga tccttttttt ctgcgcgtaa tctgctgctt
+     2641 gcaaacaaaa aaaccaccgc taccagcggt ggtttgtttg ccggatcaag agctaccaac
+     2701 tctttttccg aaggtaactg gcttcagcag agcgcagata ccaaatactg tccttctagt
+     2761 gtagccgtag ttaggccacc acttcaagaa ctctgtagca ccgcctacat acctcgctct
+     2821 gctaatcctg ttaccagtgg ctgctgccag tggcgataag tcgtgtctta ccgggttgga
+     2881 ctcaagacga tagttaccgg ataaggcgca gcggtcgggc tgaacggggg gttcgtgcac
+     2941 acagcccagc ttggagcgaa cgacctacac cgaactgaga tacctacagc gtgagctatg
+     3001 agaaagcgcc acgcttcccg aagggagaaa ggcggacagg tatccggtaa gcggcagggt
+     3061 cggaacagga gagcgcacga gggagcttcc agggggaaac gcctggtatc tttatagtcc
+     3121 tgtcgggttt cgccacctct gacttgagcg tcgatttttg tgatgctcgt caggggggcg
+     3181 gagcctatgg aaaaacgcca gcaacgcggc ctttttacgg ttcctggcct tttgctggcc
+     3241 ttttgctcac atgttctttc ctgcgttatc ccctgattct gtggataacc gtattaccgc
+     3301 ctttgagtga gctgataccg ctcgccgcag ccgaacgacc gagcgcagcg agtcagtgag
+     3361 cgaggaagcg gaagagc
+//

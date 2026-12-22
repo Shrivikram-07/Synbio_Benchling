@@ -1,0 +1,68 @@
+LOCUS       Bacterial_Expres        2026 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  T7-lac promoter vector for stringent expression of toxic genes
+            (Library Variant 2, Bacterial Expression).
+ACCESSION   Bacterial_Expres
+VERSION     Bacterial_Expres
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     promoter        1..88
+                     /label="T7-lac promoter"
+                     /note="IPTG-regulated T7 promoter with lac operator"
+                     /ApEinfo_fcolor="#16a34a"
+     misc_feature    89..145
+                     /label="Multiple Cloning Site (MCS)"
+                     /note="EcoRI, SacI, KpnI, SmaI, BamHI, XbaI, SalI, PstI,
+                     SphI, HindIII"
+                     /ApEinfo_fcolor="#ec4899"
+     terminator      146..192
+                     /label="T7 terminator"
+                     /note="T7 transcription terminator"
+                     /ApEinfo_fcolor="#ef4444"
+     CDS             193..1253
+                     /label="AmpR (bla)"
+                     /note="Beta-lactamase conferring ampicillin resistance"
+                     /ApEinfo_fcolor="#f59e0b"
+     rep_origin      1254..2026
+                     /label="ori (pUC)"
+                     /note="High-copy ColE1-derived replication origin in E.
+                     coli"
+                     /ApEinfo_fcolor="#a855f7"
+ORIGIN
+        1 taatacgact cactataggg gaattgtgag cggataacaa ttcccctcta gaaataattt
+       61 tgtttaactt taagaaggag atataccaga attcgagctc ggtacccggg gatcctctag
+      121 agtcgacctg caggcatgca agctttagca taaccccttg gggcctctaa acgggtcttg
+      181 aggggttttt tgttaccaat gcttaatcag tgaggcacct atctcagcga tctgtctatt
+      241 tcgttcatcc atagttgcct gactccccgt cgtgtagata actacgatac gggagggctt
+      301 accatctggc cccagtgctg caatgatacc gcgagaccca cgctcaccgg ctccagattt
+      361 atcagcaata aaccagccag ccggaagggc cgagcgcaga agtggtcctg caactttatc
+      421 cgcctccatc cagtctatta attgttgccg ggaagctaga gtaagtagtt cgccagttaa
+      481 tagtttgcgc aacgttgttg ccattgctac aggcatcgtg gtgtcacgct cgtcgtttgg
+      541 tatggcttca ttcagctccg gttcccaacg atcaaggcga gttacatgat cccccatgtt
+      601 gtgcaaaaaa gcggttagct ccttcggtcc tccgatcgtt gtcagaagta agttggccgc
+      661 agtgttatca ctcatggtta tggcagcact gcataattct cttactgtca tgccatccgt
+      721 aagatgcttt tctgtgactg gtgagtactc aaccaagtca ttctgagaat agtgtatgcg
+      781 gcgaccgagt tgctcttgcc cggcgtcaat acgggataat accgcgccac atagcagaac
+      841 tttaaaagtg ctcatcattg gaaaacgttc ttcggggcga aaactctcaa ggatcttacc
+      901 gctgttgaga tccagttcga tgtaacccac tcgtgcaccc aactgatctt cagcatcttt
+      961 tactttcacc agcgtttctg ggtgagcaaa aacaggaagg caaaatgccg caaaaaaggg
+     1021 aataagggcg acacggaaat gttgaatact catactcttc ctttttcaat attattgaag
+     1081 catttatcag ggttattgtc tcatgagcgg atacatattt gaatgtattt agaaaaataa
+     1141 acaaataggg gttccgcgca catttccccg aaaagtgcca cctgacgtct aagaaaccat
+     1201 tattatcatg acattaacct ataaaaatag gcgtatcacg aggccctttc gtcttgagat
+     1261 cctttttttc tgcgcgtaat ctgctgcttg caaacaaaaa aaccaccgct accagcggtg
+     1321 gtttgtttgc cggatcaaga gctaccaact ctttttccga aggtaactgg cttcagcaga
+     1381 gcgcagatac caaatactgt ccttctagtg tagccgtagt taggccacca cttcaagaac
+     1441 tctgtagcac cgcctacata cctcgctctg ctaatcctgt taccagtggc tgctgccagt
+     1501 ggcgataagt cgtgtcttac cgggttggac tcaagacgat agttaccgga taaggcgcag
+     1561 cggtcgggct gaacgggggg ttcgtgcaca cagcccagct tggagcgaac gacctacacc
+     1621 gaactgagat acctacagcg tgagctatga gaaagcgcca cgcttcccga agggagaaag
+     1681 gcggacaggt atccggtaag cggcagggtc ggaacaggag agcgcacgag ggagcttcca
+     1741 gggggaaacg cctggtatct ttatagtcct gtcgggtttc gccacctctg acttgagcgt
+     1801 cgatttttgt gatgctcgtc aggggggcgg agcctatgga aaaacgccag caacgcggcc
+     1861 tttttacggt tcctggcctt ttgctggcct tttgctcaca tgttctttcc tgcgttatcc
+     1921 cctgattctg tggataaccg tattaccgcc tttgagtgag ctgataccgc tcgccgcagc
+     1981 cgaacgaccg agcgcagcga gtcagtgagc gaggaagcgg aagagc
+//

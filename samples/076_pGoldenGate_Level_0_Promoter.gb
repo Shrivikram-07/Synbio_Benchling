@@ -1,0 +1,58 @@
+LOCUS       pGoldenGate_Leve        1695 bp    DNA     circular SYN 01-JAN-1980
+DEFINITION  MoClo Level 0 entry vector containing BsaI sites for cloning
+            promoter modules..
+ACCESSION   pGoldenGate_Leve
+VERSION     pGoldenGate_Leve
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     misc_feature    1..26
+                     /label="BsaI Cassette"
+                     /note="Type IIS BsaI Golden Gate cloning assembly cassette"
+                     /ApEinfo_fcolor="#d946ef"
+     promoter        27..262
+                     /label="Plac promoter"
+                     /note="Bacterial lac operon promoter"
+                     /ApEinfo_fcolor="#22c55e"
+     CDS             263..922
+                     /label="CmR (cat)"
+                     /note="Chloramphenicol acetyltransferase selection marker"
+                     /ApEinfo_fcolor="#b45309"
+     rep_origin      923..1695
+                     /label="ori (pUC)"
+                     /note="High-copy ColE1-derived replication origin in E.
+                     coli"
+                     /ApEinfo_fcolor="#a855f7"
+ORIGIN
+        1 ggtctcacta gtaggtctca gagacctcgc gcgtttcggt gatgacggtg aaaacctctg
+       61 acacatgcag ctcccggaga cggtcacagc ttgtctgtaa gcggatgccg ggagcagaca
+      121 agcccgtcag ggcgcgtcag cgggtgttgg cgggtgtcgg ggctggctta actatgcggc
+      181 atcagagcag attgtactga gagtgcacca tatgcggtgt gaaataccgc acagatgcgt
+      241 aaggagaaaa taccgcatca ggatggagaa aaaaatcact ggatatacca ccgttgatat
+      301 atcccaatgg catcgtaaag aacattttga ggcatttcag tcagttgctc aatgtaccta
+      361 taaccagacc gttcagctgg atattacggc ctttttaaag accgtaaaga aaaataagca
+      421 caagttttat ccggccttta ttcacattct tgcccgcctg atgaatgctc atccggaatt
+      481 ccgtatggca atgaaagacg gtgagctggt gatatgggat agtgttcacc cttgttacac
+      541 cgttttccat gagcaaactg aaacgttttc atcgctctgg agtgaatacc acgacgattt
+      601 ccggcagttt ctacacatat attcgcaaga tgtggcgtgt tacggtgaaa acctggccta
+      661 tttccctaaa gggtttattg agaatatgtt tttcgtctca gccaatccct gggtgagttt
+      721 caccagtttt gatttaaacg tggccaatat ggacaacttc ttcgcccccg ttttcaccat
+      781 gggcaaatat tatacgcaag gcgacaaggt gctgatgccg ctggcgattc aggttcatca
+      841 tgccgtttgt gatggcttcc atgtcggcag aatgcttaat gaattacaac agtactgcga
+      901 tgagtggcag ggcggggcgt aattgagatc ctttttttct gcgcgtaatc tgctgcttgc
+      961 aaacaaaaaa accaccgcta ccagcggtgg tttgtttgcc ggatcaagag ctaccaactc
+     1021 tttttccgaa ggtaactggc ttcagcagag cgcagatacc aaatactgtc cttctagtgt
+     1081 agccgtagtt aggccaccac ttcaagaact ctgtagcacc gcctacatac ctcgctctgc
+     1141 taatcctgtt accagtggct gctgccagtg gcgataagtc gtgtcttacc gggttggact
+     1201 caagacgata gttaccggat aaggcgcagc ggtcgggctg aacggggggt tcgtgcacac
+     1261 agcccagctt ggagcgaacg acctacaccg aactgagata cctacagcgt gagctatgag
+     1321 aaagcgccac gcttcccgaa gggagaaagg cggacaggta tccggtaagc ggcagggtcg
+     1381 gaacaggaga gcgcacgagg gagcttccag ggggaaacgc ctggtatctt tatagtcctg
+     1441 tcgggtttcg ccacctctga cttgagcgtc gatttttgtg atgctcgtca ggggggcgga
+     1501 gcctatggaa aaacgccagc aacgcggcct ttttacggtt cctggccttt tgctggcctt
+     1561 ttgctcacat gttctttcct gcgttatccc ctgattctgt ggataaccgt attaccgcct
+     1621 ttgagtgagc tgataccgct cgccgcagcc gaacgaccga gcgcagcgag tcagtgagcg
+     1681 aggaagcgga agagc
+//
