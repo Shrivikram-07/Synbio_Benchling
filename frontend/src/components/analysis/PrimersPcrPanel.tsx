@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useDnaStore } from '../../store/dnaStore';
 import { formatBp } from '../../utils/dnaUtils';
 import {

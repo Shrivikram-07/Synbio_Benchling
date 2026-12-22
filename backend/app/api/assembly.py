@@ -5,8 +5,9 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.security import get_current_user, get_optional_current_user, require_project_access, require_sequence_access
 from app.database import get_db
-from app.models.db_models import SequenceVersionRecord
+from app.models.db_models import SequenceVersionRecord, UserRecord
 from app.models.sequence import Feature, FeatureCreate, PlasmidDocumentDTO
 from app.services.db_service import DbService
 from app.services.sequence_service import SequenceService
@@ -82,9 +83,20 @@ class CommitProductRequest(BaseModel):
     features: List[FeatureCreate] = Field(default_factory=list)
 
 
-async def _hydrate_fragment(frag: AssemblyFragmentInput, db: AsyncSession) -> Dict[str, Any]:
+async def _hydrate_fragment(
+    frag: AssemblyFragmentInput,
+    db: AsyncSession,
+    current_user: Optional[UserRecord] = None,
+) -> Dict[str, Any]:
     """Load sequence & features from DB when plasmid_id is supplied without explicit sequence."""
     if frag.plasmid_id and not frag.sequence:
+        if current_user is None:
+            raise HTTPException(
+                status_code=401,
+                detail="Authentication required to load sequence data by plasmid_id.",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        await require_sequence_access(db, current_user.id, frag.plasmid_id, min_role="viewer")
         doc = await DbService.get_plasmid(db, frag.plasmid_id)
         if not doc:
             raise HTTPException(status_code=404, detail=f"Plasmid '{frag.plasmid_id}' not found.")
@@ -105,10 +117,14 @@ async def _hydrate_fragment(frag: AssemblyFragmentInput, db: AsyncSession) -> Di
 
 
 @router.post("/validate")
-async def api_validate_assembly(req: ValidateAssemblyRequest, db: AsyncSession = Depends(get_db)):
+async def api_validate_assembly(
+    req: ValidateAssemblyRequest,
+    current_user: Optional[UserRecord] = Depends(get_optional_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """Validate fragment compatibility before running assembly."""
     try:
-        frags = [await _hydrate_fragment(f, db) for f in req.fragments]
+        frags = [await _hydrate_fragment(f, db, current_user) for f in req.fragments]
         return validate_fragments(
             frags,
             method=req.method,
@@ -121,11 +137,15 @@ async def api_validate_assembly(req: ValidateAssemblyRequest, db: AsyncSession =
 
 
 @router.post("/insert")
-async def api_insert_fragment(req: InsertFragmentRequest, db: AsyncSession = Depends(get_db)):
+async def api_insert_fragment(
+    req: InsertFragmentRequest,
+    current_user: Optional[UserRecord] = Depends(get_optional_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """Direct DNA fragment insertion (or span replacement) with annotation preservation."""
     try:
-        vec = await _hydrate_fragment(req.vector, db)
-        ins = await _hydrate_fragment(req.insert, db)
+        vec = await _hydrate_fragment(req.vector, db, current_user)
+        ins = await _hydrate_fragment(req.insert, db, current_user)
         return simulate_fragment_insertion(
             vec,
             ins,
@@ -138,10 +158,14 @@ async def api_insert_fragment(req: InsertFragmentRequest, db: AsyncSession = Dep
 
 
 @router.post("/ligation")
-async def api_ligation(req: LigationRequest, db: AsyncSession = Depends(get_db)):
+async def api_ligation(
+    req: LigationRequest,
+    current_user: Optional[UserRecord] = Depends(get_optional_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """Simulate sticky-end or blunt-end ligation using pydna.assembly2."""
     try:
-        frags = [await _hydrate_fragment(f, db) for f in req.fragments]
+        frags = [await _hydrate_fragment(f, db, current_user) for f in req.fragments]
         return simulate_ligation(
             frags,
             allow_blunt=req.allow_blunt,
@@ -153,10 +177,14 @@ async def api_ligation(req: LigationRequest, db: AsyncSession = Depends(get_db))
 
 
 @router.post("/restriction")
-async def api_restriction_cloning(req: RestrictionCloningRequest, db: AsyncSession = Depends(get_db)):
+async def api_restriction_cloning(
+    req: RestrictionCloningRequest,
+    current_user: Optional[UserRecord] = Depends(get_optional_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """Simulate restriction-digest + ligation cloning using pydna.assembly2."""
     try:
-        frags = [await _hydrate_fragment(f, db) for f in req.fragments]
+        frags = [await _hydrate_fragment(f, db, current_user) for f in req.fragments]
         return simulate_restriction_cloning(
             frags,
             enzymes=req.enzymes,
@@ -168,10 +196,14 @@ async def api_restriction_cloning(req: RestrictionCloningRequest, db: AsyncSessi
 
 
 @router.post("/gibson")
-async def api_gibson_assembly(req: GibsonAssemblyRequest, db: AsyncSession = Depends(get_db)):
+async def api_gibson_assembly(
+    req: GibsonAssemblyRequest,
+    current_user: Optional[UserRecord] = Depends(get_optional_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """Simulate Gibson Assembly via terminal homology overlaps using pydna.assembly2."""
     try:
-        frags = [await _hydrate_fragment(f, db) for f in req.fragments]
+        frags = [await _hydrate_fragment(f, db, current_user) for f in req.fragments]
         return simulate_gibson_assembly(
             frags,
             min_overlap=req.min_overlap,
@@ -182,10 +214,14 @@ async def api_gibson_assembly(req: GibsonAssemblyRequest, db: AsyncSession = Dep
 
 
 @router.post("/golden-gate")
-async def api_golden_gate(req: GoldenGateRequest, db: AsyncSession = Depends(get_db)):
+async def api_golden_gate(
+    req: GoldenGateRequest,
+    current_user: Optional[UserRecord] = Depends(get_optional_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """Simulate Type IIS Golden Gate assembly (BsaI, BsmBI, BbsI, SapI) using pydna.assembly2."""
     try:
-        frags = [await _hydrate_fragment(f, db) for f in req.fragments]
+        frags = [await _hydrate_fragment(f, db, current_user) for f in req.fragments]
         return simulate_golden_gate(
             frags,
             enzymes=req.enzymes,
@@ -196,8 +232,13 @@ async def api_golden_gate(req: GoldenGateRequest, db: AsyncSession = Depends(get
 
 
 @router.post("/commit", response_model=PlasmidDocumentDTO)
-async def api_commit_product(req: CommitProductRequest, db: AsyncSession = Depends(get_db)):
+async def api_commit_product(
+    req: CommitProductRequest,
+    current_user: UserRecord = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """Save a simulated recombinant plasmid to the database and record cloning provenance."""
+    await require_project_access(db, current_user.id, "default_project", min_role="researcher")
     clean_seq = SequenceService.sanitize_sequence(req.sequence)
     if not clean_seq:
         raise HTTPException(status_code=400, detail="Recombinant sequence cannot be empty.")
@@ -242,8 +283,13 @@ async def api_commit_product(req: CommitProductRequest, db: AsyncSession = Depen
 
 
 @router.get("/history/{plasmid_id}")
-async def api_get_cloning_history(plasmid_id: str, db: AsyncSession = Depends(get_db)):
+async def api_get_cloning_history(
+    plasmid_id: str,
+    current_user: UserRecord = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """Return cloning and edit revision history for a plasmid from sequence_versions."""
+    await require_sequence_access(db, current_user.id, plasmid_id, min_role="viewer")
     stmt = (
         select(SequenceVersionRecord)
         .where(SequenceVersionRecord.sequence_id == plasmid_id)

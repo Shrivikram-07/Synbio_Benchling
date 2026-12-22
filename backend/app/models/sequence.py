@@ -47,7 +47,7 @@ class PlasmidBase(BaseModel):
     features: List[Feature] = Field(default_factory=list)
 
 class PlasmidCreate(PlasmidBase):
-    pass
+    project_id: Optional[str] = None
 
 class PlasmidDocumentDTO(PlasmidBase):
     id: str

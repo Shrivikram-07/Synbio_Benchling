@@ -77,7 +77,7 @@ class SequenceService:
         # Extinction coefficient approx at 260 nm (M^-1 cm^-1)
         ext_coeff = round((counts['A'] * 15200 + counts['C'] * 7050 + counts['G'] * 12010 + counts['T'] * 8400) * 0.9, 2)
 
-        is_valid = bool(re.match(r'^[ACGTUNRYWSKMBDHV]+$', sanitized))
+        is_valid = bool(re.match(r'^[ACGTNRYWSKMBDHV]+$', sanitized))
 
         return SequenceStats(
             length=length,
@@ -203,7 +203,7 @@ class SequenceService:
                     new_features.append(feat)
                 # Feature completely after deletion
                 elif f_start > del_end:
-                    new_feat = feat.copy(update={
+                    new_feat = feat.model_copy(update={
                         "start": f_start - del_len,
                         "end": f_end - del_len
                     })
@@ -215,20 +215,41 @@ class SequenceService:
                 elif f_start < del_start and f_end <= del_end:
                     new_end = del_start - 1
                     if new_end >= f_start:
-                        new_features.append(feat.copy(update={"end": new_end}))
+                        new_features.append(feat.model_copy(update={"end": new_end}))
                 # Feature starts inside deletion and ends after deletion
                 elif f_start >= del_start and f_end > del_end:
                     new_start = del_start
                     new_end = f_end - del_len
                     if new_end >= new_start:
-                        new_features.append(feat.copy(update={"start": new_start, "end": new_end}))
+                        new_features.append(feat.model_copy(update={"start": new_start, "end": new_end}))
                 # Deletion is strictly inside the feature -> feature shrinks
                 elif f_start < del_start and f_end > del_end:
-                    new_features.append(feat.copy(update={"end": f_end - del_len}))
+                    new_features.append(feat.model_copy(update={"end": f_end - del_len}))
             else:
-                # Origin-spanning feature
-                # Adjust conservatively
-                new_features.append(feat)
+                # Origin-spanning circular feature (f_start..seq_len and 1..f_end)
+                # Segment A: [f_start, seq_len]; Segment B: [1, f_end]
+                new_len = seq_len - del_len
+                if new_len <= 0:
+                    continue
+                # Deletion strictly in the gap between f_end and f_start
+                if del_start > f_end and del_end < f_start:
+                    new_features.append(feat.model_copy(update={"start": f_start - del_len, "end": f_end}))
+                else:
+                    # Compute remaining bases for segment A and segment B accurately
+                    keep_a_len = (seq_len - f_start + 1) - max(0, min(seq_len, del_end) - max(f_start, del_start) + 1 if del_end >= f_start else 0)
+                    keep_b_len = f_end - max(0, min(f_end, del_end) - max(1, del_start) + 1 if del_start <= f_end else 0)
+                    if keep_a_len <= 0 and keep_b_len <= 0:
+                        continue
+                    if keep_b_len <= 0:
+                        # Only segment A remains (no longer wraps)
+                        ns = f_start if del_start >= f_start else max(1, f_start - del_len)
+                        new_features.append(feat.model_copy(update={"start": ns, "end": min(new_len, ns + keep_a_len - 1)}))
+                    elif keep_a_len <= 0:
+                        # Only segment B remains (no longer wraps)
+                        new_features.append(feat.model_copy(update={"start": 1, "end": min(new_len, keep_b_len)}))
+                    else:
+                        # Still wraps across origin
+                        new_features.append(feat.model_copy(update={"start": new_len - keep_a_len + 1, "end": keep_b_len}))
 
         return new_seq, new_features
 
@@ -322,11 +343,16 @@ class SequenceService:
 
     @staticmethod
     def translate_sequence(seq_str: str, frame: int = 1) -> str:
-        """Translates DNA sequence to protein amino acid sequence (1-based frame 1, 2, or 3)."""
+        """Translates DNA sequence to protein amino acid sequence (frames +1,+2,+3,-1,-2,-3)."""
+        if frame not in (1, 2, 3, -1, -2, -3):
+            raise ValueError(f"Invalid reading frame '{frame}'. Expected one of: 1, 2, 3, -1, -2, -3.")
         clean = SequenceService.sanitize_sequence(seq_str)
-        offset = max(0, min(frame - 1, 2))
+        if frame < 0:
+            clean = SequenceService.reverse_complement(clean)
+            offset = abs(frame) - 1
+        else:
+            offset = frame - 1
         sub = clean[offset:]
-        # Pad to multiple of 3
         rem = len(sub) % 3
         if rem != 0:
             sub = sub[:-rem]

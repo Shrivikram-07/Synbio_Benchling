@@ -1,15 +1,23 @@
 import uuid
 from fastapi import APIRouter, HTTPException, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
+from app.core.security import get_current_user, require_sequence_access
 from app.database import get_db
+from app.models.db_models import UserRecord
 from app.models.sequence import Feature, FeatureCreate, FeatureUpdate, PlasmidDocumentDTO
 from app.services.db_service import DbService
 
 router = APIRouter(prefix="/plasmids/{plasmid_id}/features", tags=["Feature Annotations"])
 
 @router.post("", response_model=PlasmidDocumentDTO)
-async def add_feature(plasmid_id: str, payload: FeatureCreate, db: AsyncSession = Depends(get_db)):
+async def add_feature(
+    plasmid_id: str,
+    payload: FeatureCreate,
+    current_user: UserRecord = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """Adds a new feature annotation to the plasmid and persists to database."""
+    await require_sequence_access(db, current_user.id, plasmid_id, min_role="researcher")
     doc = await DbService.get_plasmid(db, plasmid_id)
     if not doc:
         raise HTTPException(status_code=404, detail="Plasmid not found.")
@@ -39,8 +47,15 @@ async def add_feature(plasmid_id: str, payload: FeatureCreate, db: AsyncSession 
     return await DbService.save_plasmid(db, updated_doc)
 
 @router.put("/{feat_id}", response_model=PlasmidDocumentDTO)
-async def update_feature(plasmid_id: str, feat_id: str, payload: FeatureUpdate, db: AsyncSession = Depends(get_db)):
+async def update_feature(
+    plasmid_id: str,
+    feat_id: str,
+    payload: FeatureUpdate,
+    current_user: UserRecord = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """Updates an existing feature annotation in the database."""
+    await require_sequence_access(db, current_user.id, plasmid_id, min_role="researcher")
     doc = await DbService.get_plasmid(db, plasmid_id)
     if not doc:
         raise HTTPException(status_code=404, detail="Plasmid not found.")
@@ -73,8 +88,14 @@ async def update_feature(plasmid_id: str, feat_id: str, payload: FeatureUpdate, 
     return await DbService.save_plasmid(db, updated_doc)
 
 @router.delete("/{feat_id}", response_model=PlasmidDocumentDTO)
-async def delete_feature(plasmid_id: str, feat_id: str, db: AsyncSession = Depends(get_db)):
+async def delete_feature(
+    plasmid_id: str,
+    feat_id: str,
+    current_user: UserRecord = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """Deletes a feature annotation from the database."""
+    await require_sequence_access(db, current_user.id, plasmid_id, min_role="researcher")
     doc = await DbService.get_plasmid(db, plasmid_id)
     if not doc:
         raise HTTPException(status_code=404, detail="Plasmid not found.")

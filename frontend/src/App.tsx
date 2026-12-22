@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useDnaStore } from './store/dnaStore';
+import { useAuthStore } from './store/authStore';
 import { AppHeader } from './components/layout/AppHeader';
 import { TopToolbar } from './components/layout/TopToolbar';
 import { LeftSidebar } from './components/layout/LeftSidebar';
@@ -9,49 +10,210 @@ import { CircularMap } from './components/map/CircularMap';
 import { LinearMap } from './components/map/LinearMap';
 import { SequenceEditor } from './components/editor/SequenceEditor';
 import { FindReplaceModal } from './components/editor/FindReplaceModal';
+import { WorkspaceShell, WorkspaceModule } from './app/WorkspaceShell';
+import { RegistryPage } from './modules/registry/RegistryPage';
+import { ProjectsPage } from './modules/projects/ProjectsPage';
+import { DashboardPage } from './modules/dashboard/DashboardPage';
+import { NotebookPage } from './modules/notebook/pages/NotebookPage';
+import { InventoryPage } from './modules/inventory/pages/InventoryPage';
+import { WorkflowsPage } from './modules/workflows/pages/WorkflowsPage';
+import { InsightsPage } from './modules/insights/pages/InsightsPage';
+import { AiAssistantPage } from './modules/ai/pages/AiAssistantPage';
+import { AuthGate } from './modules/notebook/components/AuthGate';
 
 export function App() {
-  const { init, activeView } = useDnaStore();
+  const { init, activeView, setActivePlasmidId, openSequenceRevision } = useDnaStore();
+  const hydrateAuth = useAuthStore((s) => s.hydrate);
+  const user = useAuthStore((s) => s.user);
+  const [activeModule, setActiveModule] = useState<WorkspaceModule>('studio');
+
+  // Cross-module navigation context
+  const [pendingNotebookEntity, setPendingNotebookEntity] = useState<string | null>(null);
+  const [pendingNotebookEntry, setPendingNotebookEntry] = useState<string | null>(null);
+  const [pendingRegistryEntity, setPendingRegistryEntity] = useState<string | null>(null);
+  const [pendingInventoryEntity, setPendingInventoryEntity] = useState<string | null>(null);
+  const [pendingInventorySample, setPendingInventorySample] = useState<string | null>(null);
+  const [pendingWorkflowRun, setPendingWorkflowRun] = useState<string | null>(null);
 
   useEffect(() => {
-    init();
-  }, [init]);
+    hydrateAuth();
+  }, [hydrateAuth]);
+
+  useEffect(() => {
+    if (user) {
+      init();
+    }
+  }, [user, init]);
+
+  const handleOpenSequenceInStudio = useCallback(
+    (sequenceId: string, versionNumber?: number | null) => {
+      if (versionNumber) {
+        openSequenceRevision(sequenceId, versionNumber);
+      } else {
+        setActivePlasmidId(sequenceId);
+      }
+      setActiveModule('studio');
+    },
+    [openSequenceRevision, setActivePlasmidId]
+  );
+
+  const handleCreateExperimentForEntity = useCallback((registryId: string) => {
+    setPendingNotebookEntity(registryId);
+    setPendingNotebookEntry(null);
+    setActiveModule('notebook');
+  }, []);
+
+  const handleOpenNotebookEntry = useCallback((entryCode: string) => {
+    setPendingNotebookEntry(entryCode);
+    setPendingNotebookEntity(null);
+    setActiveModule('notebook');
+  }, []);
+
+  const handleOpenRegistryEntity = useCallback((registryId: string) => {
+    setPendingRegistryEntity(registryId);
+    setActiveModule('registry');
+  }, []);
+
+  const handleCreateSampleForEntity = useCallback((registryId: string) => {
+    setPendingInventoryEntity(registryId);
+    setPendingInventorySample(null);
+    setActiveModule('inventory');
+  }, []);
+
+  const handleOpenSample = useCallback((sampleCode: string) => {
+    setPendingInventorySample(sampleCode);
+    setPendingInventoryEntity(null);
+    setActiveModule('inventory');
+  }, []);
+
+  const consumeNotebookContext = useCallback(() => {
+    setPendingNotebookEntity(null);
+    setPendingNotebookEntry(null);
+  }, []);
+
+  const consumeRegistryContext = useCallback(() => {
+    setPendingRegistryEntity(null);
+  }, []);
+
+  const handleOpenWorkflowRun = useCallback((runCode?: string) => {
+    setPendingWorkflowRun(runCode || null);
+    setActiveModule('workflows');
+  }, []);
+
+  const consumeWorkflowContext = useCallback(() => {
+    setPendingWorkflowRun(null);
+  }, []);
+
+  const consumeInventoryContext = useCallback(() => {
+    setPendingInventoryEntity(null);
+    setPendingInventorySample(null);
+  }, []);
 
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-white text-slate-900">
-      {/* Top Application Bar */}
-      <AppHeader />
+    <div className="h-screen w-screen overflow-hidden">
+      <AuthGate>
+        <WorkspaceShell activeModule={activeModule} onSelectModule={setActiveModule}>
+      {activeModule === 'dashboard' && (
+        <DashboardPage onNavigate={(m) => setActiveModule(m)} />
+      )}
 
-      {/* Primary Toolbar */}
-      <TopToolbar />
+      {activeModule === 'projects' && <ProjectsPage />}
 
-      {/* Main Workspace Area */}
-      <div className="flex flex-1 overflow-hidden">
-        {/* Left Documents & Layers Sidebar */}
-        <LeftSidebar />
+      {activeModule === 'registry' && (
+        <RegistryPage
+          onOpenSequenceInStudio={handleOpenSequenceInStudio}
+          onCreateExperiment={handleCreateExperimentForEntity}
+          onOpenNotebookEntry={handleOpenNotebookEntry}
+          onCreateSample={handleCreateSampleForEntity}
+          onOpenSample={handleOpenSample}
+          initialSelectedEntityId={pendingRegistryEntity}
+          onConsumeInitialEntity={consumeRegistryContext}
+        />
+      )}
 
-        {/* Central Visualization & Sequence Editor Workspace */}
-        <main className="relative flex flex-1 overflow-hidden bg-white">
-          {activeView === 'circular' && <CircularMap className="h-full w-full" />}
-          {activeView === 'linear' && <LinearMap className="h-full w-full" />}
-          {activeView === 'sequence' && <SequenceEditor className="h-full w-full" />}
-          {activeView === 'split' && (
-            <div className="grid h-full w-full grid-cols-2 divide-x divide-blue-100">
-              <CircularMap className="h-full w-full" />
-              <SequenceEditor className="h-full w-full" />
-            </div>
-          )}
+      {activeModule === 'notebook' && (
+        <NotebookPage
+          initialEntityId={pendingNotebookEntity}
+          initialEntryCode={pendingNotebookEntry}
+          onConsumeInitialContext={consumeNotebookContext}
+          onOpenRegistryEntity={handleOpenRegistryEntity}
+          onOpenSequenceRevision={handleOpenSequenceInStudio}
+        />
+      )}
 
-          {/* Floating Find / Replace Modal */}
-          <FindReplaceModal />
-        </main>
+      {activeModule === 'inventory' && (
+        <InventoryPage
+          initialRegistryEntityId={pendingInventoryEntity}
+          initialSampleCode={pendingInventorySample}
+          onConsumeInitialContext={consumeInventoryContext}
+          onOpenRegistryEntity={handleOpenRegistryEntity}
+          onOpenSequenceRevision={handleOpenSequenceInStudio}
+          onOpenNotebookEntry={handleOpenNotebookEntry}
+        />
+      )}
 
-        {/* Right Properties & Annotations Inspector */}
-        <RightPropertiesPanel />
-      </div>
+      {activeModule === 'workflows' && (
+        <WorkflowsPage
+          initialRunCode={pendingWorkflowRun}
+          onConsumeInitialRun={consumeWorkflowContext}
+          onOpenRegistryEntity={handleOpenRegistryEntity}
+          onOpenSequenceRevision={handleOpenSequenceInStudio}
+          onOpenNotebookEntry={handleOpenNotebookEntry}
+          onOpenSample={handleOpenSample}
+        />
+      )}
 
-      {/* Bottom Collapsible Analysis Drawer */}
-      <BottomAnalysisPanel />
+      {activeModule === 'insights' && (
+        <InsightsPage
+          onOpenRegistryEntity={handleOpenRegistryEntity}
+          onOpenSequenceRevision={handleOpenSequenceInStudio}
+          onOpenNotebookEntry={handleOpenNotebookEntry}
+          onOpenSample={handleOpenSample}
+          onOpenWorkflows={handleOpenWorkflowRun}
+          onOpenAi={() => setActiveModule('ai')}
+        />
+      )}
+
+      {activeModule === 'ai' && (
+        <AiAssistantPage
+          onOpenRegistryEntity={handleOpenRegistryEntity}
+          onOpenSequenceRevision={handleOpenSequenceInStudio}
+          onOpenNotebookEntry={handleOpenNotebookEntry}
+          onOpenSample={handleOpenSample}
+          onOpenWorkflows={handleOpenWorkflowRun}
+        />
+      )}
+
+      {activeModule === 'studio' && (
+        <div className="flex h-full w-full flex-col overflow-hidden bg-white text-slate-900">
+          <AppHeader
+            onOpenRegistryEntity={handleOpenRegistryEntity}
+            onOpenNotebookEntry={handleOpenNotebookEntry}
+            onOpenSample={handleOpenSample}
+            onOpenWorkflowRun={handleOpenWorkflowRun}
+          />
+          <TopToolbar />
+          <div className="flex flex-1 overflow-hidden">
+            <LeftSidebar />
+            <main className="relative flex flex-1 overflow-hidden bg-white">
+              {activeView === 'circular' && <CircularMap className="h-full w-full" />}
+              {activeView === 'linear' && <LinearMap className="h-full w-full" />}
+              {activeView === 'sequence' && <SequenceEditor className="h-full w-full" />}
+              {activeView === 'split' && (
+                <div className="grid h-full w-full grid-cols-2 divide-x divide-blue-100">
+                  <CircularMap className="h-full w-full" />
+                  <SequenceEditor className="h-full w-full" />
+                </div>
+              )}
+              <FindReplaceModal />
+            </main>
+            <RightPropertiesPanel />
+          </div>
+          <BottomAnalysisPanel />
+        </div>
+      )}
+        </WorkspaceShell>
+      </AuthGate>
     </div>
   );
 }

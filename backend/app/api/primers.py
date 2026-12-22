@@ -4,7 +4,9 @@ from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.security import get_current_user, get_optional_current_user, require_project_access, require_sequence_access
 from app.database import get_db
+from app.models.db_models import UserRecord
 from app.models.sequence import Feature, FeatureCreate, PlasmidDocumentDTO
 from app.services.db_service import DbService
 from app.services.sequence_service import SequenceService
@@ -191,7 +193,11 @@ async def api_find_binding_sites(req: PrimerBindingRequest):
 
 
 @router.post("/pcr")
-async def api_simulate_pcr(req: PcrSimulationRequest, db: AsyncSession = Depends(get_db)):
+async def api_simulate_pcr(
+    req: PcrSimulationRequest,
+    current_user: Optional[UserRecord] = Depends(get_optional_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """Validate primer binding and simulate PCR amplification."""
     try:
         features: List[Feature] = []
@@ -201,6 +207,13 @@ async def api_simulate_pcr(req: PcrSimulationRequest, db: AsyncSession = Depends
                 d["id"] = d.get("id") or f"f_{uuid.uuid4().hex[:6]}"
                 features.append(Feature(**d))
         if not features and req.plasmid_id:
+            if current_user is None:
+                raise HTTPException(
+                    status_code=401,
+                    detail="Authentication required to load sequence annotations by plasmid_id.",
+                    headers={"WWW-Authenticate": "Bearer"},
+                )
+            await require_sequence_access(db, current_user.id, req.plasmid_id, min_role="viewer")
             doc = await DbService.get_plasmid(db, req.plasmid_id)
             if doc:
                 features = doc.features
@@ -228,8 +241,13 @@ async def api_simulate_pcr(req: PcrSimulationRequest, db: AsyncSession = Depends
 
 
 @router.post("/export-amplicon", response_model=PlasmidDocumentDTO)
-async def api_export_amplicon(req: ExportAmpliconRequest, db: AsyncSession = Depends(get_db)):
+async def api_export_amplicon(
+    req: ExportAmpliconRequest,
+    current_user: UserRecord = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """Persist a simulated PCR amplicon as a new linear DNA document in the database."""
+    await require_project_access(db, current_user.id, "default_project", min_role="researcher")
     clean_seq = SequenceService.sanitize_sequence(req.sequence)
     if not clean_seq:
         raise HTTPException(status_code=400, detail="Amplicon sequence cannot be empty.")
@@ -268,9 +286,11 @@ async def api_export_amplicon(req: ExportAmpliconRequest, db: AsyncSession = Dep
 async def api_save_primer_to_plasmid(
     plasmid_id: str,
     req: SavePrimerFeatureRequest,
+    current_user: UserRecord = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
     """Save a primer as a primer_bind feature annotation on an existing plasmid."""
+    await require_sequence_access(db, current_user.id, plasmid_id, min_role="researcher")
     doc = await DbService.get_plasmid(db, plasmid_id)
     if not doc:
         raise HTTPException(status_code=404, detail=f"Plasmid '{plasmid_id}' not found.")
@@ -296,5 +316,5 @@ async def api_save_primer_to_plasmid(
         notes=note_str,
     )
 
-    updated_doc = doc.copy(update={"features": list(doc.features) + [new_feat]})
+    updated_doc = doc.model_copy(update={"features": list(doc.features) + [new_feat]})
     return await DbService.save_plasmid(db, updated_doc, operation_note=f"Added primer {req.name}")

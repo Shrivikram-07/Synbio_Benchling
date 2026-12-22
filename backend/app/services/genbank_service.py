@@ -66,8 +66,22 @@ class GenBankService:
                 feat_name = f"{feat.type}_{len(features)+1}"
 
             # Coordinate extraction: Biopython uses 0-based half-open [start, end)
-            start_coord = int(feat.location.start) + 1  # convert to 1-based
-            end_coord = int(feat.location.end)          # end is inclusive in 1-based
+            # Preserve origin-spanning circular CompoundLocation features properly!
+            if isinstance(feat.location, CompoundLocation) and len(feat.location.parts) == 2:
+                p0, p1 = feat.location.parts[0], feat.location.parts[1]
+                seq_len = len(seq_str)
+                if int(p0.end) == seq_len and int(p1.start) == 0:
+                    start_coord = int(p0.start) + 1
+                    end_coord = int(p1.end)
+                elif int(p1.end) == seq_len and int(p0.start) == 0:
+                    start_coord = int(p1.start) + 1
+                    end_coord = int(p0.end)
+                else:
+                    start_coord = int(feat.location.start) + 1
+                    end_coord = int(feat.location.end)
+            else:
+                start_coord = int(feat.location.start) + 1  # convert to 1-based
+                end_coord = int(feat.location.end)          # end is inclusive in 1-based
             strand = 1 if feat.location.strand != -1 else -1
 
             # Detect color from qualifiers or assign default
@@ -151,7 +165,7 @@ class GenBankService:
             # Convert 1-based inclusive [start, end] to 0-based half-open [start-1, end)
             f_start = max(0, feat.start - 1)
             f_end = min(len(plasmid.sequence), feat.end)
-            if f_start <= f_end:
+            if feat.start <= feat.end:
                 loc = FeatureLocation(f_start, f_end, strand=feat.strand)
             else:
                 # Origin-spanning compound location

@@ -1,10 +1,25 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useDnaStore } from '../../store/dnaStore';
 import { dnaApi } from '../../services/api';
-import { Dna, Download, Upload, Undo2, Redo2 } from 'lucide-react';
+import { downloadAuthenticatedFile } from '../../services/authFetch';
+import { Dna, Download, History, Upload, Undo2, Redo2 } from 'lucide-react';
 import { formatBp } from '../../utils/dnaUtils';
+import { SequenceRevisionsModal } from '../editor/SequenceRevisionsModal';
 
-export const AppHeader: React.FC = () => {
+interface AppHeaderProps {
+  onOpenRegistryEntity?: (code: string) => void;
+  onOpenNotebookEntry?: (code: string) => void;
+  onOpenSample?: (code: string) => void;
+  onOpenWorkflowRun?: (runCode: string) => void;
+}
+
+export const AppHeader: React.FC<AppHeaderProps> = ({
+  onOpenRegistryEntity,
+  onOpenNotebookEntry,
+  onOpenSample,
+  onOpenWorkflowRun,
+}) => {
+  const [showRevisions, setShowRevisions] = useState(false);
   const {
     plasmids,
     activePlasmidId,
@@ -13,6 +28,7 @@ export const AppHeader: React.FC = () => {
     undo,
     redo,
     importFile,
+    openSequenceRevision,
   } = useDnaStore();
 
   const activePlasmid = plasmids.find((p) => p.id === activePlasmidId);
@@ -25,14 +41,28 @@ export const AppHeader: React.FC = () => {
     }
   };
 
-  const handleExportGenBank = () => {
+  const handleExportGenBank = async () => {
     if (!activePlasmid) return;
-    window.open(dnaApi.getGenBankExportUrl(activePlasmid.id), '_blank');
+    try {
+      await downloadAuthenticatedFile(
+        dnaApi.getGenBankExportUrl(activePlasmid.id),
+        `${activePlasmid.name}.gb`
+      );
+    } catch (e) {
+      alert(e instanceof Error ? e.message : 'GenBank export failed');
+    }
   };
 
-  const handleExportFasta = () => {
+  const handleExportFasta = async () => {
     if (!activePlasmid) return;
-    window.open(dnaApi.getFastaExportUrl(activePlasmid.id), '_blank');
+    try {
+      await downloadAuthenticatedFile(
+        dnaApi.getFastaExportUrl(activePlasmid.id),
+        `${activePlasmid.name}.fasta`
+      );
+    } catch (e) {
+      alert(e instanceof Error ? e.message : 'FASTA export failed');
+    }
   };
 
   return (
@@ -99,8 +129,19 @@ export const AppHeader: React.FC = () => {
         </button>
       </div>
 
-      {/* Right Actions: Import / Export */}
+      {/* Right Actions: Revisions / Import / Export */}
       <div className="flex items-center gap-2.5">
+        {activePlasmid && (
+          <button
+            type="button"
+            onClick={() => setShowRevisions(true)}
+            className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+            title="View sequence revision history, diff, and cross-module usage"
+          >
+            <History className="h-3.5 w-3.5 text-blue-700" />
+            <span>Revisions</span>
+          </button>
+        )}
         <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-red-200 bg-red-50/70 px-3.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100 transition-colors">
           <Upload className="h-3.5 w-3.5" />
           <span>Import File</span>
@@ -133,6 +174,18 @@ export const AppHeader: React.FC = () => {
           </div>
         </div>
       </div>
+      {showRevisions && activePlasmid && (
+        <SequenceRevisionsModal
+          plasmidId={activePlasmid.id}
+          plasmidName={activePlasmid.name}
+          onClose={() => setShowRevisions(false)}
+          onOpenRevision={(ver) => openSequenceRevision(activePlasmid.id, ver)}
+          onOpenRegistryEntity={onOpenRegistryEntity}
+          onOpenNotebookEntry={onOpenNotebookEntry}
+          onOpenSample={onOpenSample}
+          onOpenWorkflowRun={onOpenWorkflowRun}
+        />
+      )}
     </header>
   );
 };

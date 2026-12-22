@@ -14,6 +14,9 @@ backend/venv/
 *.sqlite
 *.sqlite3
 
+# Uploaded ELN attachments
+backend/uploads/
+
 # Frontend / Node
 frontend/node_modules/
 frontend/dist/
@@ -33,6 +36,13 @@ yarn-error.log*
 pnpm-debug.log*
 out.txt
 err.txt
+
+# Playwright artifacts & recorded demo media
+frontend/test-results/
+frontend/playwright-report/
+demo/recordings/*.webm
+demo/recordings/*.mp4
+demo/recordings/*.wav
 
 # Editor & OS files
 .vscode/*

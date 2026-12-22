@@ -1,3 +1,4 @@
+﻿import { authFetch } from './authFetch';
 import {
   PlasmidDocument,
   PlasmidListResponse,
@@ -22,7 +23,7 @@ const API_BASE = '/api';
 
 export const dnaApi = {
   async listPlasmids(): Promise<PlasmidDocument[]> {
-    const res = await fetch(`${API_BASE}/plasmids`);
+    const res = await authFetch(`${API_BASE}/plasmids`);
     if (!res.ok) throw new Error('Failed to fetch plasmids');
     return res.json();
   },
@@ -38,24 +39,24 @@ export const dnaApi = {
     if (params?.topology) sp.set('topology', params.topology);
     sp.set('limit', String(params?.limit ?? 100));
     sp.set('offset', String(params?.offset ?? 0));
-    const res = await fetch(`${API_BASE}/plasmids/summary?${sp.toString()}`);
+    const res = await authFetch(`${API_BASE}/plasmids/summary?${sp.toString()}`);
     if (!res.ok) throw new Error('Failed to fetch plasmid summaries');
     return res.json();
   },
 
   async deletePlasmid(id: string): Promise<void> {
-    const res = await fetch(`${API_BASE}/plasmids/${id}`, { method: 'DELETE' });
+    const res = await authFetch(`${API_BASE}/plasmids/${id}`, { method: 'DELETE' });
     if (!res.ok) throw new Error('Failed to delete plasmid');
   },
 
   async getPlasmid(id: string): Promise<PlasmidDocument> {
-    const res = await fetch(`${API_BASE}/plasmids/${id}`);
+    const res = await authFetch(`${API_BASE}/plasmids/${id}`);
     if (!res.ok) throw new Error('Failed to fetch plasmid');
     return res.json();
   },
 
   async createPlasmid(data: Partial<PlasmidDocument>): Promise<PlasmidDocument> {
-    const res = await fetch(`${API_BASE}/plasmids`, {
+    const res = await authFetch(`${API_BASE}/plasmids`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
@@ -65,7 +66,7 @@ export const dnaApi = {
   },
 
   async updatePlasmid(id: string, data: Partial<PlasmidDocument>): Promise<PlasmidDocument> {
-    const res = await fetch(`${API_BASE}/plasmids/${id}`, {
+    const res = await authFetch(`${API_BASE}/plasmids/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
@@ -75,7 +76,7 @@ export const dnaApi = {
   },
 
   async insertNucleotides(id: string, position: number, insertSequence: string): Promise<PlasmidDocument> {
-    const res = await fetch(`${API_BASE}/plasmids/${id}/edit/insert`, {
+    const res = await authFetch(`${API_BASE}/plasmids/${id}/edit/insert`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ position, insert_sequence: insertSequence }),
@@ -85,7 +86,7 @@ export const dnaApi = {
   },
 
   async deleteNucleotides(id: string, start: number, end: number): Promise<PlasmidDocument> {
-    const res = await fetch(`${API_BASE}/plasmids/${id}/edit/delete`, {
+    const res = await authFetch(`${API_BASE}/plasmids/${id}/edit/delete`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ start, end }),
@@ -95,7 +96,7 @@ export const dnaApi = {
   },
 
   async replaceNucleotides(id: string, start: number, end: number, replacement: string): Promise<PlasmidDocument> {
-    const res = await fetch(`${API_BASE}/plasmids/${id}/edit/replace`, {
+    const res = await authFetch(`${API_BASE}/plasmids/${id}/edit/replace`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ start, end, replacement_sequence: replacement }),
@@ -105,7 +106,7 @@ export const dnaApi = {
   },
 
   async transformSequence(id: string, operation: 'reverse_complement' | 'complement', start?: number, end?: number): Promise<PlasmidDocument> {
-    const res = await fetch(`${API_BASE}/plasmids/${id}/transform`, {
+    const res = await authFetch(`${API_BASE}/plasmids/${id}/transform`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ operation, start, end }),
@@ -115,7 +116,7 @@ export const dnaApi = {
   },
 
   async searchMotif(id: string, query: string, matchReverseComplement = true): Promise<{ query: string; total_matches: number; matches: SearchMatch[] }> {
-    const res = await fetch(`${API_BASE}/plasmids/${id}/search`, {
+    const res = await authFetch(`${API_BASE}/plasmids/${id}/search`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query, match_reverse_complement: matchReverseComplement }),
@@ -125,7 +126,7 @@ export const dnaApi = {
   },
 
   async addFeature(plasmidId: string, feature: Omit<Feature, 'id'>): Promise<PlasmidDocument> {
-    const res = await fetch(`${API_BASE}/plasmids/${plasmidId}/features`, {
+    const res = await authFetch(`${API_BASE}/plasmids/${plasmidId}/features`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(feature),
@@ -135,7 +136,7 @@ export const dnaApi = {
   },
 
   async updateFeature(plasmidId: string, featId: string, updates: Partial<Feature>): Promise<PlasmidDocument> {
-    const res = await fetch(`${API_BASE}/plasmids/${plasmidId}/features/${featId}`, {
+    const res = await authFetch(`${API_BASE}/plasmids/${plasmidId}/features/${featId}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(updates),
@@ -145,7 +146,7 @@ export const dnaApi = {
   },
 
   async deleteFeature(plasmidId: string, featId: string): Promise<PlasmidDocument> {
-    const res = await fetch(`${API_BASE}/plasmids/${plasmidId}/features/${featId}`, {
+    const res = await authFetch(`${API_BASE}/plasmids/${plasmidId}/features/${featId}`, {
       method: 'DELETE',
     });
     if (!res.ok) throw new Error('Failed to delete feature');
@@ -155,7 +156,7 @@ export const dnaApi = {
   async importFile(file: File): Promise<PlasmidDocument> {
     const formData = new FormData();
     formData.append('file', file);
-    const res = await fetch(`${API_BASE}/files/import/file`, {
+    const res = await authFetch(`${API_BASE}/files/import/file`, {
       method: 'POST',
       body: formData,
     });
@@ -167,7 +168,7 @@ export const dnaApi = {
   },
 
   async importText(content: string, format: 'genbank' | 'fasta'): Promise<PlasmidDocument> {
-    const res = await fetch(`${API_BASE}/files/import/text`, {
+    const res = await authFetch(`${API_BASE}/files/import/text`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ content, format }),
@@ -180,7 +181,7 @@ export const dnaApi = {
   },
 
   async fetchNcbiAccession(accession: string): Promise<PlasmidDocument> {
-    const res = await fetch(`${API_BASE}/ncbi/fetch`, {
+    const res = await authFetch(`${API_BASE}/ncbi/fetch`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ accession }),
@@ -200,9 +201,70 @@ export const dnaApi = {
     return `${API_BASE}/files/export/fasta/${plasmidId}`;
   },
 
+  async listSequenceVersions(plasmidId: string): Promise<Array<{
+    id: string;
+    sequence_id: string;
+    version_number: number;
+    length: number;
+    operation_description: string;
+    created_at: string | null;
+  }>> {
+    const res = await authFetch(`${API_BASE}/plasmids/${encodeURIComponent(plasmidId)}/versions`);
+    if (!res.ok) throw new Error('Failed to load sequence revisions');
+    return res.json();
+  },
+
+  async compareSequenceVersions(
+    plasmidId: string,
+    fromVersion: number,
+    toVersion: number
+  ): Promise<{
+    sequence_id: string;
+    from_version: number;
+    to_version: number;
+    from_length: number;
+    to_length: number;
+    length_delta: number;
+    identical: boolean;
+    similarity_percent: number;
+    hunk_count: number;
+    hunks: Array<{
+      op: string;
+      from_start: number;
+      from_end: number;
+      to_start: number;
+      to_end: number;
+      removed: string;
+      removed_length: number;
+      added: string;
+      added_length: number;
+    }>;
+  }> {
+    const res = await authFetch(
+      `${API_BASE}/plasmids/${encodeURIComponent(plasmidId)}/versions/compare?from_version=${fromVersion}&to_version=${toVersion}`
+    );
+    if (!res.ok) throw new Error('Failed to compare sequence revisions');
+    return res.json();
+  },
+
+  async getSequenceVersionUsage(plasmidId: string, versionNumber: number): Promise<{
+    sequence_id: string;
+    version_number: number;
+    registry_entities: Array<{ id: string; registry_id: string; name: string; status: string }>;
+    samples: Array<{ id: string; sample_code: string; name: string; status: string }>;
+    notebook_entries: Array<{ id: string; entry_code: string; title: string; status: string; relationship_type: string }>;
+    workflows: Array<{ run_code: string; run_name: string; run_status: string; task_code: string | null; task_name: string | null; relationship_type: string }>;
+  }> {
+    const res = await authFetch(
+      `${API_BASE}/plasmids/${encodeURIComponent(plasmidId)}/versions/${versionNumber}/usage`
+    );
+    if (!res.ok) throw new Error('Failed to load revision usage');
+    return res.json();
+  },
+
   // Restriction Enzyme Endpoints
   async listEnzymes(catalogMode: 'popular' | 'commercial' | 'all' = 'commercial'): Promise<{ count: number; catalog_mode: string; popular_enzymes: string[]; enzymes: RestrictionEnzyme[] }> {
-    const res = await fetch(`${API_BASE}/restriction/enzymes?catalog_mode=${catalogMode}`);
+    const res = await authFetch(`${API_BASE}/restriction/enzymes?catalog_mode=${catalogMode}`);
     if (!res.ok) throw new Error('Failed to fetch restriction enzymes');
     return res.json();
   },
@@ -213,7 +275,7 @@ export const dnaApi = {
     selectedEnzymes?: string[],
     catalogScope: 'popular' | 'commercial' | 'all' = 'commercial'
   ): Promise<RestrictionAnalysisResult> {
-    const res = await fetch(`${API_BASE}/restriction/analyze`, {
+    const res = await authFetch(`${API_BASE}/restriction/analyze`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -234,7 +296,7 @@ export const dnaApi = {
     ladderType = '1kb_plus',
     gelPercentage = 1.0
   ): Promise<DigestionResult> {
-    const res = await fetch(`${API_BASE}/restriction/digest`, {
+    const res = await authFetch(`${API_BASE}/restriction/digest`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -251,13 +313,13 @@ export const dnaApi = {
 
   // Primer Design & PCR Endpoints
   async getPrimerSaltPresets(): Promise<{ presets: Record<string, SaltConditions> }> {
-    const res = await fetch(`${API_BASE}/primers/presets`);
+    const res = await authFetch(`${API_BASE}/primers/presets`);
     if (!res.ok) throw new Error('Failed to load PCR buffer presets');
     return res.json();
   },
 
   async analyzePrimer(sequence: string, name = 'Primer', salt?: Partial<SaltConditions>): Promise<PrimerMetrics> {
-    const res = await fetch(`${API_BASE}/primers/analyze`, {
+    const res = await authFetch(`${API_BASE}/primers/analyze`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ sequence, name, ...salt }),
@@ -276,7 +338,7 @@ export const dnaApi = {
     reverseName = 'Reverse',
     salt?: Partial<SaltConditions>
   ): Promise<PrimerPairCompatibility> {
-    const res = await fetch(`${API_BASE}/primers/pair-check`, {
+    const res = await authFetch(`${API_BASE}/primers/pair-check`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -315,7 +377,7 @@ export const dnaApi = {
     dntp_conc?: number;
     dna_conc?: number;
   }): Promise<PrimerDesignResult> {
-    const res = await fetch(`${API_BASE}/primers/design`, {
+    const res = await authFetch(`${API_BASE}/primers/design`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(params),
@@ -335,7 +397,7 @@ export const dnaApi = {
     min_anneal_len?: number;
     max_mismatches?: number;
   } & Partial<SaltConditions>): Promise<{ primer_name: string; count: number; sites: PrimerBindingSite[] }> {
-    const res = await fetch(`${API_BASE}/primers/binding-sites`, {
+    const res = await authFetch(`${API_BASE}/primers/binding-sites`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(params),
@@ -362,7 +424,7 @@ export const dnaApi = {
     ladder_type?: string;
     gel_percentage?: number;
   } & Partial<SaltConditions>): Promise<PcrSimulationResult> {
-    const res = await fetch(`${API_BASE}/primers/pcr`, {
+    const res = await authFetch(`${API_BASE}/primers/pcr`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(params),
@@ -380,7 +442,7 @@ export const dnaApi = {
     description?: string;
     features?: Feature[];
   }): Promise<PlasmidDocument> {
-    const res = await fetch(`${API_BASE}/primers/export-amplicon`, {
+    const res = await authFetch(`${API_BASE}/primers/export-amplicon`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -405,7 +467,7 @@ export const dnaApi = {
       notes?: string;
     }
   ): Promise<PlasmidDocument> {
-    const res = await fetch(`${API_BASE}/plasmids/${plasmidId}/primers/save`, {
+    const res = await authFetch(`${API_BASE}/plasmids/${plasmidId}/primers/save`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -425,7 +487,7 @@ export const dnaApi = {
     min_overlap?: number;
     allow_blunt?: boolean;
   }): Promise<AssemblyValidationResult> {
-    const res = await fetch(`${API_BASE}/assembly/validate`, {
+    const res = await authFetch(`${API_BASE}/assembly/validate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -444,7 +506,7 @@ export const dnaApi = {
     replace_end?: number;
     reverse_complement_insert?: boolean;
   }): Promise<AssemblyResult> {
-    const res = await fetch(`${API_BASE}/assembly/insert`, {
+    const res = await authFetch(`${API_BASE}/assembly/insert`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -462,7 +524,7 @@ export const dnaApi = {
     allow_partial_overlap?: boolean;
     circular_only?: boolean;
   }): Promise<AssemblyResult> {
-    const res = await fetch(`${API_BASE}/assembly/ligation`, {
+    const res = await authFetch(`${API_BASE}/assembly/ligation`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -480,7 +542,7 @@ export const dnaApi = {
     allow_blunt?: boolean;
     circular_only?: boolean;
   }): Promise<AssemblyResult> {
-    const res = await fetch(`${API_BASE}/assembly/restriction`, {
+    const res = await authFetch(`${API_BASE}/assembly/restriction`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -497,7 +559,7 @@ export const dnaApi = {
     min_overlap?: number;
     circular_only?: boolean;
   }): Promise<AssemblyResult> {
-    const res = await fetch(`${API_BASE}/assembly/gibson`, {
+    const res = await authFetch(`${API_BASE}/assembly/gibson`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -514,7 +576,7 @@ export const dnaApi = {
     enzymes?: string[];
     circular_only?: boolean;
   }): Promise<AssemblyResult> {
-    const res = await fetch(`${API_BASE}/assembly/golden-gate`, {
+    const res = await authFetch(`${API_BASE}/assembly/golden-gate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -535,7 +597,7 @@ export const dnaApi = {
     description?: string;
     features: Feature[];
   }): Promise<PlasmidDocument> {
-    const res = await fetch(`${API_BASE}/assembly/commit`, {
+    const res = await authFetch(`${API_BASE}/assembly/commit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -548,7 +610,7 @@ export const dnaApi = {
   },
 
   async getCloningHistory(plasmidId: string): Promise<{ plasmid_id: string; count: number; history: CloningHistoryEntry[] }> {
-    const res = await fetch(`${API_BASE}/assembly/history/${plasmidId}`);
+    const res = await authFetch(`${API_BASE}/assembly/history/${plasmidId}`);
     if (!res.ok) throw new Error('Failed to load cloning history');
     return res.json();
   },

@@ -3,7 +3,9 @@ import urllib.parse
 from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
+from app.core.security import get_current_user, require_project_access
 from app.database import get_db
+from app.models.db_models import UserRecord
 from app.services.genbank_service import GenBankService
 from app.services.db_service import DbService
 from app.models.sequence import PlasmidDocumentDTO
@@ -14,12 +16,17 @@ class NcbiFetchRequest(BaseModel):
     accession: str
 
 @router.post("/fetch", response_model=PlasmidDocumentDTO)
-async def fetch_ncbi_accession(req: NcbiFetchRequest, db: AsyncSession = Depends(get_db)):
+async def fetch_ncbi_accession(
+    req: NcbiFetchRequest,
+    current_user: UserRecord = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """
     On-Demand NCBI GenBank E-utilities Fetcher.
     Retrieves record by accession, parses with Biopython, persists to PostgreSQL/SQLite,
     and caches in the external_references table.
     """
+    await require_project_access(db, current_user.id, "default_project", min_role="researcher")
     accession = req.accession.strip()
     if not accession:
         raise HTTPException(status_code=400, detail="Accession number cannot be empty.")
@@ -79,6 +86,10 @@ async def fetch_ncbi_accession(req: NcbiFetchRequest, db: AsyncSession = Depends
         )
 
 @router.get("/fetch/{accession}", response_model=PlasmidDocumentDTO)
-async def fetch_ncbi_accession_get(accession: str, db: AsyncSession = Depends(get_db)):
+async def fetch_ncbi_accession_get(
+    accession: str,
+    current_user: UserRecord = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """GET variant of on-demand NCBI accession fetch."""
-    return await fetch_ncbi_accession(NcbiFetchRequest(accession=accession), db=db)
+    return await fetch_ncbi_accession(NcbiFetchRequest(accession=accession), current_user=current_user, db=db)

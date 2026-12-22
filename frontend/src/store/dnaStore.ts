@@ -103,6 +103,7 @@ interface DnaState {
   init: () => Promise<void>;
   searchPlasmidSummaries: (q?: string, append?: boolean) => Promise<void>;
   setActivePlasmidId: (id: string) => void;
+  openSequenceRevision: (plasmidId: string, versionNumber: number) => Promise<void>;
   setActiveView: (view: ActiveView) => void;
   setSelection: (sel: SequenceSelection | null) => void;
   setCaretPosition: (pos: number) => void;
@@ -357,6 +358,34 @@ export const useDnaStore = create<DnaState>((set, get) => ({
           }
         })
         .catch(() => {});
+    }
+  },
+
+  openSequenceRevision: async (plasmidId, versionNumber) => {
+    try {
+      const res = await fetch(`/api/plasmids/${encodeURIComponent(plasmidId)}/versions/${versionNumber}`);
+      if (!res.ok) {
+        get().setActivePlasmidId(plasmidId);
+        return;
+      }
+      const doc = (await res.json()) as PlasmidDocument;
+      const revViewId = `${plasmidId}@v${versionNumber}`;
+      const revDoc: PlasmidDocument = { ...doc, id: revViewId };
+      set((state) => ({
+        plasmids: state.plasmids.some((p) => p.id === revViewId)
+          ? state.plasmids.map((p) => (p.id === revViewId ? revDoc : p))
+          : [...state.plasmids, revDoc],
+        activePlasmidId: revViewId,
+        selection: null,
+        selectedFeatureId: null,
+        caretPosition: 1,
+        rotation: 0,
+        zoom: 1.0,
+        panOffset: { x: 0, y: 0 },
+      }));
+      get().runRestrictionAnalysis();
+    } catch {
+      get().setActivePlasmidId(plasmidId);
     }
   },
 

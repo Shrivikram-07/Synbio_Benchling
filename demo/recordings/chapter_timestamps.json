@@ -1,0 +1,100 @@
+{
+  "recorded_at": "2026-12-22T17:42:03.853Z",
+  "resolution": "1920x1080",
+  "browser": "Google Chrome (Playwright)",
+  "total_duration_sec": 143.61,
+  "console_errors": [],
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Opening & Platform Introduction",
+      "start_sec": 2.63,
+      "status": "ok",
+      "end_sec": 7.36
+    },
+    {
+      "index": 2,
+      "title": "Authentication & Workspace Access",
+      "start_sec": 7.36,
+      "status": "ok",
+      "end_sec": 19.51
+    },
+    {
+      "index": 3,
+      "title": "Dashboard & Project Management",
+      "start_sec": 19.51,
+      "status": "ok",
+      "end_sec": 25.14
+    },
+    {
+      "index": 4,
+      "title": "Biological Registry & Lineage Graph",
+      "start_sec": 25.14,
+      "status": "ok",
+      "end_sec": 33.95
+    },
+    {
+      "index": 5,
+      "title": "DNA Studio — Maps, Sequence Editor & Revisions",
+      "start_sec": 33.95,
+      "status": "ok",
+      "end_sec": 58.66
+    },
+    {
+      "index": 6,
+      "title": "DNA Studio — Scientific Analysis Engines",
+      "start_sec": 58.66,
+      "status": "ok",
+      "end_sec": 82.82
+    },
+    {
+      "index": 7,
+      "title": "Protocols & Electronic Lab Notebook (ELN)",
+      "start_sec": 82.82,
+      "status": "ok",
+      "end_sec": 95.37
+    },
+    {
+      "index": 8,
+      "title": "Sample & Inventory Management",
+      "start_sec": 95.37,
+      "status": "ok",
+      "end_sec": 104.95
+    },
+    {
+      "index": 9,
+      "title": "Research Workflow Engine & DAG",
+      "start_sec": 104.95,
+      "status": "ok",
+      "end_sec": 114.2
+    },
+    {
+      "index": 10,
+      "title": "Scientific Insights & Analytics",
+      "start_sec": 114.2,
+      "status": "ok",
+      "end_sec": 120.39
+    },
+    {
+      "index": 11,
+      "title": "Unified Search & Provenance Explorer",
+      "start_sec": 120.39,
+      "status": "ok",
+      "end_sec": 127.27
+    },
+    {
+      "index": 12,
+      "title": "Grounded AI Assistant & Citations",
+      "start_sec": 127.27,
+      "status": "ok",
+      "end_sec": 136.28
+    },
+    {
+      "index": 13,
+      "title": "Sign Out & Closing",
+      "start_sec": 136.28,
+      "status": "ok",
+      "end_sec": 143.61
+    }
+  ]
+}
