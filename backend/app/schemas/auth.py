@@ -19,6 +19,7 @@ class UserDTO(BaseModel):
     email: str
     display_name: str
     is_active: bool = True
+    is_admin: bool = False
     created_at: Optional[datetime] = None
 
 

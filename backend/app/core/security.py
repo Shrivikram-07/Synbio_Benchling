@@ -208,6 +208,16 @@ async def get_optional_current_user(
     return user
 
 
+async def require_admin_user(current_user=Depends(get_current_user)):
+    """Require an active authenticated user with server-side administrator privileges."""
+    if not bool(getattr(current_user, "is_admin", False)):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Administrator privileges are required to access this resource.",
+        )
+    return current_user
+
+
 async def get_project_role(db: AsyncSession, user_id: str, project_id: str) -> Optional[str]:
     """Return user's role in a project, treating project.owner_id as owner."""
     from app.models.db_models import ProjectMemberRecord, ProjectRecord

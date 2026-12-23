@@ -40,6 +40,7 @@ def _to_dto(u: UserRecord) -> UserDTO:
         email=u.email,
         display_name=u.display_name,
         is_active=u.is_active,
+        is_admin=bool(getattr(u, "is_admin", False)),
         created_at=u.created_at,
     )
 
@@ -76,6 +77,7 @@ async def register(payload: UserRegisterRequest, request: Request, db: AsyncSess
         display_name=payload.display_name.strip(),
         password_hash=pw_hash,
         is_active=True,
+        is_admin=False,  # Public registration can never grant admin privileges.
         created_at=now,
         updated_at=now,
     )

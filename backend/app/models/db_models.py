@@ -74,6 +74,7 @@ class UserRecord(Base):
     display_name = Column(String(255), nullable=False)
     password_hash = Column(String(255), nullable=False)
     is_active = Column(Boolean, nullable=False, default=True)
+    is_admin = Column(Boolean, nullable=False, default=False)
     created_at = Column(DateTime, default=_utcnow)
     updated_at = Column(DateTime, default=_utcnow, onupdate=_utcnow)
 
@@ -312,4 +313,9 @@ from app.models.workflow import (  # noqa: E402,F401
 from app.models.auth_state import (  # noqa: E402,F401
     RevokedTokenRecord,
     AuthRateEventRecord,
+)
+# Re-export Feedback & Admin Audit ORM models
+from app.models.feedback import (  # noqa: E402,F401
+    FeedbackRecord,
+    AdminAuditLogRecord,
 )

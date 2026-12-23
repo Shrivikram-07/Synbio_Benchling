@@ -10,8 +10,10 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquareText,
   PanelLeftClose,
   PanelLeftOpen,
+  ShieldCheck,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -26,11 +28,13 @@ export type WorkspaceModule =
   | 'inventory'
   | 'workflows'
   | 'insights'
-  | 'ai';
+  | 'ai'
+  | 'admin_feedback';
 
 interface WorkspaceShellProps {
   activeModule: WorkspaceModule;
   onSelectModule: (m: WorkspaceModule) => void;
+  onOpenFeedback: () => void;
   children: React.ReactNode;
 }
 
@@ -58,6 +62,10 @@ const INTELLIGENCE_ITEMS: NavItem[] = [
   { id: 'ai', label: 'AI Assistant', icon: Sparkles },
 ];
 
+const ADMIN_ITEMS: NavItem[] = [
+  { id: 'admin_feedback', label: 'Feedback Inbox', icon: ShieldCheck },
+];
+
 const MODULE_LABELS: Record<WorkspaceModule, string> = {
   dashboard: 'Dashboard',
   projects: 'Projects',
@@ -68,6 +76,7 @@ const MODULE_LABELS: Record<WorkspaceModule, string> = {
   workflows: 'Research Workflows',
   insights: 'Scientific Insights',
   ai: 'AI Assistant',
+  admin_feedback: 'Feedback Inbox',
 };
 
 function getInitials(name?: string, email?: string): string {
@@ -87,6 +96,7 @@ function getInitials(name?: string, email?: string): string {
 export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
   activeModule,
   onSelectModule,
+  onOpenFeedback,
   children,
 }) => {
   const [collapsed, setCollapsed] = useState(false);
@@ -188,10 +198,25 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
         {renderGroup('Workspace', WORKSPACE_ITEMS, isMobile)}
         {renderGroup('Molecular Design', DESIGN_ITEMS, isMobile)}
         {renderGroup('Intelligence', INTELLIGENCE_ITEMS, isMobile)}
+        {user?.is_admin && renderGroup('Administration', ADMIN_ITEMS, isMobile)}
       </div>
 
       {user && (
         <div className="shrink-0 border-t border-[#E8E3F0] bg-[#F8F7FC]/70 p-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              onOpenFeedback();
+            }}
+            title="Feedback"
+            className={`mb-2 flex w-full items-center gap-2 rounded-lg border border-[#D6CDEA] bg-white px-2.5 py-1.5 text-left text-xs font-semibold text-[#6D28D9] transition-colors hover:border-[#A78BFA] hover:bg-[#F3EEFC] ${
+              collapsed && !isMobile ? 'justify-center px-0' : ''
+            }`}
+          >
+            <MessageSquareText className="h-3.5 w-3.5 shrink-0" />
+            {(!collapsed || isMobile) && <span>Feedback</span>}
+          </button>
           <div
             className={`mb-1.5 flex items-center gap-2.5 rounded-lg px-2 py-1.5 ${
               collapsed && !isMobile ? 'justify-center px-0' : ''

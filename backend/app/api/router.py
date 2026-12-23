@@ -15,6 +15,8 @@ from app.api.inventory import router as inventory_router
 from app.api.workflows import router as workflows_router
 from app.api.insights import router as insights_router
 from app.api.ai import router as ai_router
+from app.api.feedback import admin_router as admin_feedback_router
+from app.api.feedback import router as feedback_router
 
 api_router = APIRouter()
 api_router.include_router(auth_router)
@@ -34,3 +36,5 @@ api_router.include_router(inventory_router)
 api_router.include_router(workflows_router)
 api_router.include_router(insights_router)
 api_router.include_router(ai_router)
+api_router.include_router(feedback_router)
+api_router.include_router(admin_feedback_router)

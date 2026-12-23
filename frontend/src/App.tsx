@@ -21,14 +21,42 @@ import { WorkflowsPage } from './modules/workflows/pages/WorkflowsPage';
 import { InsightsPage } from './modules/insights/pages/InsightsPage';
 import { AiAssistantPage } from './modules/ai/pages/AiAssistantPage';
 import { AuthGate } from './modules/notebook/components/AuthGate';
+import { FeedbackModal } from './modules/feedback/components/FeedbackModal';
+import { AdminFeedbackPage } from './modules/feedback/pages/AdminFeedbackPage';
+
+function resolveInitialModule(): WorkspaceModule {
+  if (typeof window === 'undefined') return 'dashboard';
+  const path = window.location.pathname.replace(/\/+$/, '');
+  if (path === '/admin/feedback') return 'admin_feedback';
+  return 'dashboard';
+}
 
 export function App() {
   const { init, activeView, setActivePlasmidId, openSequenceRevision } = useDnaStore();
   const hydrateAuth = useAuthStore((s) => s.hydrate);
   const user = useAuthStore((s) => s.user);
-  const [activeModule, setActiveModule] = useState<WorkspaceModule>('dashboard');
+  const [activeModule, setActiveModuleState] = useState<WorkspaceModule>(resolveInitialModule);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [studioDocsOpen, setStudioDocsOpen] = useState(false);
   const [studioPropsOpen, setStudioPropsOpen] = useState(false);
+
+  const setActiveModule = useCallback((mod: WorkspaceModule) => {
+    setActiveModuleState(mod);
+    if (typeof window !== 'undefined') {
+      const nextPath = mod === 'admin_feedback' ? '/admin/feedback' : '/';
+      if (window.location.pathname !== nextPath) {
+        window.history.pushState({}, '', nextPath);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setActiveModuleState(resolveInitialModule());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   // Cross-module navigation context
   const [pendingNotebookEntity, setPendingNotebookEntity] = useState<string | null>(null);
@@ -115,7 +143,11 @@ export function App() {
   return (
     <div className="h-screen w-screen overflow-hidden">
       <AuthGate>
-        <WorkspaceShell activeModule={activeModule} onSelectModule={setActiveModule}>
+        <WorkspaceShell
+          activeModule={activeModule}
+          onSelectModule={setActiveModule}
+          onOpenFeedback={() => setFeedbackOpen(true)}
+        >
       {activeModule === 'dashboard' && (
         <DashboardPage onNavigate={(m) => setActiveModule(m)} />
       )}
@@ -186,6 +218,8 @@ export function App() {
           onOpenWorkflows={handleOpenWorkflowRun}
         />
       )}
+
+      {activeModule === 'admin_feedback' && <AdminFeedbackPage />}
 
       {activeModule === 'studio' && (
         <div className="flex h-full w-full flex-col overflow-hidden bg-white text-slate-900">
@@ -277,6 +311,11 @@ export function App() {
         </div>
       )}
         </WorkspaceShell>
+        <FeedbackModal
+          isOpen={feedbackOpen}
+          currentModule={activeModule}
+          onClose={() => setFeedbackOpen(false)}
+        />
       </AuthGate>
     </div>
   );
