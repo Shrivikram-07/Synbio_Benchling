@@ -6,7 +6,7 @@ services:
     region: ohio
     rootDir: backend
     dockerfilePath: ./Dockerfile
-    dockerCommand: sh -c "python scripts/run_migrations.py && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"
+    dockerCommand: python scripts/migrate_and_start.py
     healthCheckPath: /health
     autoDeploy: true
     envVars:
