@@ -3,6 +3,7 @@ services:
     name: syndatax-backend
     runtime: docker
     plan: free
+    region: ohio
     rootDir: backend
     dockerfilePath: ./Dockerfile
     dockerCommand: sh -c "python scripts/run_migrations.py && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"
