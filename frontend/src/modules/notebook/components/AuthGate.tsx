@@ -3,6 +3,7 @@ import {
   BookOpen,
   Boxes,
   CheckCircle2,
+  Clock,
   Database,
   Dna,
   Eye,
@@ -247,6 +248,15 @@ export const AuthGate: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
                 {mode === 'login' ? 'Sign In' : 'Create Account'}
               </button>
+
+              <p className="flex items-start justify-center gap-1.5 pt-0.5 text-center text-[11px] leading-relaxed text-[#77738A]">
+                <Clock className="mt-[2px] h-3.5 w-3.5 shrink-0 text-[#A78BFA]" aria-hidden="true" />
+                <span>
+                  {mode === 'login'
+                    ? 'First login after inactivity may take 20–30 seconds while our server wakes up. Thanks for your patience!'
+                    : 'Registration may take a few seconds while our server wakes up. Please wait until your account is created.'}
+                </span>
+              </p>
             </form>
 
             <div className="mt-5 border-t border-[#E8E3F0] pt-4 text-center text-xs text-[#77738A]">
