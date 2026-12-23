@@ -1,4 +1,5 @@
 import { authFetch } from '../../../services/authFetch';
+import { apiUrl } from '../../../services/apiBase';
 
 export interface AiStatus {
   enabled: boolean;
@@ -40,13 +41,13 @@ async function parseError(res: Response, fallback: string): Promise<Error> {
 
 export const aiApi = {
   async getStatus(): Promise<AiStatus> {
-    const res = await authFetch('/api/ai/status');
+    const res = await authFetch(apiUrl('/api/ai/status'));
     if (!res.ok) throw await parseError(res, 'Failed to check AI status');
     return res.json();
   },
 
   async ask(question: string, projectId?: string, maxRecords = 15): Promise<AiAskResponse> {
-    const res = await authFetch('/api/ai/ask', {
+    const res = await authFetch(apiUrl('/api/ai/ask'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

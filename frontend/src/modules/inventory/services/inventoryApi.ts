@@ -1,4 +1,5 @@
 import { useAuthStore } from '../../../store/authStore';
+import { apiUrl } from '../../../services/apiBase';
 import {
   InventoryLocation,
   InventorySummary,
@@ -12,7 +13,7 @@ import {
   SampleType,
 } from '../types/inventory';
 
-const API_BASE = '/api/inventory';
+const API_BASE = apiUrl('/api/inventory');
 
 function authHeaders(extra?: Record<string, string>): Record<string, string> {
   const token = useAuthStore.getState().token;

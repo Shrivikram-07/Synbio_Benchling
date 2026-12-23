@@ -136,44 +136,51 @@ const WorkflowsWorkspace: React.FC<WorkflowsPageProps> = ({
   const selectedTask = tasks.find((t) => t.id === selectedTaskId) ?? null;
 
   return (
-    <div className="flex h-full w-full flex-col overflow-hidden bg-slate-50/40">
+    <div className="flex h-full w-full min-w-0 flex-col overflow-hidden bg-[var(--sx-canvas)]">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-6 py-3.5">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-700">
+      <div className="sx-header">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-700">
             <GitMerge className="h-4.5 w-4.5" />
           </div>
-          <div>
-            <h1 className="text-base font-bold text-slate-900">Research Workflows</h1>
-            <p className="text-xs text-slate-500">
+          <div className="min-w-0">
+            <h1 className="text-base font-bold tracking-tight text-slate-900">Research Workflows</h1>
+            <p className="truncate text-xs text-slate-500">
               DAG-orchestrated runs connected to Primer3, Bio.Restriction, PCR, pydna, Registry, ELN &amp; Inventory
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="flex rounded-md border border-slate-200 bg-slate-100 p-0.5 text-xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs">
             {(['runs', 'templates', 'builder'] as const).map((t) => (
-              <button key={t} type="button" onClick={() => { setTab(t); if (t !== 'runs') setActiveRun(null); }} className={`rounded px-2.5 py-1 font-semibold capitalize ${tab === t ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600'}`}>
+              <button
+                key={t}
+                type="button"
+                onClick={() => { setTab(t); if (t !== 'runs') setActiveRun(null); }}
+                className={`rounded-md px-3 py-1 font-semibold capitalize transition-all ${
+                  tab === t ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
                 {t}
               </button>
             ))}
           </div>
-          <button type="button" onClick={() => setRunModal(true)} className="inline-flex items-center gap-1 rounded-md bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-800">
+          <button type="button" onClick={() => setRunModal(true)} className="sx-btn-primary">
             <Plus className="h-3.5 w-3.5" /> Launch Run
           </button>
         </div>
       </div>
 
       {error && (
-        <div className="mx-6 mt-3 flex items-center justify-between rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+        <div role="alert" className="mx-4 mt-3 flex items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs text-red-700 sm:mx-6">
           <span>{error}</span>
-          <button type="button" onClick={() => setError(null)} className="underline">Dismiss</button>
+          <button type="button" onClick={() => setError(null)} className="font-semibold underline">Dismiss</button>
         </div>
       )}
 
       {/* Active Run Detail View */}
       {tab === 'runs' && activeRun && (
-        <div className="flex flex-1 overflow-hidden">
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
           <div className="flex min-w-0 flex-1 flex-col overflow-y-auto p-5 space-y-4 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4">
               <div className="space-y-1">
@@ -255,7 +262,7 @@ const WorkflowsWorkspace: React.FC<WorkflowsPageProps> = ({
           </div>
 
           {selectedTask && (
-            <div className="w-[410px] shrink-0 overflow-hidden">
+            <div className="h-[55vh] w-full shrink-0 overflow-hidden border-t border-slate-200 bg-white lg:h-full lg:w-[410px] lg:border-l lg:border-t-0">
               <WorkflowTaskPanel
                 projectId={activeRun.project_id}
                 task={selectedTask}
@@ -272,16 +279,17 @@ const WorkflowsWorkspace: React.FC<WorkflowsPageProps> = ({
 
       {/* Runs List */}
       {tab === 'runs' && !activeRun && (
-        <div className="flex-1 overflow-auto p-6">
-          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
-            <table className="w-full border-collapse text-left text-xs">
+        <div className="flex-1 overflow-auto p-4 sm:p-6">
+          <div className="sx-card overflow-hidden">
+            <div className="sx-table-wrap">
+            <table className="w-full min-w-[600px] border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                  <th className="px-4 py-2.5">Run Code</th>
+                  <th className="whitespace-nowrap px-4 py-2.5">Run Code</th>
                   <th className="px-4 py-2.5">Name</th>
-                  <th className="px-4 py-2.5">Template Ver</th>
-                  <th className="px-4 py-2.5">Status</th>
-                  <th className="px-4 py-2.5 text-right">Progress</th>
+                  <th className="whitespace-nowrap px-4 py-2.5">Template Ver</th>
+                  <th className="whitespace-nowrap px-4 py-2.5">Status</th>
+                  <th className="whitespace-nowrap px-4 py-2.5 text-right">Progress</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -290,16 +298,17 @@ const WorkflowsWorkspace: React.FC<WorkflowsPageProps> = ({
                 ) : (
                   runs.map((r) => (
                     <tr key={r.id} onClick={() => openRun(r.run_code)} className="cursor-pointer hover:bg-slate-50">
-                      <td className="px-4 py-3 font-mono font-bold text-blue-700">{r.run_code}</td>
-                      <td className="px-4 py-3 font-semibold text-slate-900">{r.name}</td>
-                      <td className="px-4 py-3 font-mono text-slate-500">v{r.workflow_template_version}</td>
-                      <td className="px-4 py-3"><span className={`rounded border px-2 py-0.5 text-[10px] font-bold uppercase ${RUN_BADGE[r.status] || ''}`}>{r.status.replace('_', ' ')}</span></td>
-                      <td className="px-4 py-3 text-right font-mono font-semibold text-slate-700">{r.progress?.progress_percent ?? 0}%</td>
+                      <td className="whitespace-nowrap px-4 py-3 font-mono font-bold text-blue-700">{r.run_code}</td>
+                      <td className="min-w-[200px] px-4 py-3 font-semibold text-slate-900">{r.name}</td>
+                      <td className="whitespace-nowrap px-4 py-3 font-mono text-slate-500">v{r.workflow_template_version}</td>
+                      <td className="whitespace-nowrap px-4 py-3"><span className={`inline-block whitespace-nowrap rounded border px-2 py-0.5 text-[10px] font-bold uppercase ${RUN_BADGE[r.status] || ''}`}>{r.status.replace('_', ' ')}</span></td>
+                      <td className="whitespace-nowrap px-4 py-3 text-right font-mono font-semibold text-slate-700">{r.progress?.progress_percent ?? 0}%</td>
                     </tr>
                   ))
                 )}
               </tbody>
             </table>
+            </div>
           </div>
         </div>
       )}

@@ -1,3 +1,4 @@
+import { FolderKanban, SlidersHorizontal, X } from 'lucide-react';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDnaStore } from './store/dnaStore';
 import { useAuthStore } from './store/authStore';
@@ -25,7 +26,9 @@ export function App() {
   const { init, activeView, setActivePlasmidId, openSequenceRevision } = useDnaStore();
   const hydrateAuth = useAuthStore((s) => s.hydrate);
   const user = useAuthStore((s) => s.user);
-  const [activeModule, setActiveModule] = useState<WorkspaceModule>('studio');
+  const [activeModule, setActiveModule] = useState<WorkspaceModule>('dashboard');
+  const [studioDocsOpen, setStudioDocsOpen] = useState(false);
+  const [studioPropsOpen, setStudioPropsOpen] = useState(false);
 
   // Cross-module navigation context
   const [pendingNotebookEntity, setPendingNotebookEntity] = useState<string | null>(null);
@@ -193,21 +196,82 @@ export function App() {
             onOpenWorkflowRun={handleOpenWorkflowRun}
           />
           <TopToolbar />
-          <div className="flex flex-1 overflow-hidden">
-            <LeftSidebar />
-            <main className="relative flex flex-1 overflow-hidden bg-white">
+          {/* Mobile / Tablet Quick Panel Toggles for DNA Studio */}
+          <div className="flex shrink-0 items-center gap-2 border-b border-slate-200 bg-slate-50 px-3 py-1.5 text-xs xl:hidden">
+            <button
+              type="button"
+              onClick={() => setStudioDocsOpen(true)}
+              className="sx-btn-secondary py-1 px-2.5 text-[11px]"
+            >
+              <FolderKanban className="h-3.5 w-3.5 text-blue-600" />
+              Documents &amp; Tracks
+            </button>
+            <button
+              type="button"
+              onClick={() => setStudioPropsOpen(true)}
+              className="sx-btn-secondary py-1 px-2.5 text-[11px]"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5 text-blue-600" />
+              Properties
+            </button>
+          </div>
+          <div className="relative flex min-h-0 flex-1 overflow-hidden">
+            <div className="hidden h-full xl:flex">
+              <LeftSidebar />
+            </div>
+            {studioDocsOpen && (
+              <div className="fixed inset-0 z-50 flex xl:hidden">
+                <div
+                  className="fixed inset-0 bg-slate-950/45"
+                  onClick={() => setStudioDocsOpen(false)}
+                />
+                <div className="relative z-10 flex h-full max-w-[90vw] bg-white shadow-2xl">
+                  <LeftSidebar />
+                  <button
+                    type="button"
+                    aria-label="Close documents panel"
+                    onClick={() => setStudioDocsOpen(false)}
+                    className="absolute right-2 top-2 rounded-md bg-white/90 p-1 text-slate-500 shadow-sm hover:bg-slate-100 hover:text-slate-800"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            )}
+            <main className="relative flex min-w-0 flex-1 overflow-hidden bg-white">
               {activeView === 'circular' && <CircularMap className="h-full w-full" />}
               {activeView === 'linear' && <LinearMap className="h-full w-full" />}
               {activeView === 'sequence' && <SequenceEditor className="h-full w-full" />}
               {activeView === 'split' && (
-                <div className="grid h-full w-full grid-cols-2 divide-x divide-blue-100">
-                  <CircularMap className="h-full w-full" />
-                  <SequenceEditor className="h-full w-full" />
+                <div className="grid h-full w-full grid-cols-1 divide-y divide-slate-200 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+                  <CircularMap className="h-full min-h-[260px] w-full" />
+                  <SequenceEditor className="h-full min-h-[260px] w-full" />
                 </div>
               )}
               <FindReplaceModal />
             </main>
-            <RightPropertiesPanel />
+            <div className="hidden h-full xl:flex">
+              <RightPropertiesPanel />
+            </div>
+            {studioPropsOpen && (
+              <div className="fixed inset-0 z-50 flex justify-end xl:hidden">
+                <div
+                  className="fixed inset-0 bg-slate-950/45"
+                  onClick={() => setStudioPropsOpen(false)}
+                />
+                <div className="relative z-10 flex h-full max-w-[92vw] bg-white shadow-2xl">
+                  <button
+                    type="button"
+                    aria-label="Close properties panel"
+                    onClick={() => setStudioPropsOpen(false)}
+                    className="absolute right-2 top-2 z-20 rounded-md bg-white/90 p-1 text-slate-500 shadow-sm hover:bg-slate-100 hover:text-slate-800"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                  <RightPropertiesPanel />
+                </div>
+              </div>
+            )}
           </div>
           <BottomAnalysisPanel />
         </div>

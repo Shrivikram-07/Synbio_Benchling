@@ -1,4 +1,5 @@
 ﻿import { authFetch } from './authFetch';
+import { apiUrl } from './apiBase';
 import {
   PlasmidDocument,
   PlasmidListResponse,
@@ -19,7 +20,7 @@ import {
   CloningHistoryEntry,
 } from '../types/dna';
 
-const API_BASE = '/api';
+const API_BASE = apiUrl('/api');
 
 export const dnaApi = {
   async listPlasmids(): Promise<PlasmidDocument[]> {

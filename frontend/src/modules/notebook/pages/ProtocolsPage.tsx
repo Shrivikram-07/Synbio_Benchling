@@ -113,9 +113,9 @@ export const ProtocolsPage: React.FC<{ onUseProtocol: (protocolId: string) => vo
   };
 
   return (
-    <div className="flex h-full w-full overflow-hidden">
+    <div className="flex h-full w-full min-w-0 flex-col overflow-hidden md:flex-row">
       {/* List */}
-      <div className="flex w-80 shrink-0 flex-col border-r border-slate-200 bg-white">
+      <div className="flex max-h-[42vh] w-full shrink-0 flex-col border-b border-slate-200 bg-white md:max-h-none md:w-80 md:border-b-0 md:border-r">
         <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
           <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
             Protocols ({protocols.length})

@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { apiUrl } from '../services/apiBase';
 
 export interface AuthUser {
   id: string;
@@ -39,7 +40,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     if (!token) return;
     set({ isLoading: true });
     try {
-      const res = await fetch('/api/auth/me', {
+      const res = await fetch(apiUrl('/api/auth/me'), {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!res.ok) {
@@ -57,7 +58,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   login: async (email, password) => {
     set({ isLoading: true, error: null });
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await fetch(apiUrl('/api/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
@@ -75,7 +76,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   register: async (email, displayName, password) => {
     set({ isLoading: true, error: null });
     try {
-      const res = await fetch('/api/auth/register', {
+      const res = await fetch(apiUrl('/api/auth/register'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, display_name: displayName, password }),
@@ -93,7 +94,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   logout: () => {
     const token = get().token;
     if (token) {
-      fetch('/api/auth/logout', {
+      fetch(apiUrl('/api/auth/logout'), {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       }).catch(() => {});

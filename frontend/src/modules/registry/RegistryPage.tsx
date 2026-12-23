@@ -81,18 +81,18 @@ export const RegistryPage: React.FC<RegistryPageProps> = ({
   const pageEnd = Math.min(totalEntities, offset + limit);
 
   return (
-    <div className="flex h-full w-full overflow-hidden bg-slate-50/40">
+    <div className="flex h-full w-full min-w-0 flex-col overflow-hidden bg-[var(--sx-canvas)] lg:flex-row">
       {/* Main list column */}
-      <div className={`flex flex-1 flex-col overflow-hidden ${selectedEntityId ? 'min-w-[440px]' : 'w-full'}`}>
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         {/* Page Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-700">
+        <div className="sx-header">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-700">
               <Database className="h-4.5 w-4.5" />
             </div>
-            <div>
-              <h1 className="text-base font-bold text-slate-900">Biological Registry</h1>
-              <p className="text-xs text-slate-500">
+            <div className="min-w-0">
+              <h1 className="text-base font-bold tracking-tight text-slate-900">Biological Registry</h1>
+              <p className="truncate text-xs text-slate-500">
                 Canonical plasmids, constructs, primers, proteins &amp; biological lineage
               </p>
             </div>
@@ -100,7 +100,7 @@ export const RegistryPage: React.FC<RegistryPageProps> = ({
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-md bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-800"
+            className="sx-btn-primary shrink-0"
           >
             <Plus className="h-3.5 w-3.5" />
             Register Entity
@@ -108,21 +108,21 @@ export const RegistryPage: React.FC<RegistryPageProps> = ({
         </div>
 
         {/* Search & Filter Toolbar */}
-        <div className="flex flex-wrap items-center gap-2.5 border-b border-slate-200 bg-white px-6 py-3">
-          <div className="relative min-w-[240px] flex-1">
-            <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-white px-4 py-2.5 sm:px-6">
+          <div className="relative min-w-[200px] flex-1">
+            <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by ID (PLS-00001), name, or description…"
-              className="w-full rounded-md border border-slate-300 bg-slate-50 py-1.5 pl-9 pr-3 text-xs text-slate-800 focus:border-blue-500 focus:bg-white"
+              className="sx-input bg-slate-50 pl-9 focus:bg-white"
             />
           </div>
           <select
             value={filterType}
             onChange={(e) => fetchEntities({ entity_type: e.target.value as EntityType | '', offset: 0 })}
-            className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700"
+            className="sx-input w-auto min-w-[120px] py-1.5"
           >
             <option value="">All types</option>
             {Object.entries(ENTITY_TYPE_LABELS).map(([k, v]) => (
@@ -134,7 +134,7 @@ export const RegistryPage: React.FC<RegistryPageProps> = ({
           <select
             value={filterStatus}
             onChange={(e) => fetchEntities({ status: e.target.value as EntityStatus | '', offset: 0 })}
-            className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700"
+            className="sx-input w-auto min-w-[120px] py-1.5"
           >
             <option value="">All statuses</option>
             <option value="draft">Draft</option>
@@ -145,7 +145,7 @@ export const RegistryPage: React.FC<RegistryPageProps> = ({
         </div>
 
         {error && (
-          <div className="mx-6 mt-3 flex items-center justify-between rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+          <div role="alert" className="mx-4 mt-3 flex items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs text-red-700 sm:mx-6">
             <span>{error}</span>
             <button type="button" onClick={clearError} className="font-semibold underline">
               Dismiss
@@ -154,8 +154,9 @@ export const RegistryPage: React.FC<RegistryPageProps> = ({
         )}
 
         {/* Table */}
-        <div className="flex-1 overflow-auto px-6 py-4">
-          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+        <div className="flex-1 overflow-auto px-4 py-4 sm:px-6">
+          <div className="sx-card overflow-hidden">
+            <div className="sx-table-wrap">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
@@ -234,11 +235,12 @@ export const RegistryPage: React.FC<RegistryPageProps> = ({
                 )}
               </tbody>
             </table>
+            </div>
           </div>
         </div>
 
         {/* Pagination Footer */}
-        <div className="flex items-center justify-between border-t border-slate-200 bg-white px-6 py-2.5 text-xs text-slate-600">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-600 sm:px-6">
           <span>
             Showing <strong>{pageStart}–{pageEnd}</strong> of <strong>{totalEntities}</strong>
           </span>
@@ -267,7 +269,7 @@ export const RegistryPage: React.FC<RegistryPageProps> = ({
 
       {/* Detail Drawer */}
       {selectedEntityId && (
-        <div className="w-[520px] max-w-[50vw] shrink-0 overflow-hidden">
+        <div className="fixed inset-x-0 bottom-0 top-12 z-40 w-full overflow-hidden bg-white shadow-2xl md:inset-x-auto md:right-0 md:top-0 md:w-[420px] md:border-l md:border-slate-200 lg:static lg:z-auto lg:h-full lg:w-[460px] lg:max-w-[46vw] lg:shrink-0 lg:shadow-none">
           <EntityDetailPanel
             onOpenSequenceInStudio={onOpenSequenceInStudio}
             onCreateExperiment={onCreateExperiment}

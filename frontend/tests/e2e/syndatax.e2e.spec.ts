@@ -85,8 +85,12 @@ test.describe('SynDatax Phase 9 — Live Browser E2E Researcher Qualification', 
     // Wrong password shows error state
     await page.getByPlaceholder('researcher@lab.org').fill(PRIMARY_EMAIL);
     await page.getByPlaceholder('Enter password').fill('WrongPass123!');
-    await page.getByRole('button', { name: 'Sign In' }).click();
-    await expect(page.locator('.text-red-700').first()).toBeVisible();
+    const [badLogin] = await Promise.all([
+      page.waitForResponse((r) => r.url().includes('/api/auth/login') && r.request().method() === 'POST'),
+      page.getByRole('button', { name: 'Sign In' }).click(),
+    ]);
+    expect(badLogin.status()).toBe(401);
+    await expect(page.getByRole('alert')).toBeVisible();
 
     // Valid login succeeds
     await page.getByPlaceholder('Enter password').fill(PRIMARY_PASS);
@@ -298,7 +302,7 @@ test.describe('SynDatax Phase 9 — Live Browser E2E Researcher Qualification', 
     await nav.getByRole('button', { name: 'Insights' }).click();
     await expect(page.getByRole('heading', { name: /Scientific Insights/i })).toBeVisible();
 
-    await page.getByRole('button', { name: /Unified Search|Search/i }).first().click();
+    await page.getByRole('button', { name: 'Unified Search', exact: true }).click();
     const searchInput = page.getByPlaceholder(/Search/i).first();
     await searchInput.fill(myRegCode);
     await searchInput.press('Enter');

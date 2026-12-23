@@ -6,12 +6,24 @@ DEFAULT_DB_PATH = os.path.join(BACKEND_DIR, "syndatax.db").replace("\\", "/")
 _DEV_JWT_PLACEHOLDER = "dev-only-syndatax-change-in-production-secret-key"
 
 
+def _normalize_database_url(raw_url: str) -> str:
+    """Normalize standard PostgreSQL URLs (e.g. Railway) to SQLAlchemy asyncpg driver."""
+    url = (raw_url or "").strip()
+    if url.startswith("postgres://"):
+        return "postgresql+asyncpg://" + url[len("postgres://"):]
+    if url.startswith("postgresql://"):
+        return "postgresql+asyncpg://" + url[len("postgresql://"):]
+    return url
+
+
 class Settings(BaseModel):
     PROJECT_NAME: str = "SynDatax Research Platform"
     VERSION: str = "2.5.0"
     API_PREFIX: str = "/api"
     ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development").strip().lower()
-    DATABASE_URL: str = os.getenv("DATABASE_URL", f"sqlite+aiosqlite:///{DEFAULT_DB_PATH}")
+    DATABASE_URL: str = _normalize_database_url(
+        os.getenv("DATABASE_URL", f"sqlite+aiosqlite:///{DEFAULT_DB_PATH}")
+    )
     # Auto-create tables on startup only for SQLite dev convenience; production PostgreSQL uses Alembic.
     AUTO_CREATE_SCHEMA: bool = os.getenv(
         "AUTO_CREATE_SCHEMA",

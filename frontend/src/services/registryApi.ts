@@ -1,4 +1,5 @@
 ﻿import { authFetch } from './authFetch';
+import { apiUrl } from './apiBase';
 import {
   EntitySchemaDefinition,
   EntityStatus,
@@ -14,7 +15,7 @@ import {
   RelationshipType,
 } from '../types/registry';
 
-const API_BASE = '/api';
+const API_BASE = apiUrl('/api');
 
 async function parseError(res: Response, fallback: string): Promise<Error> {
   const err = await res.json().catch(() => null);

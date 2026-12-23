@@ -4,11 +4,9 @@ import {
   ChevronLeft,
   ChevronRight,
   FileText,
-  LogOut,
   Plus,
   Search,
 } from 'lucide-react';
-import { useAuthStore } from '../../../store/authStore';
 import { useRegistryStore } from '../../../store/registryStore';
 import { useNotebookStore } from '../store/notebookStore';
 import {
@@ -44,7 +42,6 @@ const NotebookWorkspace: React.FC<NotebookPageProps> = ({
   onOpenRegistryEntity,
   onOpenSequenceRevision,
 }) => {
-  const { user, logout } = useAuthStore();
   const { projects, loadBootstrap } = useRegistryStore();
   const {
     entries,
@@ -166,28 +163,28 @@ const NotebookWorkspace: React.FC<NotebookPageProps> = ({
   }
 
   return (
-    <div className="flex h-full w-full flex-col overflow-hidden bg-slate-50/40">
+    <div className="flex h-full w-full min-w-0 flex-col overflow-hidden bg-[var(--sx-canvas)]">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-6 py-3.5">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-700">
+      <div className="sx-header">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-700">
             <BookOpen className="h-4.5 w-4.5" />
           </div>
-          <div>
-            <h1 className="text-base font-bold text-slate-900">Electronic Lab Notebook</h1>
-            <p className="text-xs text-slate-500">
+          <div className="min-w-0">
+            <h1 className="text-base font-bold tracking-tight text-slate-900">Electronic Lab Notebook</h1>
+            <p className="truncate text-xs text-slate-500">
               Structured experiments, versioned protocols &amp; pinned sequence provenance
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="flex rounded-md border border-slate-200 bg-slate-100 p-0.5 text-xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setTab('entries')}
-              className={`rounded px-3 py-1 font-semibold ${
-                tab === 'entries' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600'
+              className={`rounded-md px-3 py-1 font-semibold transition-all ${
+                tab === 'entries' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Entries
@@ -195,8 +192,8 @@ const NotebookWorkspace: React.FC<NotebookPageProps> = ({
             <button
               type="button"
               onClick={() => setTab('protocols')}
-              className={`inline-flex items-center gap-1 rounded px-3 py-1 font-semibold ${
-                tab === 'protocols' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600'
+              className={`inline-flex items-center gap-1 rounded-md px-3 py-1 font-semibold transition-all ${
+                tab === 'protocols' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <FileText className="h-3.5 w-3.5" />
@@ -206,22 +203,11 @@ const NotebookWorkspace: React.FC<NotebookPageProps> = ({
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-md bg-blue-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-800"
+            className="sx-btn-primary"
           >
             <Plus className="h-3.5 w-3.5" />
             New Entry
           </button>
-          {user && (
-            <button
-              type="button"
-              onClick={logout}
-              className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-50"
-              title={`Signed in as ${user.display_name}`}
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">{user.display_name.split(' ')[0]}</span>
-            </button>
-          )}
         </div>
       </div>
 
@@ -289,8 +275,9 @@ const NotebookWorkspace: React.FC<NotebookPageProps> = ({
           )}
 
           {/* Entries Table */}
-          <div className="flex-1 overflow-auto px-6 py-4">
-            <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+          <div className="flex-1 overflow-auto px-4 py-4 sm:px-6">
+            <div className="sx-card overflow-hidden">
+              <div className="sx-table-wrap">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
@@ -350,6 +337,7 @@ const NotebookWorkspace: React.FC<NotebookPageProps> = ({
                   )}
                 </tbody>
               </table>
+              </div>
             </div>
           </div>
 

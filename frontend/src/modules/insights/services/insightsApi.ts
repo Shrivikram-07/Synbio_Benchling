@@ -130,11 +130,15 @@ async function parseError(res: Response, fallback: string): Promise<Error> {
   return new Error(typeof err?.detail === 'string' ? err.detail : fallback);
 }
 
+import { apiUrl } from '../../../services/apiBase';
+
+const INSIGHTS_API_BASE = apiUrl('/api/insights');
+
 export const insightsApi = {
   async getDashboard(projectId?: string): Promise<InsightsDashboard> {
     const sp = new URLSearchParams();
     if (projectId) sp.set('project_id', projectId);
-    const res = await authFetch(`/api/insights/dashboard?${sp.toString()}`);
+    const res = await authFetch(`${INSIGHTS_API_BASE}/dashboard?${sp.toString()}`);
     if (!res.ok) throw await parseError(res, 'Failed to load insights dashboard');
     return res.json();
   },
@@ -142,7 +146,7 @@ export const insightsApi = {
   async getAnalytics(projectId?: string, days = 14): Promise<InsightsAnalytics> {
     const sp = new URLSearchParams({ days: String(days) });
     if (projectId) sp.set('project_id', projectId);
-    const res = await authFetch(`/api/insights/analytics?${sp.toString()}`);
+    const res = await authFetch(`${INSIGHTS_API_BASE}/analytics?${sp.toString()}`);
     if (!res.ok) throw await parseError(res, 'Failed to load analytics');
     return res.json();
   },
@@ -164,14 +168,14 @@ export const insightsApi = {
     }
     sp.set('limit', String(params.limit ?? 30));
     sp.set('offset', String(params.offset ?? 0));
-    const res = await authFetch(`/api/insights/search?${sp.toString()}`);
+    const res = await authFetch(`${INSIGHTS_API_BASE}/search?${sp.toString()}`);
     if (!res.ok) throw await parseError(res, 'Search failed');
     return res.json();
   },
 
   async getProvenance(recordType: string, identifier: string): Promise<ProvenanceGraph> {
     const res = await authFetch(
-      `/api/insights/provenance/${encodeURIComponent(recordType)}/${encodeURIComponent(identifier)}`
+      `${INSIGHTS_API_BASE}/provenance/${encodeURIComponent(recordType)}/${encodeURIComponent(identifier)}`
     );
     if (!res.ok) throw await parseError(res, 'Failed to load provenance graph');
     return res.json();

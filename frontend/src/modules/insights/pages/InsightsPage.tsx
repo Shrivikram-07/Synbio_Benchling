@@ -308,24 +308,28 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
   );
 
   return (
-    <div className="flex h-full w-full flex-col overflow-hidden bg-slate-50/40">
+    <div className="flex h-full w-full min-w-0 flex-col overflow-hidden bg-[var(--sx-canvas)]">
       {/* Header */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-6 py-3.5">
-        <div>
-          <h1 className="flex items-center gap-2 text-base font-bold text-slate-900">
-            <BarChart3 className="h-4.5 w-4.5 text-blue-700" />
-            Scientific Insights &amp; Provenance
-          </h1>
-          <p className="text-xs text-slate-500">
-            Real-time analytics, unified search, and verified lineage across your authorized SynDatax projects
-          </p>
+      <div className="sx-header">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-700">
+            <BarChart3 className="h-4.5 w-4.5" />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-base font-bold tracking-tight text-slate-900">
+              Scientific Insights &amp; Provenance
+            </h1>
+            <p className="truncate text-xs text-slate-500">
+              Real-time analytics, unified search, and verified lineage across your authorized SynDatax projects
+            </p>
+          </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <select
             value={projectId}
             onChange={(e) => setProjectId(e.target.value)}
-            className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700"
+            className="sx-input w-auto min-w-[160px] py-1.5"
           >
             <option value="">All Accessible Projects</option>
             {projects.map((p) => (
@@ -337,7 +341,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
           <button
             type="button"
             onClick={loadData}
-            className="flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="sx-btn-secondary py-1.5"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -345,7 +349,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
           <button
             type="button"
             onClick={onOpenAi}
-            className="flex items-center gap-1.5 rounded-md bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-800"
+            className="sx-btn-primary py-1.5"
           >
             <Sparkles className="h-3.5 w-3.5" />
             AI Assistant
@@ -354,7 +358,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
       </div>
 
       {/* Tabs */}
-      <div className="flex shrink-0 items-center gap-1 border-b border-slate-200 bg-white px-6">
+      <div className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-slate-200 bg-white px-4 sm:px-6">
         {(
           [
             { id: 'overview', label: 'Overview', icon: Activity },
@@ -370,7 +374,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-semibold transition-colors ${
+              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 text-xs font-semibold transition-colors ${
                 active
                   ? 'border-blue-700 text-blue-700'
                   : 'border-transparent text-slate-500 hover:text-slate-800'

@@ -1,71 +1,363 @@
 @import "tailwindcss";
 
+/*
+ * Centralized SynDatax White + Soft Lavender + Deep Purple Theme
+ * Remaps Tailwind's primary (`blue`) and neutral (`slate`) scales globally so every module,
+ * button, badge, border, form, and table shares one cohesive design system while preserving
+ * semantic green (success), amber (warning), red (destructive), and DNA base colors.
+ */
+@theme {
+  --color-blue-50: #f8f7fc;
+  --color-blue-100: #f0ecfa;
+  --color-blue-200: #e8e3f0;
+  --color-blue-300: #d6cdea;
+  --color-blue-400: #a78bfa;
+  --color-blue-500: #9368f7;
+  --color-blue-600: #8b5cf6;
+  --color-blue-700: #8b5cf6;
+  --color-blue-800: #6d28d9;
+  --color-blue-900: #4c1d95;
+  --color-blue-950: #312e46;
+
+  --color-slate-50: #f8f7fc;
+  --color-slate-100: #f0ecfa;
+  --color-slate-200: #e8e3f0;
+  --color-slate-300: #d6cdea;
+  --color-slate-400: #9893ad;
+  --color-slate-500: #77738a;
+  --color-slate-600: #59556d;
+  --color-slate-700: #423e57;
+  --color-slate-800: #36324c;
+  --color-slate-900: #312e46;
+  --color-slate-950: #232036;
+}
+
 :root {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color-scheme: light;
+
+  /* Core White + Lavender Design Tokens */
+  --sx-bg: #ffffff;
+  --sx-canvas: #f8f7fc;
+  --sx-surface: #ffffff;
+  --sx-surface-muted: #f8f7fc;
+  --sx-surface-subtle: #f0ecfa;
+  --sx-surface-tint: #f3eefc;
+  --sx-sidebar-bg: #ffffff;
+
+  /* Borders */
+  --sx-border: #e8e3f0;
+  --sx-border-strong: #d6cdea;
+  --sx-border-accent: #c4b5fd;
+
+  /* Ink */
+  --sx-ink: #312e46;
+  --sx-ink-secondary: #59556d;
+  --sx-ink-muted: #77738a;
+  --sx-ink-faint: #9893ad;
+
+  /* Brand & Semantic Accents */
+  --sx-primary: #8b5cf6;
+  --sx-primary-hover: #6d28d9;
+  --sx-primary-soft: #f0ecfa;
+  --sx-secondary-accent: #a78bfa;
+  --sx-accent-deep: #6d28d9;
+  --sx-success: #059669;
+  --sx-warning: #d97706;
+  --sx-danger: #dc2626;
+  --sx-danger-hover: #b91c1c;
+
+  /* Radii & Shadows */
+  --sx-radius-sm: 6px;
+  --sx-radius-md: 8px;
+  --sx-radius-lg: 12px;
+  --sx-shadow-xs: 0 1px 2px rgba(49, 46, 70, 0.04);
+  --sx-shadow-sm: 0 2px 6px rgba(49, 46, 70, 0.05), 0 1px 2px rgba(109, 40, 217, 0.04);
+  --sx-shadow-md: 0 12px 28px -6px rgba(49, 46, 70, 0.1), 0 4px 10px -4px rgba(109, 40, 217, 0.08);
+
+  /* Legacy variable aliases for DNA Studio */
   --surface-canvas: #ffffff;
-  --surface-panel: #f8fbff;
-  --surface-subtle: #f1f5f9;
-  --surface-tint: #eff6ff;
-  --border-soft: #e2e8f0;
-  --border-blue: #bfdbfe;
-  --ink-primary: #0f172a;
-  --ink-secondary: #334155;
-  --ink-muted: #64748b;
-  --accent-blue: #1d4ed8;
-  --accent-blue-soft: #2563eb;
+  --surface-panel: #f8f7fc;
+  --surface-subtle: #f0ecfa;
+  --surface-tint: #f3eefc;
+  --border-soft: #e8e3f0;
+  --border-blue: #d6cdea;
+  --ink-primary: #312e46;
+  --ink-secondary: #59556d;
+  --ink-muted: #77738a;
+  --accent-blue: #8b5cf6;
+  --accent-blue-soft: #a78bfa;
   --accent-red: #dc2626;
   --accent-red-soft: #fef2f2;
   --border-red: #fecaca;
 }
 
-body {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
   margin: 0;
   padding: 0;
-  background-color: #ffffff;
-  color: #0f172a;
-  line-height: 1.55;
-  letter-spacing: 0.01em;
-  word-spacing: 0.04em;
+}
+
+body {
+  background-color: var(--sx-bg);
+  color: var(--sx-ink);
+  font-size: 14px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden;
 }
 
-/* Clear, accessible focus rings in soft blue */
+/* Clear, high-contrast keyboard focus ring */
 button:focus-visible,
+a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #93c5fd;
-  outline-offset: 1px;
+  outline: 2px solid var(--sx-secondary-accent);
+  outline-offset: 2px;
 }
 
-/* Soft light scrollbars */
+/* Refined thin lavender-gray scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f8fafc;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
-  border: 2px solid #f8fafc;
+  background: #d6cdea;
+  border-radius: 9999px;
 }
 
-/* Soft light scrollbars with blue hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: #60a5fa;
+  background: #a78bfa;
 }
 
-/* Monospace sequence styling with generous spacing for effortless base reading */
-.dna-mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+/* Monospace sequence & identifier styling */
+.dna-mono,
+.font-mono-sci {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   font-feature-settings: "tnum";
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
+}
+
+.dna-mono {
+  letter-spacing: 0.055em;
+}
+
+@layer components {
+  .sx-page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    min-width: 0;
+    overflow: auto;
+    background-color: var(--sx-canvas);
+    color: var(--sx-ink);
+  }
+
+  .sx-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-shrink: 0;
+    background-color: var(--sx-surface);
+    border-bottom: 1px solid var(--sx-border);
+    padding: 0.875rem 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .sx-header {
+      padding: 1rem 1.5rem;
+    }
+  }
+
+  .sx-card {
+    background-color: var(--sx-surface);
+    border: 1px solid var(--sx-border);
+    border-radius: var(--sx-radius-lg);
+    box-shadow: var(--sx-shadow-xs);
+  }
+
+  /* Primary Button: Royal Lavender #8B5CF6 -> Deep Violet #6D28D9 */
+  .sx-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border-radius: var(--sx-radius-md);
+    background-color: var(--sx-primary);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.5rem 0.9rem;
+    line-height: 1.2;
+    border: 1px solid var(--sx-primary);
+    box-shadow: 0 1px 2px rgba(109, 40, 217, 0.22);
+    transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    cursor: pointer;
+  }
+
+  .sx-btn-primary:hover:not(:disabled) {
+    background-color: var(--sx-primary-hover);
+    border-color: var(--sx-primary-hover);
+    box-shadow: 0 2px 6px rgba(109, 40, 217, 0.26);
+  }
+
+  .sx-btn-primary:disabled {
+    background-color: #e2daf7;
+    border-color: #d6cdea;
+    color: #6b6485;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  /* Secondary Button: White with crisp #D6CDEA border & #6D28D9 Deep Violet text */
+  .sx-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border-radius: var(--sx-radius-md);
+    background-color: #ffffff;
+    color: var(--sx-accent-deep);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.5rem 0.875rem;
+    line-height: 1.2;
+    border: 1px solid var(--sx-border-strong);
+    box-shadow: var(--sx-shadow-xs);
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    cursor: pointer;
+  }
+
+  .sx-btn-secondary:hover:not(:disabled) {
+    background-color: var(--sx-surface-tint);
+    border-color: var(--sx-secondary-accent);
+    color: #5b21b6;
+  }
+
+  .sx-btn-secondary:disabled {
+    background-color: #f8f7fc;
+    border-color: #e8e3f0;
+    color: #8d88a3;
+    cursor: not-allowed;
+  }
+
+  /* Destructive Button: consistent accessible red */
+  .sx-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border-radius: var(--sx-radius-md);
+    background-color: var(--sx-danger);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.5rem 0.875rem;
+    line-height: 1.2;
+    border: 1px solid var(--sx-danger);
+    box-shadow: 0 1px 2px rgba(220, 38, 38, 0.2);
+    transition: background-color 140ms ease, border-color 140ms ease;
+    cursor: pointer;
+  }
+
+  .sx-btn-danger:hover:not(:disabled) {
+    background-color: var(--sx-danger-hover);
+    border-color: var(--sx-danger-hover);
+  }
+
+  .sx-btn-danger:disabled {
+    background-color: #fecaca;
+    border-color: #fca5a5;
+    color: #7f1d1d;
+    cursor: not-allowed;
+  }
+
+  .sx-input {
+    width: 100%;
+    border-radius: var(--sx-radius-md);
+    border: 1px solid var(--sx-border-strong);
+    background-color: #ffffff;
+    color: var(--sx-ink);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    padding: 0.5rem 0.75rem;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .sx-input::placeholder {
+    color: var(--sx-ink-faint);
+  }
+
+  .sx-input:focus {
+    outline: none;
+    border-color: var(--sx-primary);
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.28);
+  }
+
+  .sx-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sx-table-wrap table {
+    min-width: 100%;
+  }
+
+  @keyframes sx-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .sx-animate-in {
+    animation: sx-fade-in 160ms ease-out;
+  }
+}
+
+/*
+ * Ensure any primary-styled Tailwind button (`bg-blue-600`/`bg-blue-700` with white text)
+ * transitions crisply to Deep Violet `#6D28D9` on hover and stays readable when disabled.
+ */
+button.bg-blue-600:disabled,
+button.bg-blue-700:disabled {
+  background-color: #e2daf7;
+  border-color: #d6cdea;
+  color: #59556d;
+  opacity: 1;
+}
+
+/* Keep light lavender tab containers crisp and active tabs unmistakably distinct */
+table thead tr {
+  background-color: #f8f7fc;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #a78bfa;
 }

@@ -86,22 +86,26 @@ export const AiAssistantPage: React.FC<AiAssistantPageProps> = ({
   };
 
   return (
-    <div className="flex h-full w-full flex-col overflow-hidden bg-slate-50/40">
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-6 py-3.5">
-        <div>
-          <h1 className="flex items-center gap-2 text-base font-bold text-slate-900">
-            <Sparkles className="h-4.5 w-4.5 text-blue-700" />
-            Grounded Scientific AI Assistant
-          </h1>
-          <p className="text-xs text-slate-500">
-            Retrieval-grounded Q&amp;A strictly scoped to your authorized SynDatax records with explicit citations
-          </p>
+    <div className="flex h-full w-full min-w-0 flex-col overflow-hidden bg-[var(--sx-canvas)]">
+      <div className="sx-header">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-700">
+            <Sparkles className="h-4.5 w-4.5" />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-base font-bold tracking-tight text-slate-900">
+              Grounded Scientific AI Assistant
+            </h1>
+            <p className="truncate text-xs text-slate-500">
+              Retrieval-grounded Q&amp;A strictly scoped to your authorized SynDatax records with explicit citations
+            </p>
+          </div>
         </div>
 
         <select
           value={projectId}
           onChange={(e) => setProjectId(e.target.value)}
-          className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700"
+          className="sx-input w-auto min-w-[180px] py-1.5"
         >
           <option value="">All Accessible Projects</option>
           {projects.map((p) => (
@@ -112,11 +116,11 @@ export const AiAssistantPage: React.FC<AiAssistantPageProps> = ({
         </select>
       </div>
 
-      <div className="flex-1 overflow-auto p-6">
+      <div className="flex-1 overflow-auto p-4 sm:p-6">
         <div className="mx-auto max-w-4xl space-y-5">
           {status && (
             <div
-              className={`flex items-start gap-2.5 rounded-lg border px-4 py-2.5 text-xs ${
+              className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs ${
                 status.enabled
                   ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
                   : 'border-amber-200 bg-amber-50 text-amber-800'

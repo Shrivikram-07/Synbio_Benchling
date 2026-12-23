@@ -109,8 +109,8 @@ export const BottomAnalysisPanel: React.FC = () => {
   return (
     <div className="flex flex-col border-t border-slate-200 bg-white text-xs select-none ">
       {/* Drawer Header Bar */}
-      <div className="flex h-11 items-center justify-between px-4 bg-[#f8fbff] border-b border-slate-200">
-        <div className="flex items-center gap-1">
+      <div className="flex h-11 shrink-0 items-center justify-between gap-2 overflow-x-auto border-b border-slate-200 bg-[#f8fafc] px-3 sm:px-4">
+        <div className="flex shrink-0 items-center gap-1 whitespace-nowrap">
           <button
             onClick={() => {
               setActiveTab('features');

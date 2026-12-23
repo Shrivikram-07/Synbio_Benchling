@@ -75,10 +75,10 @@ export const RightPropertiesPanel: React.FC = () => {
   const selectionStats = selectionSubseq ? calculateLocalStats(selectionSubseq) : null;
 
   return (
-    <aside className="flex h-full w-80 shrink-0 flex-col border-l border-slate-200 bg-[#f8fbff] text-slate-700 select-none">
+    <aside className="flex h-full w-80 shrink-0 flex-col border-l border-slate-200 bg-[#f8fafc] text-slate-700 select-none">
       {/* Header */}
-      <div className="flex h-12 items-center gap-2 border-b border-slate-200 bg-white px-5 text-xs font-bold uppercase tracking-wider text-slate-800">
-        <Sliders className="h-4 w-4 text-blue-600" />
+      <div className="flex h-11 shrink-0 items-center gap-2 border-b border-slate-200 bg-white px-5 text-[11px] font-bold uppercase tracking-wider text-slate-800">
+        <Sliders className="h-3.5 w-3.5 text-blue-600" />
         <span>Properties Inspector</span>
       </div>
 

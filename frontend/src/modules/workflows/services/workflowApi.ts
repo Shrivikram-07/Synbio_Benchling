@@ -1,4 +1,5 @@
 import { useAuthStore } from '../../../store/authStore';
+import { apiUrl } from '../../../services/apiBase';
 import {
   WorkflowCategory,
   WorkflowDefinition,
@@ -10,7 +11,7 @@ import {
   WorkflowTemplate,
 } from '../types/workflow';
 
-const API_BASE = '/api/workflows';
+const API_BASE = apiUrl('/api/workflows');
 
 function authHeaders(extra?: Record<string, string>): Record<string, string> {
   const token = useAuthStore.getState().token;

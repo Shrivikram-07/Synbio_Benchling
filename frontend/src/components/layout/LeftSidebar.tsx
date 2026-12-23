@@ -86,14 +86,14 @@ export const LeftSidebar: React.FC = () => {
   };
 
   return (
-    <aside className="flex h-full w-76 shrink-0 flex-col border-r border-slate-200 bg-[#f8fbff] text-slate-700 select-none">
+    <aside className="flex h-full w-72 shrink-0 flex-col border-r border-slate-200 bg-[#f8fafc] text-slate-700 select-none">
       {/* Plasmid Library Section */}
       <div className="flex flex-col border-b border-slate-200">
         <div className="flex items-center justify-between px-4 py-3">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-800">
-            <FolderKanban className="h-4 w-4 text-blue-600" />
+          <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-800">
+            <FolderKanban className="h-3.5 w-3.5 text-blue-600" />
             <span>Documents</span>
-            <span className="rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-700">
+            <span className="font-mono-sci rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700">
               {totalPlasmidsInDb.toLocaleString()}
             </span>
           </div>

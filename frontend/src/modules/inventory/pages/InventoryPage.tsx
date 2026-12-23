@@ -4,13 +4,11 @@ import {
   Boxes,
   ChevronLeft,
   ChevronRight,
-  LogOut,
   MapPin,
   Plus,
   Search,
 } from 'lucide-react';
 import { AuthGate } from '../../notebook/components/AuthGate';
-import { useAuthStore } from '../../../store/authStore';
 import { useRegistryStore } from '../../../store/registryStore';
 import { useInventoryStore } from '../store/inventoryStore';
 import { inventoryApi } from '../services/inventoryApi';
@@ -52,7 +50,6 @@ const InventoryWorkspace: React.FC<InventoryPageProps> = ({
   onOpenSequenceRevision,
   onOpenNotebookEntry,
 }) => {
-  const { user, logout } = useAuthStore();
   const { projects, loadBootstrap } = useRegistryStore();
   const {
     summary,
@@ -147,31 +144,31 @@ const InventoryWorkspace: React.FC<InventoryPageProps> = ({
   const pageEnd = Math.min(totalSamples, offset + limit);
 
   return (
-    <div className="flex h-full w-full overflow-hidden bg-slate-50/40">
-      <div className={`flex flex-1 flex-col overflow-hidden ${selectedSample ? 'min-w-[460px]' : 'w-full'}`}>
+    <div className="flex h-full w-full min-w-0 flex-col overflow-hidden bg-[var(--sx-canvas)] lg:flex-row">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-6 py-3.5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-700">
+        <div className="sx-header">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-700">
               <Boxes className="h-4.5 w-4.5" />
             </div>
-            <div>
-              <h1 className="text-base font-bold text-slate-900">Sample &amp; Inventory</h1>
-              <p className="text-xs text-slate-500">
+            <div className="min-w-0">
+              <h1 className="text-base font-bold tracking-tight text-slate-900">Sample &amp; Inventory</h1>
+              <p className="truncate text-xs text-slate-500">
                 Physical samples, storage hierarchies, aliquots &amp; immutable transaction ledger
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="flex rounded-md border border-slate-200 bg-slate-100 p-0.5 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs">
               {(['overview', 'samples', 'locations', 'transactions'] as const).map((t) => (
                 <button
                   key={t}
                   type="button"
                   onClick={() => setTab(t)}
-                  className={`rounded px-2.5 py-1 font-semibold capitalize ${
-                    tab === t ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600'
+                  className={`rounded-md px-2.5 py-1 font-semibold capitalize transition-all ${
+                    tab === t ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   {t}
@@ -182,7 +179,7 @@ const InventoryWorkspace: React.FC<InventoryPageProps> = ({
               <button
                 type="button"
                 onClick={() => setLocModalOpen(true)}
-                className="inline-flex items-center gap-1 rounded-md bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-800"
+                className="sx-btn-primary"
               >
                 <Plus className="h-3.5 w-3.5" /> New Location
               </button>
@@ -190,19 +187,9 @@ const InventoryWorkspace: React.FC<InventoryPageProps> = ({
               <button
                 type="button"
                 onClick={() => { setPrefillRegistryId(null); setSampleModalOpen(true); }}
-                className="inline-flex items-center gap-1 rounded-md bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-800"
+                className="sx-btn-primary"
               >
                 <Plus className="h-3.5 w-3.5" /> New Sample
-              </button>
-            )}
-            {user && (
-              <button
-                type="button"
-                onClick={logout}
-                className="rounded-md border border-slate-300 bg-white p-1.5 text-slate-500 hover:bg-slate-50"
-                title={`Signed in as ${user.display_name}`}
-              >
-                <LogOut className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
@@ -333,7 +320,8 @@ const InventoryWorkspace: React.FC<InventoryPageProps> = ({
         {/* Transactions Tab */}
         {tab === 'transactions' && summary && (
           <div className="flex-1 overflow-auto p-6">
-            <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <div className="sx-card overflow-hidden">
+              <div className="sx-table-wrap">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-slate-200 bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-500">
@@ -362,6 +350,7 @@ const InventoryWorkspace: React.FC<InventoryPageProps> = ({
                   )}
                 </tbody>
               </table>
+              </div>
             </div>
           </div>
         )}
@@ -401,8 +390,9 @@ const InventoryWorkspace: React.FC<InventoryPageProps> = ({
               </select>
             </div>
 
-            <div className="flex-1 overflow-auto px-6 py-4">
-              <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <div className="flex-1 overflow-auto px-4 py-4 sm:px-6">
+              <div className="sx-card overflow-hidden">
+                <div className="sx-table-wrap">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
                     <tr className="border-b border-slate-200 bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-500">
@@ -443,10 +433,11 @@ const InventoryWorkspace: React.FC<InventoryPageProps> = ({
                     )}
                   </tbody>
                 </table>
+                </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-slate-200 bg-white px-6 py-2.5 text-xs text-slate-600">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-600 sm:px-6">
               <span>Showing <strong>{pageStart}–{pageEnd}</strong> of <strong>{totalSamples}</strong></span>
               <div className="flex items-center gap-1.5">
                 <button type="button" disabled={offset === 0} onClick={() => fetchSamples({ offset: Math.max(0, offset - limit) })} className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 disabled:opacity-40">
@@ -463,7 +454,7 @@ const InventoryWorkspace: React.FC<InventoryPageProps> = ({
 
       {/* Right Sample Detail Panel */}
       {selectedSample && (
-        <div className="w-[460px] max-w-[46vw] shrink-0 overflow-hidden">
+        <div className="fixed inset-x-0 bottom-0 top-12 z-40 w-full overflow-hidden bg-white shadow-2xl md:inset-x-auto md:right-0 md:top-0 md:w-[420px] md:border-l md:border-slate-200 lg:static lg:z-auto lg:h-full lg:w-[440px] lg:max-w-[46vw] lg:shrink-0 lg:shadow-none">
           <SampleDetailPanel
             sample={selectedSample}
             transactions={selectedSampleTxns}

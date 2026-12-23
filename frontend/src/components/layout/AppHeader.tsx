@@ -66,38 +66,33 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   };
 
   return (
-    <header className="flex h-14 w-full shrink-0 items-center justify-between border-b border-blue-200 bg-white px-5 text-slate-800 select-none shadow-[0_2px_0_rgba(220,38,38,0.12)]">
+    <header className="flex min-h-14 w-full shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-2 text-slate-800 select-none sm:px-5">
       {/* Brand & Active Document Summary */}
-      <div className="flex items-center gap-4">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-700 to-red-600 text-white shadow-sm">
-            <Dna className="h-4.5 w-4.5" />
+      <div className="flex min-w-0 flex-wrap items-center gap-2.5 sm:gap-3.5">
+        <div className="hidden items-center gap-2 sm:flex">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#8B5CF6] text-white">
+            <Dna className="h-4 w-4" />
           </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-base font-extrabold tracking-wide text-blue-900">
-              Syn<span className="text-red-600">Datax</span>
-            </span>
-            <span className="rounded-md bg-red-50 border border-red-200 px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-red-700">
-              DNA STUDIO
-            </span>
-          </div>
+          <span className="rounded-md border border-[#D6CDEA] bg-[#F0ECFA] px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-[#6D28D9]">
+            DNA STUDIO
+          </span>
         </div>
 
-        <div className="h-6 w-px bg-slate-200" />
+        <div className="hidden h-5 w-px bg-slate-200 sm:block" />
 
         {activePlasmid && (
-          <div className="flex items-center gap-3">
-            <span className="text-sm font-semibold text-slate-900 tracking-wide">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <span className="truncate text-sm font-bold tracking-tight text-slate-900">
               {activePlasmid.name}
             </span>
-            <span className="rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-xs font-mono font-medium text-slate-700">
+            <span className="font-mono-sci rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
               {formatBp(activePlasmid.length)} bp
             </span>
             <span
-              className={`rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border ${
+              className={`rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                 activePlasmid.topology === 'circular'
-                  ? 'bg-red-50 text-red-700 border-red-200'
-                  : 'bg-blue-50 text-blue-700 border-blue-200'
+                  ? 'border-blue-200 bg-blue-50 text-blue-700'
+                  : 'border-teal-200 bg-teal-50 text-teal-700'
               }`}
             >
               {activePlasmid.topology}
@@ -107,15 +102,15 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
       </div>
 
       {/* Center Undo / Redo */}
-      <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1">
+      <div className="flex items-center gap-0.5 rounded-lg border border-slate-200 bg-slate-50 p-0.5">
         <button
           onClick={undo}
           disabled={undoStack.length === 0}
           title="Undo (Ctrl+Z)"
-          className="flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-600 hover:bg-white hover:text-blue-700 hover:shadow-sm disabled:opacity-35 disabled:pointer-events-none transition-all"
+          className="flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-600 transition-all hover:bg-white hover:text-blue-700 hover:shadow-xs disabled:pointer-events-none disabled:opacity-35"
         >
           <Undo2 className="h-3.5 w-3.5" />
-          <span>Undo</span>
+          <span className="hidden sm:inline">Undo</span>
         </button>
         <div className="h-4 w-px bg-slate-200" />
         <button
