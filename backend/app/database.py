@@ -1,7 +1,7 @@
 from sqlalchemy import event
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
 from sqlalchemy.orm import declarative_base
-from app.config import settings
+from app.config import get_database_connect_args, settings
 
 is_sqlite = "sqlite" in settings.DATABASE_URL
 
@@ -9,13 +9,13 @@ engine_kwargs = {
     "echo": False,
     "future": True,
     "pool_pre_ping": True,
-    "connect_args": {"check_same_thread": False} if is_sqlite else {},
+    "connect_args": get_database_connect_args(),
 }
 if not is_sqlite:
     engine_kwargs.update({
-        "pool_size": 10,
-        "max_overflow": 20,
-        "pool_recycle": 1800,
+        "pool_size": 5,
+        "max_overflow": 10,
+        "pool_recycle": 300,
     })
 
 engine = create_async_engine(settings.DATABASE_URL, **engine_kwargs)

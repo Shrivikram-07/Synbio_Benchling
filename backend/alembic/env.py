@@ -6,7 +6,7 @@ from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
-from app.config import settings
+from app.config import _normalize_database_url, get_database_connect_args, settings
 from app.database import Base
 from app.models import db_models  # noqa: F401 - register all ORM models on metadata
 
@@ -14,7 +14,9 @@ config = context.config
 
 # Prefer environment/app settings URL unless explicitly overridden via -x db_url=...
 x_args = context.get_x_argument(as_dictionary=True)
-target_url = x_args.get("db_url") or settings.DATABASE_URL
+raw_target_url = x_args.get("db_url") or None
+target_url = _normalize_database_url(raw_target_url) if raw_target_url else settings.DATABASE_URL
+connect_args = get_database_connect_args(raw_target_url)
 config.set_main_option("sqlalchemy.url", target_url)
 
 if config.config_file_name is not None:
@@ -59,6 +61,7 @@ async def run_async_migrations() -> None:
         section,
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
+        connect_args=connect_args,
     )
 
     async with connectable.connect() as connection:

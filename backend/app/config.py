@@ -1,4 +1,6 @@
 import os
+import ssl
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from pydantic import BaseModel
 
 BACKEND_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -7,13 +9,44 @@ _DEV_JWT_PLACEHOLDER = "dev-only-syndatax-change-in-production-secret-key"
 
 
 def _normalize_database_url(raw_url: str) -> str:
-    """Normalize standard PostgreSQL URLs (e.g. Railway) to SQLAlchemy asyncpg driver."""
+    """Normalize standard PostgreSQL URLs (Neon, Render, Railway) to SQLAlchemy asyncpg driver.
+
+    Also strips libpq-only query parameters (sslmode, channel_binding) that asyncpg rejects;
+    use get_database_connect_args() to pass the equivalent SSL configuration to asyncpg.
+    """
     url = (raw_url or "").strip()
     if url.startswith("postgres://"):
-        return "postgresql+asyncpg://" + url[len("postgres://"):]
-    if url.startswith("postgresql://"):
-        return "postgresql+asyncpg://" + url[len("postgresql://"):]
+        url = "postgresql+asyncpg://" + url[len("postgres://"):]
+    elif url.startswith("postgresql://"):
+        url = "postgresql+asyncpg://" + url[len("postgresql://"):]
+
+    if url.startswith("postgresql+asyncpg://"):
+        parts = urlsplit(url)
+        if parts.query:
+            filtered = [
+                (k, v)
+                for k, v in parse_qsl(parts.query, keep_blank_values=True)
+                if k.lower() not in ("sslmode", "channel_binding")
+            ]
+            url = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(filtered), parts.fragment))
     return url
+
+
+def get_database_connect_args(raw_url: str | None = None) -> dict:
+    """Return SQLAlchemy/driver connect_args matching the configured database URL."""
+    raw = (raw_url if raw_url is not None else os.getenv("DATABASE_URL", "")).strip()
+    if raw.startswith("sqlite") or (not raw and settings.DATABASE_URL.startswith("sqlite")):
+        return {"check_same_thread": False}
+    if raw.startswith(("postgres://", "postgresql://", "postgresql+asyncpg://")):
+        parts = urlsplit(raw)
+        params = {k.lower(): v.lower() for k, v in parse_qsl(parts.query, keep_blank_values=True)}
+        sslmode = params.get("sslmode", "")
+        if sslmode in ("require", "verify-ca", "verify-full", "prefer") or "neon.tech" in parts.netloc.lower():
+            if sslmode == "verify-full":
+                return {"ssl": ssl.create_default_context()}
+            # asyncpg accepts ssl="require" for TLS-encrypted managed Postgres (e.g. Neon)
+            return {"ssl": "require"}
+    return {}
 
 
 class Settings(BaseModel):
